@@ -1,12 +1,13 @@
 # Shared remote rule set
 # Hard REJECT: domestic Claude relay + browser WebRTC STUN.
 # Keep DOMAIN-only so Quantumult X / Shadowrocket can parse it.
-# Game-host STUN (stun.qq.com / nintendo / xbox) stays in client fake-ip-filter, not here.
-# Google STUN ports 19302/19305 are rejected in Clash YAML/JS, not here.
+# UDP port rules are maintained in the Clash Verge, CMFA and Shadowrocket configs.
 
 DOMAIN-SUFFIX,huanling.icu
 
 # Chrome / Firefox / Safari leak tests. stun1-4 are siblings, not subdomains of stun.l.google.com.
+DOMAIN,stun.chat.bilibili.com
+DOMAIN,stun.miwifi.com
 DOMAIN-SUFFIX,stun.l.google.com
 DOMAIN,stun1.l.google.com
 DOMAIN,stun2.l.google.com

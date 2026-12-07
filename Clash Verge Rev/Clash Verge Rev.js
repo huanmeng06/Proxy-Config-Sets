@@ -33,6 +33,8 @@ function main(config, profileName) {
     "DOMAIN-SUFFIX,deepl.com,🎯 全球直连",
     "DOMAIN-SUFFIX,ping0.cc,🎯 全球直连",
     "DOMAIN-SUFFIX,tjcn.org,🎯 全球直连",
+    "DOMAIN-SUFFIX,canva.com,DIRECT",
+    "DOMAIN-SUFFIX,canva.cn,DIRECT",
     // "DOMAIN-SUFFIX,example.com,🇺🇸 美国节点",
   ];
 
@@ -756,8 +758,16 @@ function main(config, profileName) {
     "codex"
   ];
 
-  // 规则顺序很重要：Claude 必须在广告/直连/GFW 通配之前。
+  // WebRTC 与 Claude 的拒绝规则必须先于相关的分流规则。
   config["rules"] = [
+    // 内联覆盖截图中的 STUN 服务，不依赖远端规则缓存。
+    `DOMAIN,stun.chat.bilibili.com,REJECT`,
+    `DOMAIN,stun.miwifi.com,REJECT`,
+    // 端口规则覆盖只剩目标 IP 的 STUN，也会影响使用这些端口的语音和游戏。
+    `AND,((NETWORK,udp),(DST-PORT,3478)),REJECT`,
+    `AND,((NETWORK,udp),(DST-PORT,19302)),REJECT`,
+    `AND,((NETWORK,udp),(DST-PORT,19305)),REJECT`,
+
     `IP-CIDR,10.0.0.0/8,DIRECT,no-resolve`,
     `IP-CIDR,100.64.0.0/10,DIRECT,no-resolve`,
     `IP-CIDR,127.0.0.0/8,DIRECT,no-resolve`,
@@ -773,12 +783,6 @@ function main(config, profileName) {
     `DOMAIN-SUFFIX,wechat.com,DIRECT`,
     `DOMAIN-SUFFIX,luckincoffeecdn.com,DIRECT`,
     `DOMAIN-SUFFIX,luckincoffee.com,DIRECT`,
-
-    // Browser WebRTC STUN. Google uses stun/stun1-4.l.google.com:19302/19305.
-    // Domain names live in reject.list; these ports catch IP-literal STUN after DNS.
-    // Do not reject UDP 3478 (Discord / Telegram / games).
-    `AND,((NETWORK,udp),(DST-PORT,19302)),REJECT`,
-    `AND,((NETWORK,udp),(DST-PORT,19305)),REJECT`,
 
     // Claude/Anthropic: UDP/QUIC 强制失败回落到 TCP；进程规则只覆盖 Claude，不覆盖 ChatGPT/Codex。
     ...claudeSuffixes.map(domain => `AND,((DOMAIN-SUFFIX,${domain}),(NETWORK,udp)),REJECT`),

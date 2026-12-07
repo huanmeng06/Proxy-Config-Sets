@@ -203,6 +203,15 @@ Clash Verge Rev/Clash Verge Rev.js
 
 Clash Verge Rev 需要开启 TUN 模式；同时不要把 `🚀 节点选择` 设为 `DIRECT`，否则境外 DoH 不会经过代理。
 
+## WebRTC 防泄漏
+
+Clash Verge Rev、CMFA 和 Shadowrocket 优先拒绝 Bilibili、小米的 STUN 域名，并拦截 UDP 3478、19302、19305。端口规则也覆盖应用直接使用目标 IP 的请求。部分语音、视频或游戏也使用 UDP 3478，可能受影响。共享的 `Rules/reject.list` 继续覆盖已知的 Google、Cloudflare、Twilio 等 STUN 域名。
+
+1. Clash Verge Rev 替换全局扩展脚本，重新生成配置，开启 TUN 并选规则模式。CMFA 更新当前配置，选规则模式，启动 VPN，并确认浏览器未被排除。Shadowrocket 更新配置，开启 VPN，全局路由选「配置」。Shadowrocket 还可开启「禁用 STUN」，覆盖其他端口上的 STUN。
+2. 断开再连接客户端，用同一个浏览器重新检测。Bilibili、小米等测试节点可能显示「不可用」。确认结果里没有出现本地公网 IP，并在客户端连接日志里核对相关请求命中 `REJECT`。
+
+其他域名或端口仍可能承载 WebRTC。若要求浏览器本身禁止非代理 UDP，Chrome 或 Edge 可使用 `WebRtcIPHandling` 策略的 `disable_non_proxied_udp` 值。
+
 ## 常用检查
 
 检查旧路径：

@@ -1,6 +1,9 @@
 # Shared remote rule set
 # Sources: huanmeng06/Proxy-Config-Sets rules + ACL4SSR Clash rules
 
+DOMAIN-SUFFIX,canva.com
+DOMAIN-SUFFIX,canva.cn
+
 DOMAIN-SUFFIX,acl4.ssr
 DOMAIN-SUFFIX,ip6-localhost
 DOMAIN-SUFFIX,ip6-loopback

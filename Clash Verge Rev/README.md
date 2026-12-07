@@ -3,7 +3,7 @@
 `Clash Verge Rev.js` 是唯一的全局扩展脚本，包含日常分流、可选的 Claude 链式出口和 DNS 配置。
 
 ChatGPT / Claude / Grok / 国内 AI / 国外 AI 的**域名分流**走远端 `Rules/*.list`。
-脚本里只保留规则集做不到的部分：UDP AND REJECT、进程名、nameserver-policy。Microsoft 分类规则进入同一个微软服务组；测试站点只用于人工验收，不进入正式规则。浏览器 WebRTC STUN 域名在 `reject.list`（含 stun1-4.l.google.com）；Clash 另拒 UDP 19302/19305。
+Microsoft 分类规则进入同一个微软服务组；测试站点只用于人工验收，不进入正式规则。WebRTC 的本地规则优先拒绝 Bilibili、小米 STUN 域名和 UDP 3478、19302、19305；其他已知 STUN 域名维护在 `reject.list`。启用及复测步骤见[三端说明](../README.md#webrtc-防泄漏)。
 Stripe / Proton Mail / SimpleLogin / Sift / Datadog / Persona 已写入 `Rules/claude.list`；coffee 测试站点不进入正式规则。
 
 ## 这份脚本怎么跑

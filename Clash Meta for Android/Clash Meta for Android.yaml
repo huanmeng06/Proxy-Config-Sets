@@ -481,6 +481,12 @@ dns:
     "+.iproyal.cn":
     - "https://1.1.1.1/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
     - "https://8.8.8.8/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
+    "+.canva.com":
+    - https://223.5.5.5/dns-query#DIRECT&disable-qtype-64=true&disable-qtype-65=true
+    - https://1.12.12.12/dns-query#DIRECT&disable-qtype-64=true&disable-qtype-65=true
+    "+.canva.cn":
+    - https://223.5.5.5/dns-query#DIRECT&disable-qtype-64=true&disable-qtype-65=true
+    - https://1.12.12.12/dns-query#DIRECT&disable-qtype-64=true&disable-qtype-65=true
     "+.anthropic.com":
     - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
     - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
@@ -1489,6 +1495,12 @@ rule-providers:
     url: https://raw.githubusercontent.com/huanmeng06/Proxy-Config-Sets/refs/heads/main/Rules/direct.list
     interval: 86400
 rules:
+# WebRTC STUN 在直连规则之前处理，UDP 端口覆盖只有目标 IP 的请求。
+- DOMAIN,stun.chat.bilibili.com,REJECT
+- DOMAIN,stun.miwifi.com,REJECT
+- AND,((NETWORK,udp),(DST-PORT,3478)),REJECT
+- AND,((NETWORK,udp),(DST-PORT,19302)),REJECT
+- AND,((NETWORK,udp),(DST-PORT,19305)),REJECT
 - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
 - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
 - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
@@ -1501,8 +1513,6 @@ rules:
 - DOMAIN-SUFFIX,wechat.com,DIRECT
 - DOMAIN-SUFFIX,luckincoffeecdn.com,DIRECT
 - DOMAIN-SUFFIX,luckincoffee.com,DIRECT
-- AND,((NETWORK,udp),(DST-PORT,19302)),REJECT
-- AND,((NETWORK,udp),(DST-PORT,19305)),REJECT
 - AND,((DOMAIN-SUFFIX,anthropic.com),(NETWORK,udp)),REJECT
 - AND,((DOMAIN-SUFFIX,claude.ai),(NETWORK,udp)),REJECT
 - AND,((DOMAIN-SUFFIX,claude.app),(NETWORK,udp)),REJECT
@@ -1572,6 +1582,8 @@ rules:
 - "DOMAIN-SUFFIX,ping0.cc,🎯 全球直连"
 - "DOMAIN-SUFFIX,tjcn.org,🎯 全球直连"
 - "DOMAIN-SUFFIX,iproyal.cn,🎯 全球直连"
+- DOMAIN-SUFFIX,canva.com,DIRECT
+- DOMAIN-SUFFIX,canva.cn,DIRECT
 # ChatGPT / Claude 有意放在共享规则最前，优先命中专用组。
 - "RULE-SET,ChatGPT,🤖 ChatGPT"
 - "GEOSITE,anthropic,🧠 Claude"
