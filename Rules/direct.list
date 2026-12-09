@@ -3,6 +3,9 @@
 
 DOMAIN-SUFFIX,canva.com
 DOMAIN-SUFFIX,canva.cn
+DOMAIN,forest-ops-web.upwardsware.com
+DOMAIN,forest-api.upwardsware.com
+DOMAIN,forest-xmas.seekrtech.com
 
 DOMAIN-SUFFIX,acl4.ssr
 DOMAIN-SUFFIX,ip6-localhost
