@@ -42,7 +42,7 @@ function main(config, profileName) {
     node: "🚀 节点选择",
     manual: "🚀 手动切换",
     direct: "🎯 全球直连",
-    download: "⏬ 下载专用",
+    download: "⏬ 低倍率",
     telegram: "📲 电报消息",
     front: "🔗 链式节点",
     domesticAi: "🇨🇳 国内 AI",
@@ -410,11 +410,9 @@ function main(config, profileName) {
     availableRegionGroupNames.push("🆘 防失联组");
   }
 
-  // 低倍率下载节点单独测速，方便 GitHub release 等大文件下载场景。
-  // 复用上面的 isDownloadNode，保证分组结果和 ⏬ 前缀判断永远一致。
+  // 低倍率/下载节点共用一个测速组，复用同一套名称匹配规则。
   const downloadProxies = proxies.filter(isDownloadNode);
   if (downloadProxies.length > 0) {
-    regionGroups.push(createUrlTestGroup(GROUP.download, downloadProxies, { interval: 600, tolerance: 100 }));
     availableRegionGroupNames.push(GROUP.download);
   }
 
@@ -479,19 +477,11 @@ function main(config, profileName) {
     ...landingIsps.map(isp => isp.name)
   ];
   const CHAIN_ENTRY = "📡 链式入口";
-  const CHAIN_ENTRY_LOW_RATE = "⏬ 低倍率入口";
   const airportNames = subscriptionProxies.map(node => node.name);
-  const chainEntryLowRateNames = airportNames.filter(name => /低倍率[AB]\s*\[0\.2x\]/i.test(name));
-  const chainEntryOtherNames = airportNames.filter(name => !chainEntryLowRateNames.includes(name));
+  const chainEntryOtherNames = airportNames.filter(name => !downloadProxies.includes(name));
   const airportAiNames = airportNames.filter(name => !/(香港|Hong Kong|\bHK\b|🇭🇰)/i.test(name) && !isDownloadNode(name));
   const airportAiChoices = airportAiNames.length > 0 ? airportAiNames : ["REJECT"];
   if (hasChainGroup) {
-    if (chainEntryLowRateNames.length > 0) {
-      proxyGroups.push(createUrlTestGroup(CHAIN_ENTRY_LOW_RATE, chainEntryLowRateNames, {
-        interval: 120,
-        lazy: false
-      }));
-    }
     proxyGroups.push({
       name: CHAIN_ENTRY,
       type: "fallback",
@@ -502,7 +492,7 @@ function main(config, profileName) {
       "expected-status": 204,
       "max-failed-times": 3,
       proxies: [
-        ...(chainEntryLowRateNames.length > 0 ? [CHAIN_ENTRY_LOW_RATE] : []),
+        ...(downloadProxies.length > 0 ? [GROUP.download] : []),
         ...chainEntryOtherNames,
         GROUP.direct
       ]
@@ -596,6 +586,13 @@ function main(config, profileName) {
 
   // 动态地区组放在后面，主服务入口更集中。
   proxyGroups.push(...regionGroups);
+  if (downloadProxies.length > 0) {
+    proxyGroups.push(createUrlTestGroup(GROUP.download, downloadProxies, {
+      interval: 120,
+      tolerance: 100,
+      lazy: false
+    }));
+  }
 
   // 兜底去重：同名分组只保留第一个，组内重复候选只保留一次。
   const seenGroupNames = new Set();
