@@ -479,11 +479,34 @@ function main(config, profileName) {
     ...landingIsps.map(isp => isp.name)
   ];
   const CHAIN_ENTRY = "📡 链式入口";
+  const CHAIN_ENTRY_LOW_RATE = "⏬ 低倍率入口";
   const airportNames = subscriptionProxies.map(node => node.name);
+  const chainEntryLowRateNames = airportNames.filter(name => /低倍率[AB]\s*\[0\.2x\]/i.test(name));
+  const chainEntryOtherNames = airportNames.filter(name => !chainEntryLowRateNames.includes(name));
   const airportAiNames = airportNames.filter(name => !/(香港|Hong Kong|\bHK\b|🇭🇰)/i.test(name) && !isDownloadNode(name));
   const airportAiChoices = airportAiNames.length > 0 ? airportAiNames : ["REJECT"];
   if (hasChainGroup) {
-    proxyGroups.push(createSelectGroup(CHAIN_ENTRY, [...(airportNames.length ? preferFirst(airportNames, [HK_CHAIN_ENTRY, /香港\s*0?1/i]) : ["REJECT"]), GROUP.direct]));
+    if (chainEntryLowRateNames.length > 0) {
+      proxyGroups.push(createUrlTestGroup(CHAIN_ENTRY_LOW_RATE, chainEntryLowRateNames, {
+        interval: 120,
+        lazy: false
+      }));
+    }
+    proxyGroups.push({
+      name: CHAIN_ENTRY,
+      type: "fallback",
+      url: TEST_URL,
+      interval: 120,
+      lazy: false,
+      timeout: 3000,
+      "expected-status": 204,
+      "max-failed-times": 3,
+      proxies: [
+        ...(chainEntryLowRateNames.length > 0 ? [CHAIN_ENTRY_LOW_RATE] : []),
+        ...chainEntryOtherNames,
+        GROUP.direct
+      ]
+    });
     landingIsps.forEach(isp => { isp["dialer-proxy"] = CHAIN_ENTRY; });
     proxyGroups.push(createSelectGroup(GROUP.front, preferFirst(chainExitNames, [NEW_YORK_ISP])));
   }
