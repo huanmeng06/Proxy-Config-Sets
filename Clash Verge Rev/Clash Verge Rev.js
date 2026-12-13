@@ -2,7 +2,7 @@
 // 常改的内容都在“常用设置”里；下面的分流、Claude 防泄漏和 DNS 部分一般不用动。
 //
 // - 不附带任何落地节点。额外节点名字里带 ISP 的会作为链式出口，改名为 🔗🇺🇸 美国 … [ISP]。
-// - 链式出口经过 📡 链式入口（自动选第一跳，页面上隐藏），Claude 只能走链式出口。
+// - 链式出口经过 📡 链式入口（自动选第一跳），Claude 只能走链式出口。
 // - 普通 DNS 跟随 🐟 漏网之鱼，Claude 的 DNS 跟随 Claude 的出口；节点自身的解析保留订阅设置。
 
 function main(config, profileName) {
@@ -175,13 +175,13 @@ function main(config, profileName) {
     selectGroup(GROUP.direct, ["DIRECT", GROUP.manual])
   ];
 
-  // 链式入口自动选第一跳，不需要手动点，所以在页面上隐藏。
+  // 链式入口自动选第一跳：先走低倍率，连不上时依次换其他节点。
   if (chainNames.length > 0) {
     proxyGroups.push(autoGroup("fallback", GROUP.chainEntry, [
       ...lowRateChoice,
       ...airportNames.filter(name => !isLowRateNode(name)),
       GROUP.direct
-    ], { interval: 120, lazy: false, hidden: true }));
+    ], { interval: 120, lazy: false }));
   }
   ispProxies.forEach(isp => { isp["dialer-proxy"] = GROUP.chainEntry; });
 

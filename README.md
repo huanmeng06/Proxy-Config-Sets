@@ -96,7 +96,7 @@ Clash Verge Rev、CMFA 和 Shadowrocket 使用同一套精简后的策略组；Q
 各端差异：
 
 - `📢 谷歌FCM` 只在 CMFA 保留；Clash Verge Rev 和 Shadowrocket 的 FCM 跟随 `🚀 节点选择`。
-- `📡 链式入口` 在 Clash Verge Rev 自动选第一跳并隐藏；手机上要手动选，所以照常显示。
+- `📡 链式入口` 在 Clash Verge Rev 自动选第一跳；手机上要手动选。
 - Clash Verge Rev 和 CMFA 可在 `🚀 节点选择`、`🐟 漏网之鱼` 里直接选 ISP 节点；Shadowrocket 仍通过 `🔗 链式节点` 选。
 
 ## 省流优先
