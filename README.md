@@ -41,7 +41,7 @@ microsoft-bing.list      microsoft-drive.list
 microsoft-store.list     microsoft.list
 proxy.list               reject.list
 telegram.list            youtube.list
-direct.list
+direct.list              icloud-storage.list
 ```
 
 兼容说明：仓库仍保留旧版 `ai.list`、`deepseek.list`、`netflix.list`、`netease-music.list`、`leak.list`，仅供历史配置读取；它们不在当前 `manifest/rules.json`，也不会进入当前生成的三端配置。
@@ -50,7 +50,9 @@ direct.list
 
 `✨ Google AI`（原 Gemini 策略组）让 Gemini、Antigravity、Jules、Google Labs 和 Google 共用登录域名走同一出口；Gmail、YouTube、Play 登录也会使用该组。Antigravity 的 CLI 下载仍走 `🚀 节点选择`。改名后各客户端不会保留该组的手动选择，导入或更新配置后请重新选一次节点。`gemini.list` 订阅地址和 `Gemini.png` 图标不变。
 
-四端的 `🤖 ChatGPT`、`✨ Google AI`、`✖️ Grok`、`🌍 国外 AI` 都按节点名排除香港（含深港 / 沪港 / 京港专线）和低倍率 / 下载节点，避免 Google 等服务返回 location not supported。Clash 的 `nameserver-policy` 中 `geosite:gfw` 排在全部业务 DNS 策略之后，否则会抢走 claude.ai、chatgpt.com 等域名的专用 DNS。
+四端的 `🤖 ChatGPT`、`✨ Google AI`、`✖️ Grok`、`🌍 国外 AI` 都按节点名排除香港（含深港 / 沪港 / 京港专线）和低倍率 / 下载节点，避免 Google 等服务返回 location not supported。Clash Verge Rev 例外：`✨ Google AI` 可手动选香港节点（排在最后，仍可能遇到该提示），`🤖 ChatGPT` 可选 `🎯 全球直连`。Clash 的 `nameserver-policy` 中 `geosite:gfw` 排在全部业务 DNS 策略之后，否则会抢走 claude.ai、chatgpt.com 等域名的专用 DNS。
+
+`icloud-storage.list` 收录 iCloud 文件数据使用的 Google Cloud Storage 上传 / 下载域名，归 `🍎 苹果服务`。这些域名并非 Apple 专用，所以不放进 `apple.list`；Quantumult X 的苹果服务默认直连，因此该列表在 Quantumult X 仍走 `🚀 节点选择`。
 
 公共规则建议只使用四端兼容格式：
 
@@ -72,6 +74,16 @@ IP-CIDR6 / IP6-CIDR / PROCESS-NAME / URL-REGEX / RULE-SET / FINAL / MATCH / SCRI
 ### 第三方国内兜底
 
 直接引用 blackmatrix7 ChinaMax 作为国内兜底，顺序在 `proxy.list` 之后、`GEOIP,CN` 之前，命中进 `🎯 全球直连`（Quantumult X 为 `direct`）。如果 ChinaMax 不可用，流量回到原有的 GEOIP 和最终兜底规则。
+
+## 省流优先
+
+Clash Verge Rev、CMFA 和 Shadowrocket 提供 `💰 省流优先`（fallback）：低倍率 → 香港 → 狮城。低倍率检测不通时自动回退，恢复后自动切回。低倍率组在 Clash Verge Rev 名为 `⏬ 低倍率`，在另外两端名为 `⏬ 下载专用`。
+
+- 默认走省流优先：`📹 油管视频`、`🌍 国外媒体`、`Ⓜ️ 微软服务`、`🍎 苹果服务`、`🎮 游戏平台`。
+- `📢 谷歌FCM` 只增加低倍率选项，默认节点不变；Quantumult X 的策略组不变。
+- 检测间隔：Clash Verge Rev 为 120 秒，CMFA 和 Shadowrocket 为 600 秒。
+- 只能识别连不上，不能识别速度慢或流媒体未解锁，这些情况需要手动切换节点。
+- 客户端可能保留更新前的手动选择，更新后请检查这五个组。
 
 ## 怎么维护
 

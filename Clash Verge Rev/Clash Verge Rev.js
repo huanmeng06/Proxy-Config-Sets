@@ -43,6 +43,7 @@ function main(config, profileName) {
     manual: "🚀 手动切换",
     direct: "🎯 全球直连",
     download: "⏬ 低倍率",
+    saver: "💰 省流优先",
     telegram: "📲 电报消息",
     front: "🔗 链式节点",
     domesticAi: "🇨🇳 国内 AI",
@@ -442,6 +443,13 @@ function main(config, profileName) {
     proxyGroups.push(createSelectGroup(name, orderedChoices));
   };
 
+  // 省流优先：平时走低倍率，连不上时依次回退到香港、狮城，恢复后自动切回。
+  // 没有低倍率节点时不创建，相关服务组沿用原来的默认节点。
+  const saverProxies = downloadProxies.length > 0
+    ? [GROUP.download, "🇭🇰 香港节点", "🇸🇬 狮城节点"].filter(name => availableRegionGroupNames.includes(name))
+    : [];
+  const saverChoice = saverProxies.length > 0 ? [GROUP.saver] : [];
+
   // 默认节点只调整现有候选的顺序，不创建不存在的地区/家宽组。
   const preferFirst = (choices, patterns) => {
     const result = [...choices];
@@ -502,7 +510,7 @@ function main(config, profileName) {
   }
 
   const commonChoices = [GROUP.node, ...availableRegionGroupNames, GROUP.manual, GROUP.direct, ...chainChoice];
-  const builtInChoices = new Set(["DIRECT", GROUP.node, GROUP.manual, GROUP.direct, ...(hasChainGroup ? [GROUP.front] : [])]);
+  const builtInChoices = new Set(["DIRECT", GROUP.node, GROUP.manual, GROUP.direct, ...saverChoice, ...(hasChainGroup ? [GROUP.front] : [])]);
   const isAvailableChoice = (name) => builtInChoices.has(name) || availableRegionGroupNames.includes(name);
 
   const getSafeChoices = (preferred) => {
@@ -526,28 +534,30 @@ function main(config, profileName) {
   ]);
   pushSelectGroup(GROUP.github, preferFirst(githubChoices, [HK_NODE_RE]));
 
-  // 非 Claude AI 组的机场候选排除香港和低倍率/下载节点。
-  pushSelectGroup(GROUP.chatgpt, airportAiChoices);
+  // 非 Claude AI 组的机场候选排除香港和低倍率/下载节点；ChatGPT 额外保留直连选项。
+  pushSelectGroup(GROUP.chatgpt, [...airportAiChoices, GROUP.direct]);
   // Claude 只能选择真正设置了 dialer-proxy 的 ISP 落地出口；普通“链式”节点
   // 仍可供手动链式组使用，但不作为 Claude 的出口候选。
   const claudeChoices = landingIsps.length > 0
     ? preferFirst(landingIsps.map(isp => isp.name), [NEW_YORK_ISP])
     : ["REJECT"];
   pushSelectGroup(GROUP.claude, claudeChoices);
-  pushSelectGroup(GROUP.gemini, airportAiChoices);
+  // Google AI 可手动选香港；香港节点排在最后，默认仍是其他地区。
+  const googleAiNames = unique([...airportAiNames, ...airportNames.filter(name => !isDownloadNode(name))]);
+  pushSelectGroup(GROUP.gemini, googleAiNames.length > 0 ? googleAiNames : ["REJECT"]);
   pushSelectGroup(GROUP.grok, airportAiChoices);
 
   // 国内外 AI 组紧跟 Grok，便于在 UI 中连续切换 AI 服务。
   proxyGroups.push(createSelectGroup(GROUP.domesticAi, [GROUP.direct, "DIRECT", ...airportNames]));
   proxyGroups.push(createSelectGroup(GROUP.foreignAi, airportAiChoices));
 
-  pushSelectGroup(GROUP.youtube, getSafeChoices([HK_NODE, GROUP.node, GROUP.manual, GROUP.direct, ...availableRegionGroupNames, ...chainChoice]));
+  pushSelectGroup(GROUP.youtube, getSafeChoices([...saverChoice, HK_NODE, GROUP.node, GROUP.manual, GROUP.direct, ...availableRegionGroupNames, ...chainChoice]));
 
   pushSelectGroup(GROUP.bahamut, getSafeChoices(["🇨🇳 台湾节点", GROUP.node, GROUP.manual, GROUP.direct]));
 
   pushSelectGroup(GROUP.bilibili, getSafeChoices([GROUP.direct, "🇨🇳 台湾节点", "🇭🇰 香港节点"]));
 
-  pushSelectGroup(GROUP.globalMedia, getSafeChoices([US_NODE, GROUP.node, GROUP.manual, GROUP.direct, ...availableRegionGroupNames, ...chainChoice]));
+  pushSelectGroup(GROUP.globalMedia, getSafeChoices([...saverChoice, US_NODE, GROUP.node, GROUP.manual, GROUP.direct, ...availableRegionGroupNames, ...chainChoice]));
 
   pushSelectGroup(
     GROUP.domesticMedia,
@@ -564,15 +574,18 @@ function main(config, profileName) {
     "🇸🇬 狮城节点",
     "🇯🇵 日本节点",
     "🇰🇷 韩国节点",
+    GROUP.download,
     GROUP.manual,
     GROUP.direct,
     ...chainChoice
   ]);
+  const saverServiceChoices = [...saverChoice, ...defaultServiceChoices];
 
+  // FCM 推送流量很小，但需要稳定的长连接，默认仍走香港节点。
   pushSelectGroup(GROUP.googleFcm, defaultServiceChoices);
-  pushSelectGroup(GROUP.microsoft, defaultServiceChoices);
-  pushSelectGroup(GROUP.apple, defaultServiceChoices);
-  pushSelectGroup(GROUP.games, defaultServiceChoices);
+  pushSelectGroup(GROUP.microsoft, saverServiceChoices);
+  pushSelectGroup(GROUP.apple, saverServiceChoices);
+  pushSelectGroup(GROUP.games, saverServiceChoices);
 
   pushSelectGroup(GROUP.ads, ["REJECT", "DIRECT"]);
   pushSelectGroup(GROUP.appClean, ["REJECT", "DIRECT"]);
@@ -586,6 +599,19 @@ function main(config, profileName) {
 
   // 动态地区组放在后面，主服务入口更集中。
   proxyGroups.push(...regionGroups);
+  if (saverProxies.length > 0) {
+    proxyGroups.push({
+      name: GROUP.saver,
+      type: "fallback",
+      url: TEST_URL,
+      interval: 120,
+      lazy: false,
+      timeout: 3000,
+      "expected-status": 204,
+      "max-failed-times": 3,
+      proxies: saverProxies
+    });
+  }
   if (downloadProxies.length > 0) {
     proxyGroups.push(createUrlTestGroup(GROUP.download, downloadProxies, {
       interval: 120,
@@ -645,6 +671,7 @@ function main(config, profileName) {
     "OneDrive": `${RULES_BASE}/microsoft-drive.list`,
     "Microsoft": `${RULES_BASE}/microsoft.list`,
     "Apple": `${RULES_BASE}/apple.list`,
+    "ICloudStorage": `${RULES_BASE}/icloud-storage.list`,
     "BilibiliHMT": `${RULES_BASE}/bilibili.list`,
     "Bahamut": `${RULES_BASE}/bahamut.list`,
     "YouTube": `${RULES_BASE}/youtube.list`,
@@ -844,6 +871,7 @@ function main(config, profileName) {
     `RULE-SET,OneDrive,${GROUP.microsoft}`,
     `RULE-SET,Microsoft,${GROUP.microsoft}`,
     `RULE-SET,Apple,${GROUP.apple}`,
+    `RULE-SET,ICloudStorage,${GROUP.apple}`,
     `RULE-SET,BilibiliHMT,${GROUP.bilibili}`,
     `RULE-SET,Bahamut,${GROUP.bahamut}`,
     `RULE-SET,YouTube,${GROUP.youtube}`,

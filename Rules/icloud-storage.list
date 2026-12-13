@@ -1,0 +1,5 @@
+# Shared remote rule set
+# iCloud 文件数据使用的 Google Cloud Storage 域名；域名并非 Apple 专用，因此不放进 apple.list
+
+DOMAIN-SUFFIX,content-storage-download.googleapis.com
+DOMAIN-SUFFIX,content-storage-upload.googleapis.com

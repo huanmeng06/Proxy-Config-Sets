@@ -210,6 +210,17 @@
           "clashProviders": [
             "Apple"
           ]
+        },
+        {
+          "id": "icloud-storage",
+          "file": "icloud-storage.list",
+          "policy": {
+            "quantumultX": "🚀 节点选择",
+            "shadowrocket": "🍎 苹果服务"
+          },
+          "clashProviders": [
+            "ICloudStorage"
+          ]
         }
       ]
     },
