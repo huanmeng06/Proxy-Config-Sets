@@ -58,7 +58,7 @@
           "file": "app-clean.list",
           "policy": {
             "quantumultX": "🍃 应用净化",
-            "shadowrocket": "🍃 应用净化"
+            "shadowrocket": "🛑 广告拦截"
           },
           "clashProviders": [
             "BanProgramAD"
@@ -98,7 +98,7 @@
           "file": "grok.list",
           "policy": {
             "quantumultX": "✖️ Grok",
-            "shadowrocket": "✖️ Grok"
+            "shadowrocket": "🌍 国外 AI"
           },
           "clashProviders": [
             "Grok"
@@ -110,7 +110,7 @@
           "file": "ai-domestic.list",
           "policy": {
             "quantumultX": "🇨🇳 国内 AI",
-            "shadowrocket": "🇨🇳 国内 AI"
+            "shadowrocket": "🎯 全球直连"
           },
           "clashProviders": [
             "DomesticAI"
@@ -145,7 +145,7 @@
           "file": "google-fcm.list",
           "policy": {
             "quantumultX": "📢 谷歌FCM",
-            "shadowrocket": "📢 谷歌FCM"
+            "shadowrocket": "🚀 节点选择"
           },
           "clashProviders": [
             "GoogleFCM"
@@ -232,7 +232,7 @@
           "file": "bilibili.list",
           "policy": {
             "quantumultX": "📺 哔哩哔哩",
-            "shadowrocket": "📺 哔哩哔哩"
+            "shadowrocket": "🎯 全球直连"
           },
           "clashProviders": [
             "BilibiliHMT"
@@ -243,7 +243,7 @@
           "file": "bahamut.list",
           "policy": {
             "quantumultX": "📺 巴哈姆特",
-            "shadowrocket": "📺 巴哈姆特"
+            "shadowrocket": "🚀 节点选择"
           },
           "clashProviders": [
             "Bahamut"
@@ -265,7 +265,7 @@
           "file": "global-media.list",
           "policy": {
             "quantumultX": "🌍 国外媒体",
-            "shadowrocket": "🌍 国外媒体"
+            "shadowrocket": "🚀 节点选择"
           },
           "clashProviders": [
             "ProxyMedia"
@@ -276,7 +276,7 @@
           "file": "domestic-media.list",
           "policy": {
             "quantumultX": "🌏 国内媒体",
-            "shadowrocket": "🌏 国内媒体"
+            "shadowrocket": "🎯 全球直连"
           },
           "clashProviders": [
             "ChinaMedia"

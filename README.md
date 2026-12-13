@@ -50,7 +50,7 @@ direct.list              icloud-storage.list
 
 `✨ Google AI`（原 Gemini 策略组）让 Gemini、Antigravity、Jules、Google Labs 和 Google 共用登录域名走同一出口；Gmail、YouTube、Play 登录也会使用该组。Antigravity 的 CLI 下载仍走 `🚀 节点选择`。改名后各客户端不会保留该组的手动选择，导入或更新配置后请重新选一次节点。`gemini.list` 订阅地址和 `Gemini.png` 图标不变。
 
-四端的 `🤖 ChatGPT`、`✨ Google AI`、`✖️ Grok`、`🌍 国外 AI` 都按节点名排除香港（含深港 / 沪港 / 京港专线）和低倍率 / 下载节点，避免 Google 等服务返回 location not supported。Clash Verge Rev 例外：`✨ Google AI` 可手动选香港节点（排在最后，仍可能遇到该提示），`🤖 ChatGPT` 可选 `🎯 全球直连`。Clash 的 `nameserver-policy` 中 `geosite:gfw` 排在全部业务 DNS 策略之后，否则会抢走 claude.ai、chatgpt.com 等域名的专用 DNS。
+四端的 `🤖 ChatGPT`、`✨ Google AI`、`🌍 国外 AI`（以及 Quantumult X 的 `✖️ Grok`）都按节点名排除香港（含深港 / 沪港 / 京港专线）和低倍率 / 下载节点，避免 Google 等服务返回 location not supported。Clash Verge Rev 例外：`✨ Google AI` 可手动选香港节点（排在最后，仍可能遇到该提示），`🤖 ChatGPT` 可选 `🎯 全球直连`。Clash 的 `nameserver-policy` 中 `geosite:gfw` 排在全部业务 DNS 策略之后，否则会抢走 claude.ai、chatgpt.com 等域名的专用 DNS。
 
 `icloud-storage.list` 收录 iCloud 文件数据使用的 Google Cloud Storage 上传 / 下载域名，归 `🍎 苹果服务`。这些域名并非 Apple 专用，所以不放进 `apple.list`；Quantumult X 的苹果服务默认直连，因此该列表在 Quantumult X 仍走 `🚀 节点选择`。
 
@@ -75,21 +75,44 @@ IP-CIDR6 / IP6-CIDR / PROCESS-NAME / URL-REGEX / RULE-SET / FINAL / MATCH / SCRI
 
 直接引用 blackmatrix7 ChinaMax 作为国内兜底，顺序在 `proxy.list` 之后、`GEOIP,CN` 之前，命中进 `🎯 全球直连`（Quantumult X 为 `direct`）。如果 ChinaMax 不可用，流量回到原有的 GEOIP 和最终兜底规则。
 
+## 策略组
+
+Clash Verge Rev、CMFA 和 Shadowrocket 使用同一套精简后的策略组；Quantumult X 保留原来的分组。
+
+| 类别 | 策略组 |
+| --- | --- |
+| 基础 | `🚀 节点选择`、`🚀 手动切换`、`🎯 全球直连`、`🐟 漏网之鱼` |
+| AI | `🤖 ChatGPT`、`🧠 Claude`、`✨ Google AI`、`🌍 国外 AI`（含 Grok） |
+| 服务 | `📲 电报消息`、`🐙 GITHUB`、`📹 油管视频`、`Ⓜ️ 微软服务`、`🍎 苹果服务`、`🎮 游戏平台` |
+| 地区 | 香港、狮城、日本、台湾、美国（自动测速），`🌐 其他地区`（手动选） |
+| 其他 | `💰 省流优先`、低倍率、`🛑 广告拦截`（含应用净化）、`📡 链式入口` |
+
+没有单独分组的规则仍然保留，只是改了去向，所以改一次 `Rules/*.list` 四端都生效：
+
+- 国内 AI、国内媒体、哔哩哔哩 → `🎯 全球直连`。
+- 国外媒体（Netflix、Disney+ 等）、巴哈姆特 → `🚀 节点选择`。
+- 家宽节点不再建地区组，在 AI 组或 `🚀 手动切换` 里直接选。
+
+各端差异：
+
+- `📢 谷歌FCM` 只在 CMFA 保留；Clash Verge Rev 和 Shadowrocket 的 FCM 跟随 `🚀 节点选择`。
+- `📡 链式入口` 在 Clash Verge Rev 自动选第一跳并隐藏；手机上要手动选，所以照常显示。
+- Clash Verge Rev 和 CMFA 可在 `🚀 节点选择`、`🐟 漏网之鱼` 里直接选 ISP 节点；Shadowrocket 仍通过 `🔗 链式节点` 选。
+
 ## 省流优先
 
 Clash Verge Rev、CMFA 和 Shadowrocket 提供 `💰 省流优先`（fallback）：低倍率 → 香港 → 狮城。低倍率检测不通时自动回退，恢复后自动切回。低倍率组在 Clash Verge Rev 名为 `⏬ 低倍率`，在另外两端名为 `⏬ 下载专用`。
 
-- 默认走省流优先：`📹 油管视频`、`🌍 国外媒体`、`Ⓜ️ 微软服务`、`🍎 苹果服务`、`🎮 游戏平台`。
-- `📢 谷歌FCM` 只增加低倍率选项，默认节点不变；Quantumult X 的策略组不变。
+- 默认走省流优先：`📹 油管视频`、`Ⓜ️ 微软服务`、`🍎 苹果服务`、`🎮 游戏平台`。
 - 检测间隔：Clash Verge Rev 为 120 秒，CMFA 和 Shadowrocket 为 600 秒。
 - 只能识别连不上，不能识别速度慢或流媒体未解锁，这些情况需要手动切换节点。
-- 客户端可能保留更新前的手动选择，更新后请检查这五个组。
+- 客户端可能保留更新前的手动选择，更新后请检查这四个组。
 
 ## 怎么维护
 
 ### 自定义网站
 
-Clash 自定义规则只写在脚本顶部的“本地自定义分流区”，格式为 `DOMAIN-SUFFIX,example.com,🇺🇸 美国节点`。这些规则只保存在本机脚本，不进入 GitHub 规则集。
+Clash 自定义规则只写在脚本顶部“常用设置”的 `LOCAL_CUSTOM_RULES` 里，格式为 `DOMAIN-SUFFIX,example.com,🇺🇸 美国节点`。这些规则只保存在本机脚本，不进入 GitHub 规则集。
 
 ### 只新增一条规则
 
@@ -207,7 +230,7 @@ Clash Verge Rev/Clash Verge Rev.js
 
 ## DNS 防泄露
 
-各端使用原生 DNS 选项，不直接复制彼此的字段。Clash 自定义网站规则只维护在本机脚本顶部的“本地自定义分流区”：
+各端使用原生 DNS 选项，不直接复制彼此的字段。Clash 自定义网站规则只维护在本机脚本顶部的 `LOCAL_CUSTOM_RULES`：
 
 - Clash Verge Rev：`fake-ip`、TUN DNS 劫持、国内直连 DoH、境外代理 DoH，并关闭 IPv6。
 - Quantumult X：`no-system`、`no-ipv6` 与 IP 形式的 DoH 端点。
