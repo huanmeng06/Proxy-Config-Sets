@@ -50,7 +50,7 @@ direct.list              icloud-storage.list
 
 `✨ Google AI`（原 Gemini 策略组）让 Gemini、Antigravity、Jules、Google Labs 和 Google 共用登录域名走同一出口；Gmail、YouTube、Play 登录也会使用该组。Antigravity 的 CLI 下载仍走 `🚀 节点选择`。改名后各客户端不会保留该组的手动选择，导入或更新配置后请重新选一次节点。`gemini.list` 订阅地址和 `Gemini.png` 图标不变。
 
-四端的 `🤖 ChatGPT`、`✨ Google AI`、`✖️ Grok`、`🌍 国外 AI` 都按节点名排除香港（含深港 / 沪港 / 京港专线）和低倍率 / 下载节点，避免 Google 等服务返回 location not supported。Clash 的 `nameserver-policy` 中 `geosite:gfw` 排在全部业务 DNS 策略之后，否则会抢走 claude.ai、chatgpt.com 等域名的专用 DNS。
+四端的 `🤖 ChatGPT`、`✨ Google AI`、`✖️ Grok`、`🌍 国外 AI` 都按节点名排除香港（含深港 / 沪港 / 京港专线）和低倍率 / 下载节点，避免 Google 等服务返回 location not supported。Clash Verge Rev 例外：`✨ Google AI` 可手动选香港节点（排在最后，仍可能遇到该提示），`🤖 ChatGPT` 可选 `🎯 全球直连`。Clash 的 `nameserver-policy` 中 `geosite:gfw` 排在全部业务 DNS 策略之后，否则会抢走 claude.ai、chatgpt.com 等域名的专用 DNS。
 
 `icloud-storage.list` 收录 iCloud 文件数据使用的 Google Cloud Storage 上传 / 下载域名，归 `🍎 苹果服务`。这些域名并非 Apple 专用，所以不放进 `apple.list`；Quantumult X 的苹果服务默认直连，因此该列表在 Quantumult X 仍走 `🚀 节点选择`。
 

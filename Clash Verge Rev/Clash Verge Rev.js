@@ -534,15 +534,17 @@ function main(config, profileName) {
   ]);
   pushSelectGroup(GROUP.github, preferFirst(githubChoices, [HK_NODE_RE]));
 
-  // 非 Claude AI 组的机场候选排除香港和低倍率/下载节点。
-  pushSelectGroup(GROUP.chatgpt, airportAiChoices);
+  // 非 Claude AI 组的机场候选排除香港和低倍率/下载节点；ChatGPT 额外保留直连选项。
+  pushSelectGroup(GROUP.chatgpt, [...airportAiChoices, GROUP.direct]);
   // Claude 只能选择真正设置了 dialer-proxy 的 ISP 落地出口；普通“链式”节点
   // 仍可供手动链式组使用，但不作为 Claude 的出口候选。
   const claudeChoices = landingIsps.length > 0
     ? preferFirst(landingIsps.map(isp => isp.name), [NEW_YORK_ISP])
     : ["REJECT"];
   pushSelectGroup(GROUP.claude, claudeChoices);
-  pushSelectGroup(GROUP.gemini, airportAiChoices);
+  // Google AI 可手动选香港；香港节点排在最后，默认仍是其他地区。
+  const googleAiNames = unique([...airportAiNames, ...airportNames.filter(name => !isDownloadNode(name))]);
+  pushSelectGroup(GROUP.gemini, googleAiNames.length > 0 ? googleAiNames : ["REJECT"]);
   pushSelectGroup(GROUP.grok, airportAiChoices);
 
   // 国内外 AI 组紧跟 Grok，便于在 UI 中连续切换 AI 服务。
