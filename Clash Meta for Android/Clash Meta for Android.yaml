@@ -820,6 +820,7 @@ proxy-groups:
 - name: "📹 油管视频"
   type: select
   proxies:
+  - "💰 省流优先"
   - "🇭🇰 香港节点"
   - "🚀 节点选择"
   - "🚀 手动切换"
@@ -862,6 +863,7 @@ proxy-groups:
 - name: "🌍 国外媒体"
   type: select
   proxies:
+  - "💰 省流优先"
   - "🇺🇸 美国节点"
   - "🚀 节点选择"
   - "🚀 手动切换"
@@ -908,12 +910,14 @@ proxy-groups:
   - "🇸🇬 狮城节点"
   - "🇯🇵 日本节点"
   - "🇰🇷 韩国节点"
+  - "⏬ 下载专用"
   - "🚀 手动切换"
   - "🎯 全球直连"
   - "🔗 链式节点"
 - name: Ⓜ️ 微软服务
   type: select
   proxies:
+  - "💰 省流优先"
   - "🇭🇰 香港节点"
   - "🚀 节点选择"
   - "🇺🇸 美国节点"
@@ -921,12 +925,14 @@ proxy-groups:
   - "🇸🇬 狮城节点"
   - "🇯🇵 日本节点"
   - "🇰🇷 韩国节点"
+  - "⏬ 下载专用"
   - "🚀 手动切换"
   - "🎯 全球直连"
   - "🔗 链式节点"
 - name: "🍎 苹果服务"
   type: select
   proxies:
+  - "💰 省流优先"
   - "🇭🇰 香港节点"
   - "🚀 节点选择"
   - "🇺🇸 美国节点"
@@ -934,12 +940,14 @@ proxy-groups:
   - "🇸🇬 狮城节点"
   - "🇯🇵 日本节点"
   - "🇰🇷 韩国节点"
+  - "⏬ 下载专用"
   - "🚀 手动切换"
   - "🎯 全球直连"
   - "🔗 链式节点"
 - name: "🎮 游戏平台"
   type: select
   proxies:
+  - "💰 省流优先"
   - "🇭🇰 香港节点"
   - "🚀 节点选择"
   - "🇺🇸 美国节点"
@@ -947,6 +955,7 @@ proxy-groups:
   - "🇸🇬 狮城节点"
   - "🇯🇵 日本节点"
   - "🇰🇷 韩国节点"
+  - "⏬ 下载专用"
   - "🚀 手动切换"
   - "🎯 全球直连"
   - "🔗 链式节点"
@@ -1284,6 +1293,19 @@ proxy-groups:
   exclude-filter: "(?i)ISP|(Data Left|Remain:|Traffic:|Expir|Reset|剩[余餘]流量|流量：|[到过過效]期|重置|分割线|官[网方]|获取|地址|群|更新)|(🏠|家[宽寬]|家庭|住宅|民用|宽[带帶]|Broadband|Residential|\\bHome\\b|HKBN|HiNet|Comcast|Xfinity|Verizon|Spectrum|Frontier|CenturyLink)"
   include-all: true
   empty-fallback: REJECT
+# 平时走低倍率，连不上时依次回退到香港、狮城，恢复后自动切回。
+- name: "💰 省流优先"
+  type: fallback
+  url: http://cp.cloudflare.com/generate_204
+  interval: 600
+  lazy: true
+  timeout: 3000
+  expected-status: 204
+  max-failed-times: 3
+  proxies:
+  - "⏬ 下载专用"
+  - "🇭🇰 香港节点"
+  - "🇸🇬 狮城节点"
 - name: "⏬ 下载专用"
   type: url-test
   url: http://cp.cloudflare.com/generate_204
@@ -1388,6 +1410,13 @@ rule-providers:
     format: text
     path: "./rulesets/Proxy-Config-Sets/Apple.list"
     url: https://raw.githubusercontent.com/huanmeng06/Proxy-Config-Sets/refs/heads/main/Rules/apple.list
+    interval: 86400
+  ICloudStorage:
+    type: http
+    behavior: classical
+    format: text
+    path: "./rulesets/Proxy-Config-Sets/ICloudStorage.list"
+    url: https://raw.githubusercontent.com/huanmeng06/Proxy-Config-Sets/refs/heads/main/Rules/icloud-storage.list
     interval: 86400
   Bing:
     type: http
@@ -1603,6 +1632,7 @@ rules:
 - RULE-SET,OneDrive,Ⓜ️ 微软服务
 - RULE-SET,Microsoft,Ⓜ️ 微软服务
 - "RULE-SET,Apple,🍎 苹果服务"
+- "RULE-SET,ICloudStorage,🍎 苹果服务"
 - "RULE-SET,BilibiliHMT,📺 哔哩哔哩"
 - "RULE-SET,Bahamut,📺 巴哈姆特"
 - "RULE-SET,YouTube,📹 油管视频"

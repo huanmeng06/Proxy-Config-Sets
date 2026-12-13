@@ -43,6 +43,7 @@ function main(config, profileName) {
     manual: "🚀 手动切换",
     direct: "🎯 全球直连",
     download: "⏬ 低倍率",
+    saver: "💰 省流优先",
     telegram: "📲 电报消息",
     front: "🔗 链式节点",
     domesticAi: "🇨🇳 国内 AI",
@@ -442,6 +443,13 @@ function main(config, profileName) {
     proxyGroups.push(createSelectGroup(name, orderedChoices));
   };
 
+  // 省流优先：平时走低倍率，连不上时依次回退到香港、狮城，恢复后自动切回。
+  // 没有低倍率节点时不创建，相关服务组沿用原来的默认节点。
+  const saverProxies = downloadProxies.length > 0
+    ? [GROUP.download, "🇭🇰 香港节点", "🇸🇬 狮城节点"].filter(name => availableRegionGroupNames.includes(name))
+    : [];
+  const saverChoice = saverProxies.length > 0 ? [GROUP.saver] : [];
+
   // 默认节点只调整现有候选的顺序，不创建不存在的地区/家宽组。
   const preferFirst = (choices, patterns) => {
     const result = [...choices];
@@ -502,7 +510,7 @@ function main(config, profileName) {
   }
 
   const commonChoices = [GROUP.node, ...availableRegionGroupNames, GROUP.manual, GROUP.direct, ...chainChoice];
-  const builtInChoices = new Set(["DIRECT", GROUP.node, GROUP.manual, GROUP.direct, ...(hasChainGroup ? [GROUP.front] : [])]);
+  const builtInChoices = new Set(["DIRECT", GROUP.node, GROUP.manual, GROUP.direct, ...saverChoice, ...(hasChainGroup ? [GROUP.front] : [])]);
   const isAvailableChoice = (name) => builtInChoices.has(name) || availableRegionGroupNames.includes(name);
 
   const getSafeChoices = (preferred) => {
@@ -541,13 +549,13 @@ function main(config, profileName) {
   proxyGroups.push(createSelectGroup(GROUP.domesticAi, [GROUP.direct, "DIRECT", ...airportNames]));
   proxyGroups.push(createSelectGroup(GROUP.foreignAi, airportAiChoices));
 
-  pushSelectGroup(GROUP.youtube, getSafeChoices([HK_NODE, GROUP.node, GROUP.manual, GROUP.direct, ...availableRegionGroupNames, ...chainChoice]));
+  pushSelectGroup(GROUP.youtube, getSafeChoices([...saverChoice, HK_NODE, GROUP.node, GROUP.manual, GROUP.direct, ...availableRegionGroupNames, ...chainChoice]));
 
   pushSelectGroup(GROUP.bahamut, getSafeChoices(["🇨🇳 台湾节点", GROUP.node, GROUP.manual, GROUP.direct]));
 
   pushSelectGroup(GROUP.bilibili, getSafeChoices([GROUP.direct, "🇨🇳 台湾节点", "🇭🇰 香港节点"]));
 
-  pushSelectGroup(GROUP.globalMedia, getSafeChoices([US_NODE, GROUP.node, GROUP.manual, GROUP.direct, ...availableRegionGroupNames, ...chainChoice]));
+  pushSelectGroup(GROUP.globalMedia, getSafeChoices([...saverChoice, US_NODE, GROUP.node, GROUP.manual, GROUP.direct, ...availableRegionGroupNames, ...chainChoice]));
 
   pushSelectGroup(
     GROUP.domesticMedia,
@@ -564,15 +572,18 @@ function main(config, profileName) {
     "🇸🇬 狮城节点",
     "🇯🇵 日本节点",
     "🇰🇷 韩国节点",
+    GROUP.download,
     GROUP.manual,
     GROUP.direct,
     ...chainChoice
   ]);
+  const saverServiceChoices = [...saverChoice, ...defaultServiceChoices];
 
+  // FCM 推送流量很小，但需要稳定的长连接，默认仍走香港节点。
   pushSelectGroup(GROUP.googleFcm, defaultServiceChoices);
-  pushSelectGroup(GROUP.microsoft, defaultServiceChoices);
-  pushSelectGroup(GROUP.apple, defaultServiceChoices);
-  pushSelectGroup(GROUP.games, defaultServiceChoices);
+  pushSelectGroup(GROUP.microsoft, saverServiceChoices);
+  pushSelectGroup(GROUP.apple, saverServiceChoices);
+  pushSelectGroup(GROUP.games, saverServiceChoices);
 
   pushSelectGroup(GROUP.ads, ["REJECT", "DIRECT"]);
   pushSelectGroup(GROUP.appClean, ["REJECT", "DIRECT"]);
@@ -586,6 +597,19 @@ function main(config, profileName) {
 
   // 动态地区组放在后面，主服务入口更集中。
   proxyGroups.push(...regionGroups);
+  if (saverProxies.length > 0) {
+    proxyGroups.push({
+      name: GROUP.saver,
+      type: "fallback",
+      url: TEST_URL,
+      interval: 120,
+      lazy: false,
+      timeout: 3000,
+      "expected-status": 204,
+      "max-failed-times": 3,
+      proxies: saverProxies
+    });
+  }
   if (downloadProxies.length > 0) {
     proxyGroups.push(createUrlTestGroup(GROUP.download, downloadProxies, {
       interval: 120,
@@ -645,6 +669,7 @@ function main(config, profileName) {
     "OneDrive": `${RULES_BASE}/microsoft-drive.list`,
     "Microsoft": `${RULES_BASE}/microsoft.list`,
     "Apple": `${RULES_BASE}/apple.list`,
+    "ICloudStorage": `${RULES_BASE}/icloud-storage.list`,
     "BilibiliHMT": `${RULES_BASE}/bilibili.list`,
     "Bahamut": `${RULES_BASE}/bahamut.list`,
     "YouTube": `${RULES_BASE}/youtube.list`,
@@ -844,6 +869,7 @@ function main(config, profileName) {
     `RULE-SET,OneDrive,${GROUP.microsoft}`,
     `RULE-SET,Microsoft,${GROUP.microsoft}`,
     `RULE-SET,Apple,${GROUP.apple}`,
+    `RULE-SET,ICloudStorage,${GROUP.apple}`,
     `RULE-SET,BilibiliHMT,${GROUP.bilibili}`,
     `RULE-SET,Bahamut,${GROUP.bahamut}`,
     `RULE-SET,YouTube,${GROUP.youtube}`,
