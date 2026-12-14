@@ -24,7 +24,6 @@ function main(config, profileName) {
     node: "🚀 节点选择",
     manual: "🚀 手动切换",
     saver: "💰 省流优先",
-    download: "⏬ 低倍率",
     direct: "🎯 全球直连",
     chainEntry: "📡 链式入口",
     telegram: "📲 电报消息",
@@ -39,7 +38,8 @@ function main(config, profileName) {
     games: "🎮 游戏平台",
     ads: "🛑 广告拦截",
     fallback: "🐟 漏网之鱼",
-    otherRegions: "🌐 其他地区"
+    otherRegions: "🌐 其他地区",
+    download: "⏬ 低倍率"
   };
 
   // 常用地区：每个地区一个自动测速组，按这里的顺序显示；其余国家都放进 🌐 其他地区。
@@ -151,7 +151,7 @@ function main(config, profileName) {
   // 没有低倍率节点时，不创建省流优先和低倍率，相关服务组默认走香港。
   const hasLowRate = lowRateNames.length > 0;
   const lowRateChoice = hasLowRate ? [GROUP.download] : [];
-  const saverChoices = hasLowRate ? [GROUP.saver, GROUP.download] : [];
+  const saverChoice = hasLowRate ? [GROUP.saver] : [];
 
   // AI 组直接选节点，排除香港和低倍率，避免服务返回“地区不支持”。
   const aiNames = airportNames.filter(name => !/(香港|Hong Kong|\bHK\b|🇭🇰)/i.test(name) && !isLowRateNode(name));
@@ -161,24 +161,21 @@ function main(config, profileName) {
   // Claude 只能走设置了 dialer-proxy 的 ISP 出口，没有就拒绝。
   const claudeNames = preferFirst(ispProxies.map(isp => isp.name), /纽约|New\s*York/i);
 
-  // 每组的第一项是默认值；省流优先和低倍率紧跟在默认项后面。
+  // 每组的第一项是默认值；低倍率排在最后。
   // 国外组不直接放 DIRECT，避免业务走代理而 DNS 却回到本地网络。
-  const serviceChoices = [...saverChoices, ...hkChoice, GROUP.node, GROUP.manual, GROUP.direct, ...regionChoices];
+  const serviceChoices = [...saverChoice, ...hkChoice, GROUP.node, GROUP.manual, GROUP.direct, ...regionChoices, ...lowRateChoice];
 
   const proxyGroups = [
-    selectGroup(GROUP.node, [...regionChoices.slice(0, 1), ...lowRateChoice, ...regionChoices, GROUP.manual, ...chainNames]),
+    selectGroup(GROUP.node, [...regionChoices, GROUP.manual, ...chainNames, ...lowRateChoice]),
     selectGroup(GROUP.manual, airportNames.length > 0 ? preferFirst(airportNames, /香港\s*0?1/i) : ["DIRECT"])
   ];
 
+  // 省流优先平时走低倍率，连不上时依次回退到香港、狮城，恢复后自动切回。
   if (hasLowRate) {
-    proxyGroups.push(
-      // 平时走低倍率，连不上时依次回退到香港、狮城，恢复后自动切回。
-      autoGroup("fallback", GROUP.saver, [
-        GROUP.download,
-        ...[HK_GROUP, "🇸🇬 狮城节点"].filter(name => regionChoices.includes(name))
-      ], { interval: 120, lazy: false }),
-      autoGroup("url-test", GROUP.download, lowRateNames, { interval: 120, tolerance: 100, lazy: false })
-    );
+    proxyGroups.push(autoGroup("fallback", GROUP.saver, [
+      GROUP.download,
+      ...[HK_GROUP, "🇸🇬 狮城节点"].filter(name => regionChoices.includes(name))
+    ], { interval: 120, lazy: false }));
   }
 
   // 可切换的 DIRECT 包装组；备选只用机场节点，避免绕回链式入口。
@@ -204,9 +201,12 @@ function main(config, profileName) {
     ...[GROUP.youtube, GROUP.microsoft, GROUP.apple, GROUP.games]
       .map(name => selectGroup(name, serviceChoices)),
     selectGroup(GROUP.ads, ["REJECT", "DIRECT"]),
-    selectGroup(GROUP.fallback, [GROUP.node, ...saverChoices, GROUP.manual, ...regionChoices, GROUP.direct, ...chainNames]),
+    selectGroup(GROUP.fallback, [GROUP.node, ...saverChoice, GROUP.manual, ...regionChoices, GROUP.direct, ...chainNames, ...lowRateChoice]),
     ...regionGroups
   );
+  if (hasLowRate) {
+    proxyGroups.push(autoGroup("url-test", GROUP.download, lowRateNames, { interval: 120, tolerance: 100, lazy: false }));
+  }
   config["proxy-groups"] = proxyGroups;
 
   config["unified-delay"] = true;
