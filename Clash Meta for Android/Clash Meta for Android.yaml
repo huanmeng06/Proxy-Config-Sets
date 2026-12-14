@@ -683,12 +683,12 @@ proxy-groups:
   type: select
   proxies:
   - "🇭🇰 香港节点"
+  - "⏬ 下载专用"
   - "🇸🇬 狮城节点"
   - "🇯🇵 日本节点"
   - "🇨🇳 台湾节点"
   - "🇺🇸 美国节点"
   - "🌐 其他地区"
-  - "⏬ 下载专用"
   - "🚀 手动切换"
   include-all-proxies: true
   filter: "(?i)ISP"
@@ -697,6 +697,32 @@ proxy-groups:
   proxies:
   - REJECT
   filter: "(?i)^(?!.*(ISP|链式))(?!.*(Data Left|Remain:|Traffic:|Expir|Reset|剩[余餘]流量|流量：|[到过過效]期|重置|分割线|官[网方]|获取|地址|群|更新)).+"
+  include-all: true
+  empty-fallback: REJECT
+# 平时走低倍率，连不上时依次回退到香港、狮城，恢复后自动切回。
+- name: "💰 省流优先"
+  type: fallback
+  url: http://cp.cloudflare.com/generate_204
+  interval: 600
+  lazy: true
+  timeout: 3000
+  expected-status: 204
+  max-failed-times: 3
+  proxies:
+  - "⏬ 下载专用"
+  - "🇭🇰 香港节点"
+  - "🇸🇬 狮城节点"
+- name: "⏬ 下载专用"
+  type: url-test
+  url: http://cp.cloudflare.com/generate_204
+  interval: 600
+  tolerance: 100
+  lazy: true
+  timeout: 3000
+  expected-status: 204
+  max-failed-times: 3
+  proxies: []
+  filter: "(?i)(?:低倍率A\\ \\[0\\.2x\\]|低倍率B\\ \\[0\\.2x\\])"
   include-all: true
   empty-fallback: REJECT
 - name: "🎯 全球直连"
@@ -717,6 +743,8 @@ proxy-groups:
 - name: "📲 电报消息"
   type: select
   proxies:
+  - "💰 省流优先"
+  - "⏬ 下载专用"
   - "🇭🇰 香港节点"
   - "🚀 节点选择"
   - "🚀 手动切换"
@@ -726,10 +754,11 @@ proxy-groups:
   - "🇨🇳 台湾节点"
   - "🇺🇸 美国节点"
   - "🌐 其他地区"
-  - "⏬ 下载专用"
 - name: "🐙 GITHUB"
   type: select
   proxies:
+  - "💰 省流优先"
+  - "⏬ 下载专用"
   - "🇭🇰 香港节点"
   - "🚀 节点选择"
   - "🚀 手动切换"
@@ -738,7 +767,6 @@ proxy-groups:
   - "🇨🇳 台湾节点"
   - "🇺🇸 美国节点"
   - "🌐 其他地区"
-  - "⏬ 下载专用"
 - name: "🤖 ChatGPT"
   type: select
   proxies:
@@ -772,6 +800,7 @@ proxy-groups:
   type: select
   proxies:
   - "💰 省流优先"
+  - "⏬ 下载专用"
   - "🇭🇰 香港节点"
   - "🚀 节点选择"
   - "🚀 手动切换"
@@ -781,12 +810,12 @@ proxy-groups:
   - "🇨🇳 台湾节点"
   - "🇺🇸 美国节点"
   - "🌐 其他地区"
-  - "⏬ 下载专用"
 # 安卓 App 的消息推送通道；收不到通知时可以单独换节点。
 - name: "📢 谷歌FCM"
   type: select
   proxies:
   - "🇭🇰 香港节点"
+  - "⏬ 下载专用"
   - "🚀 节点选择"
   - "🚀 手动切换"
   - "🎯 全球直连"
@@ -795,11 +824,11 @@ proxy-groups:
   - "🇨🇳 台湾节点"
   - "🇺🇸 美国节点"
   - "🌐 其他地区"
-  - "⏬ 下载专用"
 - name: Ⓜ️ 微软服务
   type: select
   proxies:
   - "💰 省流优先"
+  - "⏬ 下载专用"
   - "🇭🇰 香港节点"
   - "🚀 节点选择"
   - "🚀 手动切换"
@@ -809,11 +838,11 @@ proxy-groups:
   - "🇨🇳 台湾节点"
   - "🇺🇸 美国节点"
   - "🌐 其他地区"
-  - "⏬ 下载专用"
 - name: "🍎 苹果服务"
   type: select
   proxies:
   - "💰 省流优先"
+  - "⏬ 下载专用"
   - "🇭🇰 香港节点"
   - "🚀 节点选择"
   - "🚀 手动切换"
@@ -823,11 +852,11 @@ proxy-groups:
   - "🇨🇳 台湾节点"
   - "🇺🇸 美国节点"
   - "🌐 其他地区"
-  - "⏬ 下载专用"
 - name: "🎮 游戏平台"
   type: select
   proxies:
   - "💰 省流优先"
+  - "⏬ 下载专用"
   - "🇭🇰 香港节点"
   - "🚀 节点选择"
   - "🚀 手动切换"
@@ -837,7 +866,6 @@ proxy-groups:
   - "🇨🇳 台湾节点"
   - "🇺🇸 美国节点"
   - "🌐 其他地区"
-  - "⏬ 下载专用"
 - name: "🛑 广告拦截"
   type: select
   proxies:
@@ -847,6 +875,8 @@ proxy-groups:
   type: select
   proxies:
   - "🚀 节点选择"
+  - "💰 省流优先"
+  - "⏬ 下载专用"
   - "🚀 手动切换"
   - "🇭🇰 香港节点"
   - "🇸🇬 狮城节点"
@@ -854,7 +884,6 @@ proxy-groups:
   - "🇨🇳 台湾节点"
   - "🇺🇸 美国节点"
   - "🌐 其他地区"
-  - "⏬ 下载专用"
   - "🎯 全球直连"
   include-all-proxies: true
   filter: "(?i)ISP"
@@ -933,32 +962,6 @@ proxy-groups:
   type: select
   filter: "(?i)^(?!.*(ISP|链式))(?!.*(Data Left|Remain:|Traffic:|Expir|Reset|剩[余餘]流量|流量：|[到过過效]期|重置|分割线|官[网方]|获取|地址|群|更新)).+"
   exclude-filter: "(?i)(香港|\\bHK\\b|Hong Kong|HongKong|hongkong|深港|沪港|京港|新加坡|坡|狮城|\\bSG\\b|Singapore|日本|川日|东京|大阪|名古屋|泉日|埼玉|福冈|沪日|深日|\\bJP\\b|Japan|台|新北|彰化|高雄|\\bTW\\b|Taiwan|美|华盛顿|波特兰|达拉斯|俄勒冈|凤凰城|菲尼克斯|费利蒙|弗里蒙特|硅谷|旧金山|拉斯维加斯|洛杉|圣何塞|圣荷西|圣塔?克拉拉|西雅图|芝加哥|哥伦布|纽约|阿什本|纽瓦克|丹佛|加利福尼亚|弗吉尼亚|马纳萨斯|俄亥俄|得克萨斯|[佐乔]治亚|亚特兰大|佛罗里达|迈阿密|\\bUSA\\b|United States|🏠|家[宽寬]|家庭|住宅|民用|宽[带帶]|Broadband|Residential|\\bHome\\b|HKBN|HiNet|Comcast|Xfinity|Verizon|Spectrum|Frontier|CenturyLink|下[载載]|download|省流|低倍率?|大流量|0\\.[0-9]+\\s*[x×]|\\.[0-9]+\\s*[x×]|0\\.[0-9]+\\s*倍)"
-  include-all: true
-  empty-fallback: REJECT
-# 平时走低倍率，连不上时依次回退到香港、狮城，恢复后自动切回。
-- name: "💰 省流优先"
-  type: fallback
-  url: http://cp.cloudflare.com/generate_204
-  interval: 600
-  lazy: true
-  timeout: 3000
-  expected-status: 204
-  max-failed-times: 3
-  proxies:
-  - "⏬ 下载专用"
-  - "🇭🇰 香港节点"
-  - "🇸🇬 狮城节点"
-- name: "⏬ 下载专用"
-  type: url-test
-  url: http://cp.cloudflare.com/generate_204
-  interval: 600
-  tolerance: 100
-  lazy: true
-  timeout: 3000
-  expected-status: 204
-  max-failed-times: 3
-  proxies: []
-  filter: "(?i)(?:低倍率A\\ \\[0\\.2x\\]|低倍率B\\ \\[0\\.2x\\])"
   include-all: true
   empty-fallback: REJECT
 rule-providers:
