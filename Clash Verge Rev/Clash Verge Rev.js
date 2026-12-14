@@ -161,9 +161,9 @@ function main(config, profileName) {
   // Claude 只能走设置了 dialer-proxy 的 ISP 出口，没有就拒绝。
   const claudeNames = preferFirst(ispProxies.map(isp => isp.name), /纽约|New\s*York/i);
 
-  // 每组的第一项是默认值；低倍率排在最后。
+  // 每组的第一项是默认值；后面先排功能项，再排地区，低倍率最后。
   // 国外组不直接放 DIRECT，避免业务走代理而 DNS 却回到本地网络。
-  const serviceChoices = [...saverChoice, ...hkChoice, GROUP.node, GROUP.manual, GROUP.direct, ...regionChoices, ...lowRateChoice];
+  const serviceChoices = [...(hasLowRate ? saverChoice : hkChoice), GROUP.node, GROUP.manual, GROUP.direct, ...regionChoices, ...lowRateChoice];
 
   const proxyGroups = [
     selectGroup(GROUP.node, [...regionChoices, GROUP.manual, ...chainNames, ...lowRateChoice]),
@@ -193,7 +193,7 @@ function main(config, profileName) {
 
   proxyGroups.push(
     selectGroup(GROUP.telegram, serviceChoices),
-    selectGroup(GROUP.github, serviceChoices.filter(name => name !== GROUP.direct)),
+    selectGroup(GROUP.github, serviceChoices),
     selectGroup(GROUP.chatgpt, [...aiChoices, GROUP.direct]),
     selectGroup(GROUP.claude, claudeNames.length > 0 ? claudeNames : ["REJECT"]),
     selectGroup(GROUP.gemini, googleAiNames.length > 0 ? googleAiNames : ["REJECT"]),
@@ -201,7 +201,7 @@ function main(config, profileName) {
     ...[GROUP.youtube, GROUP.microsoft, GROUP.apple, GROUP.games]
       .map(name => selectGroup(name, serviceChoices)),
     selectGroup(GROUP.ads, ["REJECT", "DIRECT"]),
-    selectGroup(GROUP.fallback, [GROUP.node, ...saverChoice, GROUP.manual, ...regionChoices, GROUP.direct, ...chainNames, ...lowRateChoice]),
+    selectGroup(GROUP.fallback, [GROUP.node, ...saverChoice, GROUP.manual, GROUP.direct, ...regionChoices, ...chainNames, ...lowRateChoice]),
     ...regionGroups
   );
   if (hasLowRate) {
