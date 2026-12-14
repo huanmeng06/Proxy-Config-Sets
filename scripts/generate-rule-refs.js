@@ -63,6 +63,17 @@ function buildShadowrocketBlock() {
     .join("\n\n");
 }
 
+// Shadowrocket 不引用规则集拦截 UDP，而是由 claude.list 的域名规则逐条生成。
+function buildShadowrocketClaudeUdpBlock() {
+  const list = fs.readFileSync(path.join(root, manifest.localRulesDir, "claude.list"), "utf8");
+  return list
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => /^DOMAIN(-SUFFIX|-KEYWORD)?,/.test(line))
+    .map((rule) => `AND,((${rule}),(PROTOCOL,UDP)),REJECT`)
+    .join("\n");
+}
+
 function buildClashProviderBlock() {
   const entries = [];
 
@@ -105,6 +116,15 @@ updateFile(shadowrocketConfigPath, (content) =>
     "# BEGIN GENERATED RULES",
     "# END GENERATED RULES",
     buildShadowrocketBlock()
+  )
+);
+
+updateFile(shadowrocketConfigPath, (content) =>
+  replaceBlock(
+    content,
+    "# BEGIN GENERATED CLAUDE UDP",
+    "# END GENERATED CLAUDE UDP",
+    buildShadowrocketClaudeUdpBlock()
   )
 );
 

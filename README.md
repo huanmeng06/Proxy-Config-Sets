@@ -46,7 +46,7 @@ direct.list              icloud-storage.list
 
 兼容说明：仓库仍保留旧版 `ai.list`、`deepseek.list`、`netflix.list`、`netease-music.list`、`leak.list`，仅供历史配置读取；它们不在当前 `manifest/rules.json`，也不会进入当前生成的三端配置。
 
-`claude.list` 现在包含 Anthropic 核心域，以及必须同出口的 Stripe / Proton Mail / SimpleLogin / Sift / Datadog / Persona；coffee 测试站点不进入正式分流。Clash 脚本通过 RULE-SET 分流这些域。`chatgpt.list` 含 `codexradar.com`。不要把 `protonvpn.com` 写进 Claude。 微软商店规则仍保留在 `microsoft-store.list`，但用户可见策略统一为 `Ⓜ️ 微软服务`；测试站点不进入正式规则，硬 REJECT 使用 `reject.list`。自己常用的直连网站（`deepl.com`、`canva.com` 等）写在 `direct.list` 顶部。UDP AND、进程名、校园认证仍写在客户端。
+`claude.list` 现在包含 Anthropic 核心域，以及必须同出口的 Stripe / Proton Mail / SimpleLogin / Sift / Datadog / Persona；coffee 测试站点不进入正式分流。Clash Verge Rev 和 CMFA 的分流、UDP 拦截和 DNS 都引用这个文件，客户端里只留 4 个核心域名和 `geosite:anthropic`，供规则文件没下载成功时兜底；Shadowrocket 的 UDP 拦截由它生成，改完 `claude.list` 要运行一次 `node scripts/generate-rule-refs.js`。`chatgpt.list` 含 `codexradar.com`。不要把 `protonvpn.com` 写进 Claude。 微软商店规则仍保留在 `microsoft-store.list`，但用户可见策略统一为 `Ⓜ️ 微软服务`；测试站点不进入正式规则，硬 REJECT 使用 `reject.list`。自己常用的直连网站（`deepl.com`、`canva.com` 等）写在 `direct.list` 顶部。进程名、校园认证仍写在客户端。
 
 `✨ Google AI`（原 Gemini 策略组）让 Gemini、Antigravity、Jules、Google Labs 和 Google 共用登录域名走同一出口；Gmail、YouTube、Play 登录也会使用该组。Antigravity 的 CLI 下载仍走 `🚀 节点选择`。改名后各客户端不会保留该组的手动选择，导入或更新配置后请重新选一次节点。`gemini.list` 订阅地址和 `Gemini.png` 图标不变。
 
@@ -119,7 +119,7 @@ Clash Verge Rev、CMFA 和 Shadowrocket 提供 `💰 省流优先`（fallback）
 
 ### 只新增一条规则
 
-只改对应的 `Rules/*.list`，不用改 manifest，也不用跑生成脚本。
+只改对应的 `Rules/*.list`，不用改 manifest，也不用跑生成脚本（`claude.list` 例外，见上文）。
 
 例如给 GitHub 加一条：
 
