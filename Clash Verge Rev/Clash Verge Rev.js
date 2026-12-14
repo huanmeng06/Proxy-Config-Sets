@@ -1,5 +1,6 @@
 // Clash Verge Rev 全局扩展脚本。
-// 常改的内容都在“常用设置”里；下面的分流、Claude 防泄漏和 DNS 部分一般不用动。
+// 网站规则都在仓库的 Rules/*.list 里改；组名和地区在“常用设置”里改。
+// 下面的分流、Claude 防泄漏和 DNS 部分一般不用动。
 //
 // - 不附带任何落地节点。额外节点名字里带 ISP 的会作为链式出口，改名为 🔗🇺🇸 美国 … [ISP]。
 // - 链式出口经过 📡 链式入口（自动选第一跳），Claude 只能走链式出口。
@@ -7,17 +8,6 @@
 
 function main(config, profileName) {
   // ==================== 常用设置 ====================
-
-  // 自己的网站规则：只保存在本机，不进入 GitHub。
-  // 格式：DOMAIN-SUFFIX,example.com,目标组；目标可以是下面任意一个组名或 DIRECT。
-  const LOCAL_CUSTOM_RULES = [
-    "DOMAIN-SUFFIX,deepl.com,🎯 全球直连",
-    "DOMAIN-SUFFIX,ping0.cc,🎯 全球直连",
-    "DOMAIN-SUFFIX,tjcn.org,🎯 全球直连",
-    "DOMAIN-SUFFIX,canva.com,DIRECT",
-    "DOMAIN-SUFFIX,canva.cn,DIRECT",
-    // "DOMAIN-SUFFIX,example.com,🇺🇸 美国节点",
-  ];
 
   // 代理页显示的组名。
   const GROUP = {
@@ -406,8 +396,6 @@ function main(config, profileName) {
     `DOMAIN-SUFFIX,weixin.qq.com,DIRECT`,
     `DOMAIN-SUFFIX,qq.com,DIRECT`,
     `DOMAIN-SUFFIX,wechat.com,DIRECT`,
-    `DOMAIN-SUFFIX,luckincoffeecdn.com,DIRECT`,
-    `DOMAIN-SUFFIX,luckincoffee.com,DIRECT`,
 
     // Claude/Anthropic: UDP/QUIC 强制失败回落到 TCP；进程规则只覆盖 Claude，不覆盖 ChatGPT/Codex。
     ...claudeSuffixes.map(domain => `AND,((DOMAIN-SUFFIX,${domain}),(NETWORK,udp)),REJECT`),
@@ -422,7 +410,6 @@ function main(config, profileName) {
     `PROCESS-PATH-REGEX,(?i)/ChatGPT\\.app/,${GROUP.chatgpt}`,
     ...claudeProcessNames.map(name => `PROCESS-NAME,${name},${GROUP.claude}`),
     ...chatgptProcessNames.map(name => `PROCESS-NAME,${name},${GROUP.chatgpt}`),
-    ...LOCAL_CUSTOM_RULES,
     // ChatGPT / Claude 有意放在共享规则最前，优先命中专用组。
     // ChatGPT / Claude 域名走远端 RULE-SET，避免规则页再展开几十条 DomainSuffix。
     // UDP REJECT、进程名、nameserver-policy 仍由本脚本生成。
@@ -578,17 +565,6 @@ function main(config, profileName) {
     )
   );
 
-  // 本地自定义 DOMAIN / DOMAIN-SUFFIX 必须和流量规则使用同一目标组解析。
-  // 其他规则类型（IP-CIDR、PROCESS 等）无法仅凭域名生成 DNS policy，因此不自动转换。
-  const customDnsPolicy = {};
-  for (const entry of LOCAL_CUSTOM_RULES) {
-    const parts = String(entry).split(",").map(part => part.trim());
-    const [kind, domain, target] = parts;
-    if (!domain || !target || !["DOMAIN", "DOMAIN-SUFFIX"].includes(kind)) continue;
-    const policyKey = kind === "DOMAIN-SUFFIX" ? `+.${domain}` : domain;
-    customDnsPolicy[policyKey] = target === "DIRECT" ? directChinaDns : dnsForGroup(target);
-  }
-
   config.dns = {
     ...inheritedDns,
     "enable": true,
@@ -623,11 +599,10 @@ function main(config, profileName) {
       ...serviceDnsPolicy,
       ...domesticServiceDnsPolicy,
       ...claudeNameserverPolicy,
-      ...customDnsPolicy,
       // geosite / rule-set 会切断 mihomo 的域名批次并按顺序首个命中；
-      // gfw 收录 claude.ai、chatgpt.com 等，必须排在全部业务/自定义策略之后。
+      // gfw 收录 claude.ai、chatgpt.com 等，必须排在全部业务策略之后。
       "geosite:gfw": dnsForGroup(GROUP.fallback),
-      // 只补国内 DNS 兜底，不抢先匹配明确的业务/自定义 DNS 策略。
+      // 只补国内 DNS 兜底，不抢先匹配明确的业务 DNS 策略。
       "rule-set:ChinaMaxDomain": directChinaDns
     },
     "fake-ip-filter": unique([
