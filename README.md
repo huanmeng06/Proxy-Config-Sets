@@ -101,7 +101,7 @@ Clash Verge Rev、CMFA 和 Shadowrocket 使用同一套精简后的策略组；Q
 
 ## 省流优先
 
-Clash Verge Rev、CMFA 和 Shadowrocket 提供 `💰 省流优先`（fallback）：低倍率 → 香港 → 狮城。低倍率检测不通时自动回退，恢复后自动切回。低倍率组在 Clash Verge Rev 名为 `⏬ 低倍率`，在另外两端名为 `⏬ 下载专用`。
+Clash Verge Rev、CMFA 和 Shadowrocket 提供 `💰 省流优先`（fallback）：低倍率 → 香港 → 狮城。低倍率检测不通时自动回退，恢复后自动切回。低倍率组在 Clash Verge Rev 和 Shadowrocket 名为 `⏬ 低倍率`，在 CMFA 名为 `⏬ 下载专用`。
 
 - 默认走省流优先：`📹 油管视频`、`Ⓜ️ 微软服务`、`🍎 苹果服务`、`🎮 游戏平台`、`🐙 GITHUB`、`📲 电报消息`。
 - 可以手动选省流优先，默认不变：`🐟 漏网之鱼`。
@@ -158,7 +158,7 @@ DOMAIN-KEYWORD,download-example
   "file": "download.list",
   "policy": {
     "quantumultX": "⏬ 下载专用",
-    "shadowrocket": "⏬ 下载专用"
+    "shadowrocket": "⏬ 低倍率"
   },
   "clashProviders": [
     "Download"
