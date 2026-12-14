@@ -1,8 +1,16 @@
 # Shared remote rule set
 # Sources: huanmeng06/Proxy-Config-Sets rules + ACL4SSR Clash rules
 
+# 自己常用的直连网站，加在这里，各端都生效
 DOMAIN-SUFFIX,canva.com
 DOMAIN-SUFFIX,canva.cn
+DOMAIN-SUFFIX,deepl.com
+DOMAIN-SUFFIX,ping0.cc
+DOMAIN-SUFFIX,tjcn.org
+DOMAIN-SUFFIX,iproyal.cn
+DOMAIN-SUFFIX,luckincoffee.com
+DOMAIN-SUFFIX,luckincoffeecdn.com
+
 DOMAIN,forest-ops-web.upwardsware.com
 DOMAIN,forest-api.upwardsware.com
 DOMAIN,forest-xmas.seekrtech.com

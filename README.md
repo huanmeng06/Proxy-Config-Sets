@@ -46,7 +46,7 @@ direct.list              icloud-storage.list
 
 兼容说明：仓库仍保留旧版 `ai.list`、`deepseek.list`、`netflix.list`、`netease-music.list`、`leak.list`，仅供历史配置读取；它们不在当前 `manifest/rules.json`，也不会进入当前生成的三端配置。
 
-`claude.list` 现在包含 Anthropic 核心域，以及必须同出口的 Stripe / Proton Mail / SimpleLogin / Sift / Datadog / Persona；coffee 测试站点不进入正式分流。Clash 脚本通过 RULE-SET 分流这些域。`chatgpt.list` 含 `codexradar.com`。不要把 `protonvpn.com` 写进 Claude。 微软商店规则仍保留在 `microsoft-store.list`，但用户可见策略统一为 `Ⓜ️ 微软服务`；测试站点不进入正式规则，硬 REJECT 使用 `reject.list`。`deepl.com` / `ping0.cc` / `tjcn.org` 仍写在客户端内联直连。UDP AND、进程名、校园认证仍写在客户端。
+`claude.list` 现在包含 Anthropic 核心域，以及必须同出口的 Stripe / Proton Mail / SimpleLogin / Sift / Datadog / Persona；coffee 测试站点不进入正式分流。Clash 脚本通过 RULE-SET 分流这些域。`chatgpt.list` 含 `codexradar.com`。不要把 `protonvpn.com` 写进 Claude。 微软商店规则仍保留在 `microsoft-store.list`，但用户可见策略统一为 `Ⓜ️ 微软服务`；测试站点不进入正式规则，硬 REJECT 使用 `reject.list`。自己常用的直连网站（`deepl.com`、`canva.com` 等）写在 `direct.list` 顶部。UDP AND、进程名、校园认证仍写在客户端。
 
 `✨ Google AI`（原 Gemini 策略组）让 Gemini、Antigravity、Jules、Google Labs 和 Google 共用登录域名走同一出口；Gmail、YouTube、Play 登录也会使用该组。Antigravity 的 CLI 下载仍走 `🚀 节点选择`。改名后各客户端不会保留该组的手动选择，导入或更新配置后请重新选一次节点。`gemini.list` 订阅地址和 `Gemini.png` 图标不变。
 
@@ -101,7 +101,7 @@ Clash Verge Rev、CMFA 和 Shadowrocket 使用同一套精简后的策略组；Q
 
 ## 省流优先
 
-Clash Verge Rev、CMFA 和 Shadowrocket 提供 `💰 省流优先`（fallback）：低倍率 → 香港 → 狮城。低倍率检测不通时自动回退，恢复后自动切回。低倍率组在 Clash Verge Rev 和 Shadowrocket 名为 `⏬ 低倍率`，在 CMFA 名为 `⏬ 下载专用`。
+Clash Verge Rev、CMFA 和 Shadowrocket 提供 `💰 省流优先`（fallback）：低倍率 → 香港 → 狮城。低倍率检测不通时自动回退，恢复后自动切回。低倍率组按节点名里的关键词匹配（低倍率、下载、省流、0.x 倍）。
 
 - 默认走省流优先：`📹 油管视频`、`Ⓜ️ 微软服务`、`🍎 苹果服务`、`🎮 游戏平台`、`🐙 GITHUB`、`📲 电报消息`。
 - 可以手动选省流优先，默认不变：`🐟 漏网之鱼`。
@@ -115,7 +115,7 @@ Clash Verge Rev、CMFA 和 Shadowrocket 提供 `💰 省流优先`（fallback）
 
 ### 自定义网站
 
-Clash 自定义规则只写在脚本顶部“常用设置”的 `LOCAL_CUSTOM_RULES` 里，格式为 `DOMAIN-SUFFIX,example.com,🇺🇸 美国节点`。这些规则只保存在本机脚本，不进入 GitHub 规则集。
+网站规则只写在 `Rules/*.list`，不写进客户端配置：想直连的加到 `direct.list` 顶部，想走代理的加到 `proxy.list`，属于某个服务的加到对应的 list。推到 main 后各端更新规则集即可生效；这些文件是公开的。
 
 ### 只新增一条规则
 
@@ -233,7 +233,7 @@ Clash Verge Rev/Clash Verge Rev.js
 
 ## DNS 防泄露
 
-各端使用原生 DNS 选项，不直接复制彼此的字段。Clash 自定义网站规则只维护在本机脚本顶部的 `LOCAL_CUSTOM_RULES`：
+各端使用原生 DNS 选项，不直接复制彼此的字段：
 
 - Clash Verge Rev：`fake-ip`、TUN DNS 劫持、国内直连 DoH、境外代理 DoH，并关闭 IPv6。
 - Quantumult X：`no-system`、`no-ipv6` 与 IP 形式的 DoH 端点。

@@ -2,7 +2,7 @@
 
 `Clash Verge Rev.js` 是唯一的全局扩展脚本，包含日常分流、可选的 Claude 链式出口和 DNS 配置。策略组一览见[主说明](../README.md#策略组)。
 
-常改的内容都在脚本最上面的“常用设置”：自己的网站规则（`LOCAL_CUSTOM_RULES`）、组名（`GROUP`）和常用地区（`REGIONS`）。想多一个自动测速的国家，就在 `REGIONS` 里照样加一行；没有列出的国家都放进 `🌐 其他地区`。
+常改的内容都在脚本最上面的“常用设置”：组名（`GROUP`）和常用地区（`REGIONS`）。想多一个自动测速的国家，就在 `REGIONS` 里照样加一行；没有列出的国家都放进 `🌐 其他地区`。自己的网站规则写在 `Rules/*.list`，不写进脚本。
 
 ChatGPT / Claude / Grok / 国内 AI / 国外 AI 的**域名分流**走远端 `Rules/*.list`。
 Microsoft 分类规则进入同一个微软服务组；测试站点只用于人工验收，不进入正式规则。WebRTC 的本地规则优先拒绝 Bilibili、小米 STUN 域名和 UDP 3478、19302、19305；其他已知 STUN 域名维护在 `reject.list`。启用及复测步骤见[三端说明](../README.md#webrtc-防泄漏)。
@@ -36,12 +36,12 @@ Claude 只显示已由脚本设置 `dialer-proxy=📡 链式入口` 的 ISP 出�
 
 ## 规则优先级
 
-进程和本地自定义规则之后，ChatGPT / Claude 有意放在共享规则最前。广告 / 净化、AI 和媒体规则优先于 `direct.list`；哔哩哔哩、巴哈姆特和油管优先于通用媒体规则。部分原来直连的国内 App 统计或广告域名将被拦截。
+进程规则之后，ChatGPT / Claude 有意放在共享规则最前。广告 / 净化、AI 和媒体规则优先于 `direct.list`；哔哩哔哩、巴哈姆特和油管优先于通用媒体规则。部分原来直连的国内 App 统计或广告域名将被拦截。
 
 ## 本轮行为说明
 
 - TUN 排除网段为空；不再生成校园网 DHCP DNS、认证页规则或旧域名清理逻辑。堆栈由客户端设置管理。
-- 自定义网站规则位于 Clash 脚本顶部的 `LOCAL_CUSTOM_RULES`；加入完整规则字符串后即可指定目标节点，不会上传到 GitHub。DOMAIN / DOMAIN-SUFFIX 会自动同步同一目标的 DNS policy，IP-CIDR、PROCESS 等规则不会自动生成 DNS policy。
+- 自定义网站规则统一写在 `Rules/*.list`，直连网站在 `direct.list` 顶部。
 - 订阅继承的 `nameserver-policy` 会继续保留；与 Claude 专用域名直接重叠的继承项会被脚本剔除；`rule-set:ChinaMaxDomain` 由脚本置于末尾作为兜底，节点 DNS 不变。
 - `🤖 ChatGPT` / `✨ Google AI` / `🌍 国外 AI`（含 Grok）直接列出机场节点，排除香港和低倍率/下载节点（Shadowrocket、Quantumult X、CMFA 使用同一套节点名过滤）；不再提供地区组、`🚀 手动切换` 或链式节点选项，节点失效时需手动切换。本脚本另外允许 `✨ Google AI` 手动选香港节点（排在最后），`🤖 ChatGPT` 可选 `🎯 全球直连`。
 - 国内 AI 固定跟随 `🎯 全球直连`，不再有单独的组。
