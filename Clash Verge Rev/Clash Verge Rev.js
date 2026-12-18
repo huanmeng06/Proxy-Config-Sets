@@ -290,7 +290,73 @@ function main(config, profileName) {
     };
   }
 
-  // Claude 域名维护在 Rules/claude.list；这里只留几个核心域名，规则文件没下载成功时兜底。
+  // 不依赖远端下载或缓存；保留核心域名的额外显式保护。
+  const claudeLocal = [
+    // BEGIN GENERATED CLAUDE LOCAL
+    "DOMAIN-KEYWORD,anthropic",
+    "DOMAIN-KEYWORD,claude",
+    "DOMAIN-SUFFIX,anthropic.com",
+    "DOMAIN-SUFFIX,claude.ai",
+    "DOMAIN-SUFFIX,claude.com",
+    "DOMAIN-SUFFIX,claude.app",
+    "DOMAIN-SUFFIX,clau.de",
+    "DOMAIN-SUFFIX,claudemcpclient.com",
+    "DOMAIN-SUFFIX,claudemcpcontent.com",
+    "DOMAIN-SUFFIX,claudeusercontent.com",
+    "DOMAIN,servd-anthropic-website.b-cdn.net",
+    "DOMAIN,anthropic.com.cdn.cloudflare.net",
+    "DOMAIN,anthropic.auth0.com",
+    "DOMAIN,anthropic-com.ghost.io",
+    "DOMAIN-SUFFIX,sentry.io",
+    "DOMAIN-SUFFIX,statsigapi.net",
+    "DOMAIN-SUFFIX,statsig.com",
+    "DOMAIN-SUFFIX,featureassets.org",
+    "DOMAIN-SUFFIX,prodregistryv2.org",
+    "DOMAIN-SUFFIX,intercom.io",
+    "DOMAIN-SUFFIX,intercomcdn.com",
+    "DOMAIN,browser-intake-us5-datadoghq.com",
+    "DOMAIN,cdn.usefathom.com",
+    "DOMAIN-SUFFIX,ddog-gov.com",
+    "DOMAIN-KEYWORD,datadoghq",
+    "DOMAIN-KEYWORD,datadog",
+    "DOMAIN-SUFFIX,sift.com",
+    "DOMAIN-SUFFIX,siftscience.com",
+    "DOMAIN-KEYWORD,sift",
+    "DOMAIN,fcmtoken.googleapis.com",
+    "DOMAIN-SUFFIX,stripe.com",
+    "DOMAIN-SUFFIX,stripecdn.com",
+    "DOMAIN-SUFFIX,stripe.network",
+    "DOMAIN-SUFFIX,link.com",
+    "DOMAIN-SUFFIX,hcaptcha.com",
+    "DOMAIN-SUFFIX,proton.me",
+    "DOMAIN-SUFFIX,protonmail.com",
+    "DOMAIN-SUFFIX,protonmail.ch",
+    "DOMAIN-SUFFIX,pm.me",
+    "DOMAIN-SUFFIX,protonweb.com",
+    "DOMAIN-SUFFIX,protonstatus.com",
+    "DOMAIN-SUFFIX,protontech.ch",
+    "DOMAIN-SUFFIX,simplelogin.io",
+    "DOMAIN-SUFFIX,simplelogin.co",
+    "DOMAIN-SUFFIX,simplelogin.com",
+    "DOMAIN-SUFFIX,simplelogin.fr",
+    "DOMAIN-SUFFIX,slmail.me",
+    "DOMAIN-SUFFIX,passmail.com",
+    "DOMAIN-SUFFIX,passmail.net",
+    "DOMAIN-SUFFIX,passinbox.com",
+    "DOMAIN-SUFFIX,passfwd.com",
+    "DOMAIN-SUFFIX,aleeas.com",
+    "DOMAIN-SUFFIX,silomails.com",
+    "DOMAIN-SUFFIX,slmails.com",
+    "DOMAIN-SUFFIX,dralias.com",
+    "DOMAIN-SUFFIX,withpersona.com",
+    "DOMAIN-SUFFIX,persona.com",
+    "IP-CIDR,160.79.104.0/21,no-resolve",
+    "IP-CIDR6,2607:6bc0::/32,no-resolve",
+    "IP-ASN,399358,no-resolve",
+    "IP-CIDR,34.8.0.0/16,no-resolve",
+    // END GENERATED CLAUDE LOCAL
+  ];
+  config["rule-providers"].ClaudeLocal = { type: "inline", behavior: "classical", payload: claudeLocal };
   const CLAUDE_CORE = ["anthropic.com", "claude.ai", "claude.com", "claudeusercontent.com"];
   const claudeProcessNames = [
     "Claude",
@@ -340,6 +406,7 @@ function main(config, profileName) {
     `DOMAIN-SUFFIX,wechat.com,DIRECT`,
 
     // Claude/Anthropic: UDP/QUIC 强制失败回落到 TCP；进程规则只覆盖 Claude，不覆盖 ChatGPT/Codex。
+    `AND,((RULE-SET,ClaudeLocal),(NETWORK,udp)),REJECT`,
     `AND,((RULE-SET,Claude),(NETWORK,udp)),REJECT`,
     `AND,((GEOSITE,anthropic),(NETWORK,udp)),REJECT`,
     ...CLAUDE_CORE.map(domain => `AND,((DOMAIN-SUFFIX,${domain}),(NETWORK,udp)),REJECT`),
@@ -352,6 +419,7 @@ function main(config, profileName) {
     // ChatGPT / Claude 有意放在共享规则最前，优先命中专用组。
     `RULE-SET,ChatGPT,${GROUP.chatgpt}`,
     `GEOSITE,anthropic,${GROUP.claude}`,
+    `RULE-SET,ClaudeLocal,${GROUP.claude}`,
     `RULE-SET,Claude,${GROUP.claude}`,
     `IP-CIDR,160.79.104.0/21,${GROUP.claude},no-resolve`,
 
@@ -425,10 +493,11 @@ function main(config, profileName) {
     `https://1.1.1.1/dns-query#${group}`,
     `https://8.8.8.8/dns-query#${group}`
   ].map(withQtypeDrop);
-  const directChinaDns = [
-    "https://223.5.5.5/dns-query#DIRECT",
-    "https://1.12.12.12/dns-query#DIRECT"
+  const chinaDnsForGroup = group => [
+    `https://223.5.5.5/dns-query#${group}`,
+    `https://1.12.12.12/dns-query#${group}`
   ].map(withQtypeDrop);
+  const directChinaDns = chinaDnsForGroup("DIRECT");
   const asList = (value) => value == null ? [] : (Array.isArray(value) ? value : [value]);
   const inheritedProxyServerNS = unique(asList(inheritedDns["proxy-server-nameserver"]));
   // 未分类国外域名跟随“漏网之鱼”当前选择；选 ISP 节点时，DNS 也走同一条链。
@@ -443,13 +512,13 @@ function main(config, profileName) {
     ...Object.fromEntries(CLAUDE_CORE.map(domain => [`+.${domain}`, claudeDns])),
     "geosite:anthropic": claudeDns,
     "rule-set:ChatGPT": dnsForGroup(GROUP.chatgpt),
-    "rule-set:Claude": claudeDns,
-    "rule-set:Gemini": dnsForGroup(GROUP.gemini)
+    "rule-set:ClaudeLocal,Claude": claudeDns,
+    "rule-set:Gemini": dnsForGroup(GROUP.gemini),
+    "rule-set:DomesticAI": chinaDnsForGroup(GROUP.domesticAi)
   };
   const serviceDnsPolicy = {
     // 国内域名走直连国内加密 DNS。
     "geosite:cn": directChinaDns,
-    "rule-set:DomesticAI": dnsForGroup(GROUP.domesticAi),
     "rule-set:Grok,ForeignAI": dnsForGroup(GROUP.foreignAi),
     "rule-set:GitHub": dnsForGroup(GROUP.github),
     "rule-set:GoogleFCM": dnsForGroup(GROUP.node),
@@ -470,8 +539,19 @@ function main(config, profileName) {
   const inheritedPolicy = inheritedDns["nameserver-policy"] && typeof inheritedDns["nameserver-policy"] === "object"
     ? inheritedDns["nameserver-policy"]
     : {};
+  // 清除父域、子域、通配符及关键词冲突，避免订阅覆盖专用 DNS。
+  const protectedDomains = claudeLocal.filter(rule => /^DOMAIN(-SUFFIX|-KEYWORD)?,/.test(rule))
+    .map(rule => rule.split(","));
+  const overlapsClaude = key => key.toLowerCase().split(",").some(raw => {
+    const domain = raw.trim().replace(/^[+*.]+|\.+$/g, "");
+    if (!domain || domain.includes(":") || domain.includes("/")) return false;
+    return protectedDomains.some(([type, value]) => type === "DOMAIN-KEYWORD"
+      ? domain.includes(value)
+      : domain === value || domain.endsWith("." + value) || value.endsWith("." + domain));
+  });
   const compatibleInheritedPolicy = Object.fromEntries(
-    Object.entries(inheritedPolicy).filter(([key]) => !Object.hasOwn(priorityDnsPolicy, key) && !Object.hasOwn(serviceDnsPolicy, key))
+    Object.entries(inheritedPolicy).filter(([key]) => !overlapsClaude(key) &&
+      !Object.hasOwn(priorityDnsPolicy, key) && !Object.hasOwn(serviceDnsPolicy, key))
   );
 
   config.dns = {
