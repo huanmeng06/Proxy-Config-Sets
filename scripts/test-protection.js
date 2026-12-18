@@ -56,3 +56,37 @@ for (const rule of rules) {
   }
 }
 console.log("Protection checks passed:", rules.length, "local rules");
+
+const entry = "📡 链式入口";
+const saver = "💰 省流优先";
+const low = "⏬ 低倍率";
+const manual = "🚀 手动切换";
+const regions = ["🇭🇰 香港节点", "🇸🇬 狮城节点", "🇯🇵 日本节点", "🇨🇳 台湾节点", "🇺🇸 美国节点"];
+function groupsFor(names) {
+  const config = main({ proxies: names.map(name => ({ name })) });
+  const groups = JSON.parse(JSON.stringify(config["proxy-groups"]));
+  return Object.fromEntries(groups.map(group => [group.name, group]));
+}
+const full = groupsFor(["美国 ISP", "香港 链式", "低倍率", "英国", "美国", "台湾", "日本", "新加坡", "香港"]);
+assert.equal(full[entry].type, "select");
+assert.deepEqual(full[entry].proxies, [saver, manual, direct, ...regions, "🌐 其他地区", low]);
+assert.equal(full[saver].type, "fallback");
+assert.deepEqual(full[saver].proxies, [low, ...regions]);
+assert.equal(full[saver].timeout, 2000);
+assert.equal(full[saver].interval, 120);
+assert.equal(full[saver].lazy, false);
+assert.equal(full[low].timeout, 3000);
+// 递归检查手动组和地区组，不能经子组绕回链式出口。
+function checkEntry(name, path = []) {
+  assert(!path.includes(name), name);
+  if (!full[name]) return assert.doesNotMatch(name, /ISP|链式/i);
+  for (const child of full[name].proxies) checkEntry(child, [...path, name]);
+}
+checkEntry(entry);
+assert.deepEqual(groupsFor(["低倍率", "日本", "英国"])[saver].proxies, [low, regions[2]]);
+assert.equal(groupsFor(["低倍率", "香港"])[entry], undefined);
+const normal = groupsFor(["美国 ISP", "日本", "美国"]);
+assert.equal(normal[saver], undefined);
+assert.deepEqual(normal[entry].proxies, [regions[2], manual, direct, regions[4]]);
+assert.deepEqual(groupsFor(["美国 ISP"])[entry].proxies, [manual, direct]);
+console.log("Chain entry and saver checks passed");

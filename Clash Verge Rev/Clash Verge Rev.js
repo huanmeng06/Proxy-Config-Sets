@@ -3,7 +3,7 @@
 // 下面的分流、Claude 防泄漏和 DNS 部分一般不用动。
 //
 // - 不附带任何落地节点。额外节点名字里带 ISP 的会作为链式出口，改名为 🔗🇺🇸 美国 … [ISP]。
-// - 链式出口经过 📡 链式入口（自动选第一跳），Claude 只能走链式出口。
+// - 链式出口经过 📡 链式入口（可选第一跳），Claude 只能走链式出口。
 // - 普通 DNS 跟随 🐟 漏网之鱼，Claude 的 DNS 跟随 Claude 的出口；节点自身的解析保留订阅设置。
 
 function main(config, profileName) {
@@ -78,7 +78,8 @@ function main(config, profileName) {
   };
 
   // 统一节点名：家宽 🏠、国旗、低倍率 ⏬ 按需叠加在最前面。重名时追加序号。
-  const nameCounts = new Map();
+  // 预留组名，避免名为“低倍率”的节点加上前缀后让测速组引用自身。
+  const usedNames = new Set([...Object.values(GROUP), ...REGIONS.map(r => `${r.flag} ${r.name}节点`)]);
   config.proxies.forEach(proxy => {
     const raw = String(proxy.name || "");
     let name;
@@ -92,9 +93,10 @@ function main(config, profileName) {
       const badges = `${isHomeNode(clean) ? "🏠" : ""}${flag}${lowRate ? "⏬" : ""}`;
       name = [badges, clean].filter(Boolean).join(" ") || "未命名节点";
     }
-    const count = (nameCounts.get(name) || 0) + 1;
-    nameCounts.set(name, count);
-    proxy.name = count === 1 ? name : `${name} (${count})`;
+    let suffix = 1;
+    proxy.name = name;
+    while (usedNames.has(proxy.name)) proxy.name = `${name} (${++suffix})`;
+    usedNames.add(proxy.name);
   });
 
   const ispProxies = config.proxies.filter(isIspProxy);
@@ -135,6 +137,7 @@ function main(config, profileName) {
   const otherNames = airportNames.filter(name => !findRegion(name) && !isHomeNode(name) && !isLowRateNode(name));
   if (otherNames.length > 0) regionGroups.push(selectGroup(GROUP.otherRegions, otherNames));
 
+  const autoRegions = regionGroups.filter(group => group.type === "url-test").map(group => group.name);
   const regionChoices = regionGroups.map(group => group.name);
   const HK_GROUP = "🇭🇰 香港节点";
   const hkChoice = regionChoices.filter(name => name === HK_GROUP);
@@ -163,24 +166,23 @@ function main(config, profileName) {
     selectGroup(GROUP.manual, airportNames.length > 0 ? preferFirst(airportNames, /香港\s*0?1/i) : ["DIRECT"])
   ];
 
-  // 省流优先平时走低倍率，连不上时依次回退到香港、狮城，恢复后自动切回。
+  // 省流优先平时走低倍率，连不上时按 REGIONS 顺序回退到自动测速组，恢复后自动切回。
   if (hasLowRate) {
     proxyGroups.push(autoGroup("fallback", GROUP.saver, [
       GROUP.download,
-      ...[HK_GROUP, "🇸🇬 狮城节点"].filter(name => regionChoices.includes(name))
-    ], { interval: 120, lazy: false }));
+      ...autoRegions
+    ], { interval: 120, timeout: 2000, lazy: false }));
   }
 
   // 可切换的 DIRECT 包装组；备选只用机场节点，避免绕回链式入口。
   proxyGroups.push(selectGroup(GROUP.direct, ["DIRECT", GROUP.manual]));
 
-  // 链式入口自动选第一跳：先走低倍率，连不上时依次换其他节点。
+  // 节点选择包含 ISP 出口，不能作为其自身的入口。没有低倍率时优先首个测速地区。
   if (chainNames.length > 0) {
-    proxyGroups.push(autoGroup("fallback", GROUP.chainEntry, [
-      ...lowRateChoice,
-      ...airportNames.filter(name => !isLowRateNode(name)),
-      GROUP.direct
-    ], { interval: 120, lazy: false }));
+    proxyGroups.push(selectGroup(GROUP.chainEntry, [
+      ...(hasLowRate ? saverChoice : autoRegions.slice(0, 1)),
+      GROUP.manual, GROUP.direct, ...regionChoices, ...lowRateChoice
+    ]));
   }
   ispProxies.forEach(isp => { isp["dialer-proxy"] = GROUP.chainEntry; });
 
