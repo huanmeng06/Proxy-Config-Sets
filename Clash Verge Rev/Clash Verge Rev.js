@@ -22,6 +22,7 @@ function main(config, profileName) {
     claude: "🧠 Claude",
     gemini: "✨ Google AI",
     foreignAi: "🌍 国外 AI",
+    domesticAi: "🇨🇳 国内 AI",
     youtube: "📹 油管视频",
     microsoft: "Ⓜ️ 微软服务",
     apple: "🍎 苹果服务",
@@ -154,6 +155,8 @@ function main(config, profileName) {
   // 每组的第一项是默认值；后面先排功能项，再排地区，低倍率最后。
   // 国外组不直接放 DIRECT，避免业务走代理而 DNS 却回到本地网络。
   const serviceChoices = [...(hasLowRate ? saverChoice : hkChoice), GROUP.node, GROUP.manual, GROUP.direct, ...regionChoices, ...lowRateChoice];
+  // 国内 AI 使用独立可切换组；全球直连置首，作为默认出口。
+  const domesticAiChoices = unique([GROUP.direct, ...serviceChoices.filter(choice => choice !== GROUP.direct)]);
 
   const proxyGroups = [
     selectGroup(GROUP.node, [...regionChoices, GROUP.manual, ...chainNames, ...lowRateChoice]),
@@ -188,6 +191,7 @@ function main(config, profileName) {
     selectGroup(GROUP.claude, claudeNames.length > 0 ? claudeNames : ["REJECT"]),
     selectGroup(GROUP.gemini, googleAiNames.length > 0 ? googleAiNames : ["REJECT"]),
     selectGroup(GROUP.foreignAi, aiChoices),
+    selectGroup(GROUP.domesticAi, domesticAiChoices),
     ...[GROUP.youtube, GROUP.microsoft, GROUP.apple, GROUP.games]
       .map(name => selectGroup(name, serviceChoices)),
     selectGroup(GROUP.ads, ["REJECT", "DIRECT"]),
@@ -358,7 +362,7 @@ function main(config, profileName) {
 
     `RULE-SET,Gemini,${GROUP.gemini}`,
     `RULE-SET,Grok,${GROUP.foreignAi}`,
-    `RULE-SET,DomesticAI,${GROUP.direct}`,
+    `RULE-SET,DomesticAI,${GROUP.domesticAi}`,
     `RULE-SET,ForeignAI,${GROUP.foreignAi}`,
     `RULE-SET,GitHub,${GROUP.github}`,
     `RULE-SET,GoogleFCM,${GROUP.node}`,
@@ -445,7 +449,7 @@ function main(config, profileName) {
   const serviceDnsPolicy = {
     // 国内域名走直连国内加密 DNS。
     "geosite:cn": directChinaDns,
-    "rule-set:DomesticAI": dnsForGroup(GROUP.direct),
+    "rule-set:DomesticAI": dnsForGroup(GROUP.domesticAi),
     "rule-set:Grok,ForeignAI": dnsForGroup(GROUP.foreignAi),
     "rule-set:GitHub": dnsForGroup(GROUP.github),
     "rule-set:GoogleFCM": dnsForGroup(GROUP.node),

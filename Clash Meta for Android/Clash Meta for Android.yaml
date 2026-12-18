@@ -177,8 +177,8 @@ dns:
     - "https://223.5.5.5/dns-query#DIRECT&disable-qtype-64=true&disable-qtype-65=true"
     - "https://1.12.12.12/dns-query#DIRECT&disable-qtype-64=true&disable-qtype-65=true"
     "rule-set:DomesticAI":
-    - "https://1.1.1.1/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
+    - "https://1.1.1.1/dns-query#🇨🇳 国内 AI&disable-qtype-64=true&disable-qtype-65=true"
+    - "https://8.8.8.8/dns-query#🇨🇳 国内 AI&disable-qtype-64=true&disable-qtype-65=true"
     "rule-set:Grok,ForeignAI":
     - "https://1.1.1.1/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true"
     - "https://8.8.8.8/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true"
@@ -306,6 +306,20 @@ proxy-groups:
   - "🚀 节点选择"
   - "🚀 手动切换"
   - "🎯 全球直连"
+  - "🇭🇰 香港节点"
+  - "🇸🇬 狮城节点"
+  - "🇯🇵 日本节点"
+  - "🇨🇳 台湾节点"
+  - "🇺🇸 美国节点"
+  - "🌐 其他地区"
+  - "⏬ 低倍率"
+- name: "🇨🇳 国内 AI"
+  type: select
+  proxies:
+  - "🎯 全球直连"
+  - "💰 省流优先"
+  - "🚀 节点选择"
+  - "🚀 手动切换"
   - "🇭🇰 香港节点"
   - "🇸🇬 狮城节点"
   - "🇯🇵 日本节点"
@@ -767,7 +781,7 @@ rules:
 - RULE-SET,Reject,REJECT
 - RULE-SET,Gemini,✨ Google AI
 - "RULE-SET,Grok,🌍 国外 AI"
-- "RULE-SET,DomesticAI,🎯 全球直连"
+- "RULE-SET,DomesticAI,🇨🇳 国内 AI"
 - "RULE-SET,ForeignAI,🌍 国外 AI"
 - "RULE-SET,GitHub,🐙 GITHUB"
 - "RULE-SET,GoogleFCM,📢 谷歌FCM"
