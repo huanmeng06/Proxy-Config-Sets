@@ -110,7 +110,7 @@
           "file": "ai-domestic.list",
           "policy": {
             "quantumultX": "🇨🇳 国内 AI",
-            "shadowrocket": "🎯 全球直连"
+            "shadowrocket": "🇨🇳 国内 AI"
           },
           "clashProviders": [
             "DomesticAI"

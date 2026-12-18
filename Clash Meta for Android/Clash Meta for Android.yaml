@@ -147,505 +147,81 @@ dns:
   direct-nameserver-follow-policy: true
   fallback: []
   nameserver-policy:
-    # Google AI 优先于 geosite 等宽泛 DNS 匹配器。
-    gemini.google.com:
-    - https://1.1.1.1/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    "+.gemini.google.com":
-    - https://1.1.1.1/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    ai.google.dev:
-    - https://1.1.1.1/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    aistudio.google.com:
-    - https://1.1.1.1/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    "+.generativelanguage.googleapis.com":
-    - https://1.1.1.1/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    antigravity.google:
-    - https://1.1.1.1/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    "+.antigravity.google":
-    - https://1.1.1.1/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    antigravity.google.com:
-    - https://1.1.1.1/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    "+.antigravity.google.com":
-    - https://1.1.1.1/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    antigravity-unleash.goog:
-    - https://1.1.1.1/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    "+.antigravity-unleash.goog":
-    - https://1.1.1.1/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    antigravity-hub-auto-updater-974169037036.us-central1.run.app:
-    - https://1.1.1.1/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    cloudcode-pa.googleapis.com:
-    - https://1.1.1.1/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    daily-cloudcode-pa.googleapis.com:
-    - https://1.1.1.1/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    daily-cloudcode-pa.sandbox.googleapis.com:
-    - https://1.1.1.1/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    aicode.googleapis.com:
-    - https://1.1.1.1/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    businessaicode.googleapis.com:
-    - https://1.1.1.1/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    aiplatform.googleapis.com:
-    - https://1.1.1.1/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    feedback-pa.googleapis.com:
-    - https://1.1.1.1/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    jules.google.com:
-    - https://1.1.1.1/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    labs.google:
-    - https://1.1.1.1/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    "+.labs.google":
-    - https://1.1.1.1/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    accounts.google.com:
-    - https://1.1.1.1/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    oauth2.googleapis.com:
-    - https://1.1.1.1/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    www.googleapis.com:
-    - https://1.1.1.1/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    apis.google.com:
-    - https://1.1.1.1/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true
-    geosite:cn:
-    - https://223.5.5.5/dns-query#DIRECT&disable-qtype-64=true&disable-qtype-65=true
-    - https://1.12.12.12/dns-query#DIRECT&disable-qtype-64=true&disable-qtype-65=true
-    github.com:
-    - "https://1.1.1.1/dns-query#🐙 GITHUB&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🐙 GITHUB&disable-qtype-64=true&disable-qtype-65=true"
-    "+.github.com":
-    - "https://1.1.1.1/dns-query#🐙 GITHUB&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🐙 GITHUB&disable-qtype-64=true&disable-qtype-65=true"
-    "+.githubusercontent.com":
-    - "https://1.1.1.1/dns-query#🐙 GITHUB&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🐙 GITHUB&disable-qtype-64=true&disable-qtype-65=true"
-    "+.githubassets.com":
-    - "https://1.1.1.1/dns-query#🐙 GITHUB&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🐙 GITHUB&disable-qtype-64=true&disable-qtype-65=true"
-    raw.githubusercontent.com:
-    - "https://1.1.1.1/dns-query#🐙 GITHUB&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🐙 GITHUB&disable-qtype-64=true&disable-qtype-65=true"
-    telegram.org:
-    - "https://1.1.1.1/dns-query#📲 电报消息&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#📲 电报消息&disable-qtype-64=true&disable-qtype-65=true"
-    "+.telegram.org":
-    - "https://1.1.1.1/dns-query#📲 电报消息&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#📲 电报消息&disable-qtype-64=true&disable-qtype-65=true"
-    t.me:
-    - "https://1.1.1.1/dns-query#📲 电报消息&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#📲 电报消息&disable-qtype-64=true&disable-qtype-65=true"
-    telegram.me:
-    - "https://1.1.1.1/dns-query#📲 电报消息&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#📲 电报消息&disable-qtype-64=true&disable-qtype-65=true"
-    chatgpt.com:
-    - "https://1.1.1.1/dns-query#🤖 ChatGPT&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🤖 ChatGPT&disable-qtype-64=true&disable-qtype-65=true"
-    "+.chatgpt.com":
-    - "https://1.1.1.1/dns-query#🤖 ChatGPT&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🤖 ChatGPT&disable-qtype-64=true&disable-qtype-65=true"
-    "+.openai.com":
-    - "https://1.1.1.1/dns-query#🤖 ChatGPT&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🤖 ChatGPT&disable-qtype-64=true&disable-qtype-65=true"
-    "+.oaiusercontent.com":
-    - "https://1.1.1.1/dns-query#🤖 ChatGPT&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🤖 ChatGPT&disable-qtype-64=true&disable-qtype-65=true"
-    x.ai:
-    - https://1.1.1.1/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true
-    "+.x.ai":
-    - https://1.1.1.1/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true
-    x.com:
-    - https://1.1.1.1/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true
-    "+.x.com":
-    - https://1.1.1.1/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true
-    "+.twitter.com":
-    - https://1.1.1.1/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true
-    deepseek.com:
-    - "https://1.1.1.1/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
-    "+.deepseek.com":
-    - "https://1.1.1.1/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
-    deepseeksvc.com:
-    - "https://1.1.1.1/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
-    "+.deepseeksvc.com":
-    - "https://1.1.1.1/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
-    kimi.com:
-    - "https://1.1.1.1/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
-    "+.kimi.com":
-    - "https://1.1.1.1/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
-    platform.kimi.ai:
-    - "https://1.1.1.1/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
-    qwen.ai:
-    - "https://1.1.1.1/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
-    "+.qwen.ai":
-    - "https://1.1.1.1/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
-    yuanbao.tencent.com:
-    - "https://1.1.1.1/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
-    "+.yuanbao.tencent.com":
-    - "https://1.1.1.1/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
-    bigmodel.cn:
-    - "https://1.1.1.1/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
-    "+.bigmodel.cn":
-    - "https://1.1.1.1/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🎯 全球直连&disable-qtype-64=true&disable-qtype-65=true"
-    perplexity.ai:
-    - "https://1.1.1.1/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true"
-    "+.perplexity.ai":
-    - "https://1.1.1.1/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true"
-    mistral.ai:
-    - "https://1.1.1.1/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true"
-    "+.mistral.ai":
-    - "https://1.1.1.1/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true"
-    cursor.com:
-    - "https://1.1.1.1/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true"
-    "+.cursor.com":
-    - "https://1.1.1.1/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true"
-    cursor.sh:
-    - "https://1.1.1.1/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true"
-    "+.cursor.sh":
-    - "https://1.1.1.1/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true"
-    api.groq.com:
-    - "https://1.1.1.1/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true"
-    api.together.xyz:
-    - "https://1.1.1.1/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true"
-    fcm.googleapis.com:
-    - "https://1.1.1.1/dns-query#📢 谷歌FCM&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#📢 谷歌FCM&disable-qtype-64=true&disable-qtype-65=true"
-    "+.googleapis.com":
-    - "https://1.1.1.1/dns-query#📢 谷歌FCM&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#📢 谷歌FCM&disable-qtype-64=true&disable-qtype-65=true"
-    "+.gstatic.com":
-    - "https://1.1.1.1/dns-query#📢 谷歌FCM&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#📢 谷歌FCM&disable-qtype-64=true&disable-qtype-65=true"
-    youtube.com:
-    - "https://1.1.1.1/dns-query#📹 油管视频&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#📹 油管视频&disable-qtype-64=true&disable-qtype-65=true"
-    "+.youtube.com":
-    - "https://1.1.1.1/dns-query#📹 油管视频&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#📹 油管视频&disable-qtype-64=true&disable-qtype-65=true"
-    youtu.be:
-    - "https://1.1.1.1/dns-query#📹 油管视频&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#📹 油管视频&disable-qtype-64=true&disable-qtype-65=true"
-    "+.googlevideo.com":
-    - "https://1.1.1.1/dns-query#📹 油管视频&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#📹 油管视频&disable-qtype-64=true&disable-qtype-65=true"
-    "+.ytimg.com":
-    - "https://1.1.1.1/dns-query#📹 油管视频&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#📹 油管视频&disable-qtype-64=true&disable-qtype-65=true"
-    "+.ggpht.com":
-    - "https://1.1.1.1/dns-query#📹 油管视频&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#📹 油管视频&disable-qtype-64=true&disable-qtype-65=true"
-    bahamut.com.tw:
-    - "https://1.1.1.1/dns-query#🚀 节点选择&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🚀 节点选择&disable-qtype-64=true&disable-qtype-65=true"
-    "+.bahamut.com.tw":
-    - "https://1.1.1.1/dns-query#🚀 节点选择&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🚀 节点选择&disable-qtype-64=true&disable-qtype-65=true"
-    spotify.com:
-    - "https://1.1.1.1/dns-query#🚀 节点选择&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🚀 节点选择&disable-qtype-64=true&disable-qtype-65=true"
-    "+.spotify.com":
-    - "https://1.1.1.1/dns-query#🚀 节点选择&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🚀 节点选择&disable-qtype-64=true&disable-qtype-65=true"
-    twitch.tv:
-    - "https://1.1.1.1/dns-query#🚀 节点选择&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🚀 节点选择&disable-qtype-64=true&disable-qtype-65=true"
-    "+.twitch.tv":
-    - "https://1.1.1.1/dns-query#🚀 节点选择&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🚀 节点选择&disable-qtype-64=true&disable-qtype-65=true"
-    soundcloud.com:
-    - "https://1.1.1.1/dns-query#🚀 节点选择&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🚀 节点选择&disable-qtype-64=true&disable-qtype-65=true"
-    "+.soundcloud.com":
-    - "https://1.1.1.1/dns-query#🚀 节点选择&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🚀 节点选择&disable-qtype-64=true&disable-qtype-65=true"
-    microsoft.com:
-    - https://1.1.1.1/dns-query#Ⓜ️ 微软服务&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#Ⓜ️ 微软服务&disable-qtype-64=true&disable-qtype-65=true
-    "+.microsoft.com":
-    - https://1.1.1.1/dns-query#Ⓜ️ 微软服务&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#Ⓜ️ 微软服务&disable-qtype-64=true&disable-qtype-65=true
-    "+.microsoftstore.com":
-    - https://1.1.1.1/dns-query#Ⓜ️ 微软服务&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#Ⓜ️ 微软服务&disable-qtype-64=true&disable-qtype-65=true
-    bing.com:
-    - https://1.1.1.1/dns-query#Ⓜ️ 微软服务&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#Ⓜ️ 微软服务&disable-qtype-64=true&disable-qtype-65=true
-    "+.bing.com":
-    - https://1.1.1.1/dns-query#Ⓜ️ 微软服务&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#Ⓜ️ 微软服务&disable-qtype-64=true&disable-qtype-65=true
-    onedrive.com:
-    - https://1.1.1.1/dns-query#Ⓜ️ 微软服务&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#Ⓜ️ 微软服务&disable-qtype-64=true&disable-qtype-65=true
-    "+.onedrive.com":
-    - https://1.1.1.1/dns-query#Ⓜ️ 微软服务&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#Ⓜ️ 微软服务&disable-qtype-64=true&disable-qtype-65=true
-    live.com:
-    - https://1.1.1.1/dns-query#Ⓜ️ 微软服务&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#Ⓜ️ 微软服务&disable-qtype-64=true&disable-qtype-65=true
-    "+.live.com":
-    - https://1.1.1.1/dns-query#Ⓜ️ 微软服务&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#Ⓜ️ 微软服务&disable-qtype-64=true&disable-qtype-65=true
-    "+.office.com":
-    - https://1.1.1.1/dns-query#Ⓜ️ 微软服务&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#Ⓜ️ 微软服务&disable-qtype-64=true&disable-qtype-65=true
-    "+.office365.com":
-    - https://1.1.1.1/dns-query#Ⓜ️ 微软服务&disable-qtype-64=true&disable-qtype-65=true
-    - https://8.8.8.8/dns-query#Ⓜ️ 微软服务&disable-qtype-64=true&disable-qtype-65=true
-    apple.com:
-    - "https://1.1.1.1/dns-query#🍎 苹果服务&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🍎 苹果服务&disable-qtype-64=true&disable-qtype-65=true"
-    "+.apple.com":
-    - "https://1.1.1.1/dns-query#🍎 苹果服务&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🍎 苹果服务&disable-qtype-64=true&disable-qtype-65=true"
-    "+.icloud.com":
-    - "https://1.1.1.1/dns-query#🍎 苹果服务&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🍎 苹果服务&disable-qtype-64=true&disable-qtype-65=true"
-    steampowered.com:
-    - "https://1.1.1.1/dns-query#🎮 游戏平台&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🎮 游戏平台&disable-qtype-64=true&disable-qtype-65=true"
-    "+.steampowered.com":
-    - "https://1.1.1.1/dns-query#🎮 游戏平台&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🎮 游戏平台&disable-qtype-64=true&disable-qtype-65=true"
-    epicgames.com:
-    - "https://1.1.1.1/dns-query#🎮 游戏平台&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🎮 游戏平台&disable-qtype-64=true&disable-qtype-65=true"
-    "+.epicgames.com":
-    - "https://1.1.1.1/dns-query#🎮 游戏平台&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🎮 游戏平台&disable-qtype-64=true&disable-qtype-65=true"
-    bilibili.com:
-    - https://223.5.5.5/dns-query#DIRECT&disable-qtype-64=true&disable-qtype-65=true
-    - https://1.12.12.12/dns-query#DIRECT&disable-qtype-64=true&disable-qtype-65=true
-    "+.bilibili.com":
-    - https://223.5.5.5/dns-query#DIRECT&disable-qtype-64=true&disable-qtype-65=true
-    - https://1.12.12.12/dns-query#DIRECT&disable-qtype-64=true&disable-qtype-65=true
-    "+.bilivideo.com":
-    - https://223.5.5.5/dns-query#DIRECT&disable-qtype-64=true&disable-qtype-65=true
-    - https://1.12.12.12/dns-query#DIRECT&disable-qtype-64=true&disable-qtype-65=true
-    "+.hdslb.com":
-    - https://223.5.5.5/dns-query#DIRECT&disable-qtype-64=true&disable-qtype-65=true
-    - https://1.12.12.12/dns-query#DIRECT&disable-qtype-64=true&disable-qtype-65=true
+    # Claude 域名维护在 Rules/claude.list；核心域名及 ClaudeLocal 均可离线匹配。
     "+.anthropic.com":
     - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
     - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
     "+.claude.ai":
     - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
     - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.claude.app":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
     "+.claude.com":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.clau.de":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.claudemcpclient.com":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.claudemcpcontent.com":
     - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
     - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
     "+.claudeusercontent.com":
     - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
     - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.sentry.io":
+    "geosite:anthropic":
     - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
     - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.statsigapi.net":
+    # 域名走哪个组，就用哪个组解析；顺序和分流规则一致。
+    "rule-set:ChatGPT":
+    - "https://1.1.1.1/dns-query#🤖 ChatGPT&disable-qtype-64=true&disable-qtype-65=true"
+    - "https://8.8.8.8/dns-query#🤖 ChatGPT&disable-qtype-64=true&disable-qtype-65=true"
+    "rule-set:ClaudeLocal,Claude":
     - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
     - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.statsig.com":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.featureassets.org":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.prodregistryv2.org":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.datadoghq.com":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.datadoghq.eu":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.ddog-gov.com":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.intercom.io":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.intercomcdn.com":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.stripe.com":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.stripecdn.com":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.stripe.network":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.link.com":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.hcaptcha.com":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.proton.me":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.protonmail.com":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.protonmail.ch":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.pm.me":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.protonweb.com":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.protonstatus.com":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.protontech.ch":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.simplelogin.io":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.simplelogin.co":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.simplelogin.com":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.simplelogin.fr":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.slmail.me":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.passmail.com":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.passmail.net":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.passinbox.com":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.passfwd.com":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.aleeas.com":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.silomails.com":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.slmails.com":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.dralias.com":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.sift.com":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.siftscience.com":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.withpersona.com":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    "+.persona.com":
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    servd-anthropic-website.b-cdn.net:
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    anthropic.com.cdn.cloudflare.net:
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    anthropic.auth0.com:
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    anthropic-com.ghost.io:
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    browser-intake-us5-datadoghq.com:
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    browser-intake-us3-datadoghq.com:
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    browser-intake-ap1-datadoghq.com:
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    browser-intake-datadoghq.com:
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    cdn.usefathom.com:
-    - "https://1.1.1.1/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🧠 Claude&disable-qtype-64=true&disable-qtype-65=true"
-    # geosite / rule-set 会切断 mihomo 的域名批次并按顺序首个命中；
-    # gfw 收录 claude.ai、chatgpt.com 等，必须排在全部业务策略之后。
-    geosite:gfw:
+    "rule-set:Gemini":
+    - "https://1.1.1.1/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true"
+    - "https://8.8.8.8/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true"
+    "rule-set:DomesticAI":
+    - "https://223.5.5.5/dns-query#🇨🇳 国内 AI&disable-qtype-64=true&disable-qtype-65=true"
+    - "https://1.12.12.12/dns-query#🇨🇳 国内 AI&disable-qtype-64=true&disable-qtype-65=true"
+    "geosite:cn":
+    - "https://223.5.5.5/dns-query#DIRECT&disable-qtype-64=true&disable-qtype-65=true"
+    - "https://1.12.12.12/dns-query#DIRECT&disable-qtype-64=true&disable-qtype-65=true"
+    "rule-set:Grok,ForeignAI":
+    - "https://1.1.1.1/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true"
+    - "https://8.8.8.8/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true"
+    "rule-set:GitHub":
+    - "https://1.1.1.1/dns-query#🐙 GITHUB&disable-qtype-64=true&disable-qtype-65=true"
+    - "https://8.8.8.8/dns-query#🐙 GITHUB&disable-qtype-64=true&disable-qtype-65=true"
+    "rule-set:GoogleFCM":
+    - "https://1.1.1.1/dns-query#📢 谷歌FCM&disable-qtype-64=true&disable-qtype-65=true"
+    - "https://8.8.8.8/dns-query#📢 谷歌FCM&disable-qtype-64=true&disable-qtype-65=true"
+    "rule-set:MicrosoftStore,Bing,OneDrive,Microsoft":
+    - "https://1.1.1.1/dns-query#Ⓜ️ 微软服务&disable-qtype-64=true&disable-qtype-65=true"
+    - "https://8.8.8.8/dns-query#Ⓜ️ 微软服务&disable-qtype-64=true&disable-qtype-65=true"
+    "rule-set:Apple,ICloudStorage":
+    - "https://1.1.1.1/dns-query#🍎 苹果服务&disable-qtype-64=true&disable-qtype-65=true"
+    - "https://8.8.8.8/dns-query#🍎 苹果服务&disable-qtype-64=true&disable-qtype-65=true"
+    "rule-set:BilibiliHMT":
+    - "https://223.5.5.5/dns-query#DIRECT&disable-qtype-64=true&disable-qtype-65=true"
+    - "https://1.12.12.12/dns-query#DIRECT&disable-qtype-64=true&disable-qtype-65=true"
+    "rule-set:Bahamut":
+    - "https://1.1.1.1/dns-query#🚀 节点选择&disable-qtype-64=true&disable-qtype-65=true"
+    - "https://8.8.8.8/dns-query#🚀 节点选择&disable-qtype-64=true&disable-qtype-65=true"
+    "rule-set:YouTube":
+    - "https://1.1.1.1/dns-query#📹 油管视频&disable-qtype-64=true&disable-qtype-65=true"
+    - "https://8.8.8.8/dns-query#📹 油管视频&disable-qtype-64=true&disable-qtype-65=true"
+    "rule-set:ProxyMedia":
+    - "https://1.1.1.1/dns-query#🚀 节点选择&disable-qtype-64=true&disable-qtype-65=true"
+    - "https://8.8.8.8/dns-query#🚀 节点选择&disable-qtype-64=true&disable-qtype-65=true"
+    "rule-set:Telegram":
+    - "https://1.1.1.1/dns-query#📲 电报消息&disable-qtype-64=true&disable-qtype-65=true"
+    - "https://8.8.8.8/dns-query#📲 电报消息&disable-qtype-64=true&disable-qtype-65=true"
+    "rule-set:Games":
+    - "https://1.1.1.1/dns-query#🎮 游戏平台&disable-qtype-64=true&disable-qtype-65=true"
+    - "https://8.8.8.8/dns-query#🎮 游戏平台&disable-qtype-64=true&disable-qtype-65=true"
+    "rule-set:ProxyGFWlist":
+    - "https://1.1.1.1/dns-query#🚀 节点选择&disable-qtype-64=true&disable-qtype-65=true"
+    - "https://8.8.8.8/dns-query#🚀 节点选择&disable-qtype-64=true&disable-qtype-65=true"
+    # 兜底：gfw 收录 claude.ai、chatgpt.com 等，必须排在全部业务策略之后。
+    "geosite:gfw":
     - "https://1.1.1.1/dns-query#🐟 漏网之鱼&disable-qtype-64=true&disable-qtype-65=true"
     - "https://8.8.8.8/dns-query#🐟 漏网之鱼&disable-qtype-64=true&disable-qtype-65=true"
-    # 国内 DNS 兜底放在明确的业务策略之后。
     "rule-set:ChinaMaxDomain":
-    - https://223.5.5.5/dns-query#DIRECT&disable-qtype-64=true&disable-qtype-65=true
-    - https://1.12.12.12/dns-query#DIRECT&disable-qtype-64=true&disable-qtype-65=true
+    - "https://223.5.5.5/dns-query#DIRECT&disable-qtype-64=true&disable-qtype-65=true"
+    - "https://1.12.12.12/dns-query#DIRECT&disable-qtype-64=true&disable-qtype-65=true"
 disable-keep-alive: false
 tun:
   auto-detect-interface: true
@@ -730,6 +306,20 @@ proxy-groups:
   - "🚀 节点选择"
   - "🚀 手动切换"
   - "🎯 全球直连"
+  - "🇭🇰 香港节点"
+  - "🇸🇬 狮城节点"
+  - "🇯🇵 日本节点"
+  - "🇨🇳 台湾节点"
+  - "🇺🇸 美国节点"
+  - "🌐 其他地区"
+  - "⏬ 低倍率"
+- name: "🇨🇳 国内 AI"
+  type: select
+  proxies:
+  - "🎯 全球直连"
+  - "💰 省流优先"
+  - "🚀 节点选择"
+  - "🚀 手动切换"
   - "🇭🇰 香港节点"
   - "🇸🇬 狮城节点"
   - "🇯🇵 日本节点"
@@ -949,6 +539,73 @@ proxy-groups:
   include-all: true
   empty-fallback: REJECT
 rule-providers:
+  ClaudeLocal:
+    type: inline
+    behavior: classical
+    payload:
+      # BEGIN GENERATED CLAUDE LOCAL
+      - "DOMAIN-KEYWORD,anthropic"
+      - "DOMAIN-KEYWORD,claude"
+      - "DOMAIN-SUFFIX,anthropic.com"
+      - "DOMAIN-SUFFIX,claude.ai"
+      - "DOMAIN-SUFFIX,claude.com"
+      - "DOMAIN-SUFFIX,claude.app"
+      - "DOMAIN-SUFFIX,clau.de"
+      - "DOMAIN-SUFFIX,claudemcpclient.com"
+      - "DOMAIN-SUFFIX,claudemcpcontent.com"
+      - "DOMAIN-SUFFIX,claudeusercontent.com"
+      - "DOMAIN,servd-anthropic-website.b-cdn.net"
+      - "DOMAIN,anthropic.com.cdn.cloudflare.net"
+      - "DOMAIN,anthropic.auth0.com"
+      - "DOMAIN,anthropic-com.ghost.io"
+      - "DOMAIN-SUFFIX,sentry.io"
+      - "DOMAIN-SUFFIX,statsigapi.net"
+      - "DOMAIN-SUFFIX,statsig.com"
+      - "DOMAIN-SUFFIX,featureassets.org"
+      - "DOMAIN-SUFFIX,prodregistryv2.org"
+      - "DOMAIN-SUFFIX,intercom.io"
+      - "DOMAIN-SUFFIX,intercomcdn.com"
+      - "DOMAIN,browser-intake-us5-datadoghq.com"
+      - "DOMAIN,cdn.usefathom.com"
+      - "DOMAIN-SUFFIX,ddog-gov.com"
+      - "DOMAIN-KEYWORD,datadoghq"
+      - "DOMAIN-KEYWORD,datadog"
+      - "DOMAIN-SUFFIX,sift.com"
+      - "DOMAIN-SUFFIX,siftscience.com"
+      - "DOMAIN-KEYWORD,sift"
+      - "DOMAIN,fcmtoken.googleapis.com"
+      - "DOMAIN-SUFFIX,stripe.com"
+      - "DOMAIN-SUFFIX,stripecdn.com"
+      - "DOMAIN-SUFFIX,stripe.network"
+      - "DOMAIN-SUFFIX,link.com"
+      - "DOMAIN-SUFFIX,hcaptcha.com"
+      - "DOMAIN-SUFFIX,proton.me"
+      - "DOMAIN-SUFFIX,protonmail.com"
+      - "DOMAIN-SUFFIX,protonmail.ch"
+      - "DOMAIN-SUFFIX,pm.me"
+      - "DOMAIN-SUFFIX,protonweb.com"
+      - "DOMAIN-SUFFIX,protonstatus.com"
+      - "DOMAIN-SUFFIX,protontech.ch"
+      - "DOMAIN-SUFFIX,simplelogin.io"
+      - "DOMAIN-SUFFIX,simplelogin.co"
+      - "DOMAIN-SUFFIX,simplelogin.com"
+      - "DOMAIN-SUFFIX,simplelogin.fr"
+      - "DOMAIN-SUFFIX,slmail.me"
+      - "DOMAIN-SUFFIX,passmail.com"
+      - "DOMAIN-SUFFIX,passmail.net"
+      - "DOMAIN-SUFFIX,passinbox.com"
+      - "DOMAIN-SUFFIX,passfwd.com"
+      - "DOMAIN-SUFFIX,aleeas.com"
+      - "DOMAIN-SUFFIX,silomails.com"
+      - "DOMAIN-SUFFIX,slmails.com"
+      - "DOMAIN-SUFFIX,dralias.com"
+      - "DOMAIN-SUFFIX,withpersona.com"
+      - "DOMAIN-SUFFIX,persona.com"
+      - "IP-CIDR,160.79.104.0/21,no-resolve"
+      - "IP-CIDR6,2607:6bc0::/32,no-resolve"
+      - "IP-ASN,399358,no-resolve"
+      - "IP-CIDR,34.8.0.0/16,no-resolve"
+      # END GENERATED CLAUDE LOCAL
   BanAD:
     type: http
     behavior: classical
@@ -1169,66 +826,14 @@ rules:
 - DOMAIN-SUFFIX,weixin.qq.com,DIRECT
 - DOMAIN-SUFFIX,qq.com,DIRECT
 - DOMAIN-SUFFIX,wechat.com,DIRECT
+# Claude：UDP/QUIC 强制失败回落到 TCP。
+- AND,((RULE-SET,ClaudeLocal),(NETWORK,udp)),REJECT
+- AND,((RULE-SET,Claude),(NETWORK,udp)),REJECT
+- AND,((GEOSITE,anthropic),(NETWORK,udp)),REJECT
 - AND,((DOMAIN-SUFFIX,anthropic.com),(NETWORK,udp)),REJECT
 - AND,((DOMAIN-SUFFIX,claude.ai),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,claude.app),(NETWORK,udp)),REJECT
 - AND,((DOMAIN-SUFFIX,claude.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,clau.de),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,claudemcpclient.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,claudemcpcontent.com),(NETWORK,udp)),REJECT
 - AND,((DOMAIN-SUFFIX,claudeusercontent.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,sentry.io),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,statsigapi.net),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,statsig.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,featureassets.org),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,prodregistryv2.org),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,datadoghq.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,datadoghq.eu),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,ddog-gov.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,intercom.io),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,intercomcdn.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,stripe.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,stripecdn.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,stripe.network),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,link.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,hcaptcha.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,proton.me),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,protonmail.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,protonmail.ch),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,pm.me),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,protonweb.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,protonstatus.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,protontech.ch),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,simplelogin.io),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,simplelogin.co),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,simplelogin.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,simplelogin.fr),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,slmail.me),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,passmail.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,passmail.net),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,passinbox.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,passfwd.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,aleeas.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,silomails.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,slmails.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,dralias.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,sift.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,siftscience.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,withpersona.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-SUFFIX,persona.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN,servd-anthropic-website.b-cdn.net),(NETWORK,udp)),REJECT
-- AND,((DOMAIN,anthropic.com.cdn.cloudflare.net),(NETWORK,udp)),REJECT
-- AND,((DOMAIN,anthropic.auth0.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN,anthropic-com.ghost.io),(NETWORK,udp)),REJECT
-- AND,((DOMAIN,browser-intake-us5-datadoghq.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN,browser-intake-us3-datadoghq.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN,browser-intake-ap1-datadoghq.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN,browser-intake-datadoghq.com),(NETWORK,udp)),REJECT
-- AND,((DOMAIN,cdn.usefathom.com),(NETWORK,udp)),REJECT
-- AND,((GEOSITE,anthropic),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-KEYWORD,sift),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-KEYWORD,datadoghq),(NETWORK,udp)),REJECT
-- AND,((DOMAIN-KEYWORD,datadog),(NETWORK,udp)),REJECT
 - AND,((PROCESS-NAME,com.anthropic.claude),(NETWORK,udp)),REJECT
 - AND,((PROCESS-NAME,ch.protonmail.android),(NETWORK,udp)),REJECT
 - "PROCESS-NAME,com.anthropic.claude,🧠 Claude"
@@ -1237,6 +842,7 @@ rules:
 # ChatGPT / Claude 有意放在共享规则最前，优先命中专用组。
 - "RULE-SET,ChatGPT,🤖 ChatGPT"
 - "GEOSITE,anthropic,🧠 Claude"
+- "RULE-SET,ClaudeLocal,🧠 Claude"
 - "RULE-SET,Claude,🧠 Claude"
 - "IP-CIDR,160.79.104.0/21,🧠 Claude,no-resolve"
 - "RULE-SET,BanAD,🛑 广告拦截"
@@ -1244,7 +850,7 @@ rules:
 - RULE-SET,Reject,REJECT
 - RULE-SET,Gemini,✨ Google AI
 - "RULE-SET,Grok,🌍 国外 AI"
-- "RULE-SET,DomesticAI,🎯 全球直连"
+- "RULE-SET,DomesticAI,🇨🇳 国内 AI"
 - "RULE-SET,ForeignAI,🌍 国外 AI"
 - "RULE-SET,GitHub,🐙 GITHUB"
 - "RULE-SET,GoogleFCM,📢 谷歌FCM"

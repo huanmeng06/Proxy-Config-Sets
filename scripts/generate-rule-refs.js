@@ -7,6 +7,7 @@ const qxConfigPath = path.join(root, "Quantumult X", "Quantumult X.conf");
 const shadowrocketConfigPath = path.join(root, "Shadowrocket", "Shadowrocket.conf");
 const clashScriptPath = path.join(root, "Clash Verge Rev", "Clash Verge Rev.js");
 
+const androidPath = path.join(root, "Clash Meta for Android", "Clash Meta for Android.yaml");
 const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
 
 const allRules = manifest.sections.flatMap((section) =>
@@ -56,11 +57,25 @@ function buildShadowrocketBlock() {
   return manifest.sections
     .map((section) => {
       const lines = section.rules.map((rule) =>
-        `RULE-SET,${manifest.baseUrl}/${rule.file},${rule.policy.shadowrocket}`
+        [`RULE-SET,${manifest.baseUrl}/${rule.file},${rule.policy.shadowrocket}`,
+          ...(rule.file === "claude.list" ? claudeDomains.map(domain => `${domain},${rule.policy.shadowrocket}`) : [])
+        ].join("\n")
       );
       return [`# ${section.name}`, ...lines].join("\n");
     })
     .join("\n\n");
+}
+
+// 同一份快照用于 Clash 本地规则集及 Shadowrocket 域名兜底。
+const claudeRules = fs.readFileSync(path.join(root, manifest.localRulesDir, "claude.list"), "utf8")
+  .split("\n").map(line => line.trim()).filter(line => line && !line.startsWith("#"));
+const claudeDomains = claudeRules.filter(line => /^DOMAIN(-SUFFIX|-KEYWORD)?,/.test(line));
+if (!claudeDomains.includes("DOMAIN-SUFFIX,anthropic.com") || !claudeDomains.includes("DOMAIN-SUFFIX,claude.ai")) {
+  throw new Error("Missing Claude core rules");
+}
+
+function buildShadowrocketClaudeUdpBlock() {
+  return claudeDomains.map(rule => `AND,((${rule}),(PROTOCOL,UDP)),REJECT`).join("\n");
 }
 
 function buildClashProviderBlock() {
@@ -90,6 +105,14 @@ function updateFile(file, updater) {
 
 assertLocalRulesExist();
 
+for (const [file, prefix, format] of [
+  [clashScriptPath, "    // ", rule => `    ${JSON.stringify(rule)},`],
+  [androidPath, "      # ", rule => `      - ${JSON.stringify(rule)}`]
+]) {
+  updateFile(file, content => replaceBlock(content, prefix + "BEGIN GENERATED CLAUDE LOCAL",
+    prefix + "END GENERATED CLAUDE LOCAL", claudeRules.map(format).join("\n")));
+}
+
 updateFile(qxConfigPath, (content) =>
   replaceBlock(
     content,
@@ -105,6 +128,15 @@ updateFile(shadowrocketConfigPath, (content) =>
     "# BEGIN GENERATED RULES",
     "# END GENERATED RULES",
     buildShadowrocketBlock()
+  )
+);
+
+updateFile(shadowrocketConfigPath, (content) =>
+  replaceBlock(
+    content,
+    "# BEGIN GENERATED CLAUDE UDP",
+    "# END GENERATED CLAUDE UDP",
+    buildShadowrocketClaudeUdpBlock()
   )
 );
 

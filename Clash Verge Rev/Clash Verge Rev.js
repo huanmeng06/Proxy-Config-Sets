@@ -22,6 +22,7 @@ function main(config, profileName) {
     claude: "🧠 Claude",
     gemini: "✨ Google AI",
     foreignAi: "🌍 国外 AI",
+    domesticAi: "🇨🇳 国内 AI",
     youtube: "📹 油管视频",
     microsoft: "Ⓜ️ 微软服务",
     apple: "🍎 苹果服务",
@@ -154,6 +155,8 @@ function main(config, profileName) {
   // 每组的第一项是默认值；后面先排功能项，再排地区，低倍率最后。
   // 国外组不直接放 DIRECT，避免业务走代理而 DNS 却回到本地网络。
   const serviceChoices = [...(hasLowRate ? saverChoice : hkChoice), GROUP.node, GROUP.manual, GROUP.direct, ...regionChoices, ...lowRateChoice];
+  // 国内 AI 使用独立可切换组；全球直连置首，作为默认出口。
+  const domesticAiChoices = unique([GROUP.direct, ...serviceChoices.filter(choice => choice !== GROUP.direct)]);
 
   const proxyGroups = [
     selectGroup(GROUP.node, [...regionChoices, GROUP.manual, ...chainNames, ...lowRateChoice]),
@@ -188,6 +191,7 @@ function main(config, profileName) {
     selectGroup(GROUP.claude, claudeNames.length > 0 ? claudeNames : ["REJECT"]),
     selectGroup(GROUP.gemini, googleAiNames.length > 0 ? googleAiNames : ["REJECT"]),
     selectGroup(GROUP.foreignAi, aiChoices),
+    selectGroup(GROUP.domesticAi, domesticAiChoices),
     ...[GROUP.youtube, GROUP.microsoft, GROUP.apple, GROUP.games]
       .map(name => selectGroup(name, serviceChoices)),
     selectGroup(GROUP.ads, ["REJECT", "DIRECT"]),
@@ -286,70 +290,74 @@ function main(config, profileName) {
     };
   }
 
-  const claudeSuffixes = [
-    "anthropic.com",
-    "claude.ai",
-    "claude.app",
-    "claude.com",
-    "clau.de",
-    "claudemcpclient.com",
-    "claudemcpcontent.com",
-    "claudeusercontent.com",
-    "sentry.io",
-    "statsigapi.net",
-    "statsig.com",
-    "featureassets.org",
-    "prodregistryv2.org",
-    "datadoghq.com",
-    "datadoghq.eu",
-    "ddog-gov.com",
-    "intercom.io",
-    "intercomcdn.com",
-    // Stripe checkout geolocates currency from this IP. Keep it on Claude's US exit.
-    "stripe.com",
-    "stripecdn.com",
-    "stripe.network",
-    "link.com",
-    "hcaptcha.com",
-    // Proton Mail / SimpleLogin hide-my-email: same US exit as Claude.
-    "proton.me",
-    "protonmail.com",
-    "protonmail.ch",
-    "pm.me",
-    "protonweb.com",
-    "protonstatus.com",
-    "protontech.ch",
-    "simplelogin.io",
-    "simplelogin.co",
-    "simplelogin.com",
-    "simplelogin.fr",
-    "slmail.me",
-    "passmail.com",
-    "passmail.net",
-    "passinbox.com",
-    "passfwd.com",
-    "aleeas.com",
-    "silomails.com",
-    "slmails.com",
-    "dralias.com",
-    // Sift fraud SDK suffix; wide sift/datadog keywords live in claude.list.
-    "sift.com",
-    "siftscience.com",
-    // Persona shares Claude US exit. Coffee test sites stay outside business routing.
-    "withpersona.com",
-    "persona.com"
+  // 不依赖远端下载或缓存；保留核心域名的额外显式保护。
+  const claudeLocal = [
+    // BEGIN GENERATED CLAUDE LOCAL
+    "DOMAIN-KEYWORD,anthropic",
+    "DOMAIN-KEYWORD,claude",
+    "DOMAIN-SUFFIX,anthropic.com",
+    "DOMAIN-SUFFIX,claude.ai",
+    "DOMAIN-SUFFIX,claude.com",
+    "DOMAIN-SUFFIX,claude.app",
+    "DOMAIN-SUFFIX,clau.de",
+    "DOMAIN-SUFFIX,claudemcpclient.com",
+    "DOMAIN-SUFFIX,claudemcpcontent.com",
+    "DOMAIN-SUFFIX,claudeusercontent.com",
+    "DOMAIN,servd-anthropic-website.b-cdn.net",
+    "DOMAIN,anthropic.com.cdn.cloudflare.net",
+    "DOMAIN,anthropic.auth0.com",
+    "DOMAIN,anthropic-com.ghost.io",
+    "DOMAIN-SUFFIX,sentry.io",
+    "DOMAIN-SUFFIX,statsigapi.net",
+    "DOMAIN-SUFFIX,statsig.com",
+    "DOMAIN-SUFFIX,featureassets.org",
+    "DOMAIN-SUFFIX,prodregistryv2.org",
+    "DOMAIN-SUFFIX,intercom.io",
+    "DOMAIN-SUFFIX,intercomcdn.com",
+    "DOMAIN,browser-intake-us5-datadoghq.com",
+    "DOMAIN,cdn.usefathom.com",
+    "DOMAIN-SUFFIX,ddog-gov.com",
+    "DOMAIN-KEYWORD,datadoghq",
+    "DOMAIN-KEYWORD,datadog",
+    "DOMAIN-SUFFIX,sift.com",
+    "DOMAIN-SUFFIX,siftscience.com",
+    "DOMAIN-KEYWORD,sift",
+    "DOMAIN,fcmtoken.googleapis.com",
+    "DOMAIN-SUFFIX,stripe.com",
+    "DOMAIN-SUFFIX,stripecdn.com",
+    "DOMAIN-SUFFIX,stripe.network",
+    "DOMAIN-SUFFIX,link.com",
+    "DOMAIN-SUFFIX,hcaptcha.com",
+    "DOMAIN-SUFFIX,proton.me",
+    "DOMAIN-SUFFIX,protonmail.com",
+    "DOMAIN-SUFFIX,protonmail.ch",
+    "DOMAIN-SUFFIX,pm.me",
+    "DOMAIN-SUFFIX,protonweb.com",
+    "DOMAIN-SUFFIX,protonstatus.com",
+    "DOMAIN-SUFFIX,protontech.ch",
+    "DOMAIN-SUFFIX,simplelogin.io",
+    "DOMAIN-SUFFIX,simplelogin.co",
+    "DOMAIN-SUFFIX,simplelogin.com",
+    "DOMAIN-SUFFIX,simplelogin.fr",
+    "DOMAIN-SUFFIX,slmail.me",
+    "DOMAIN-SUFFIX,passmail.com",
+    "DOMAIN-SUFFIX,passmail.net",
+    "DOMAIN-SUFFIX,passinbox.com",
+    "DOMAIN-SUFFIX,passfwd.com",
+    "DOMAIN-SUFFIX,aleeas.com",
+    "DOMAIN-SUFFIX,silomails.com",
+    "DOMAIN-SUFFIX,slmails.com",
+    "DOMAIN-SUFFIX,dralias.com",
+    "DOMAIN-SUFFIX,withpersona.com",
+    "DOMAIN-SUFFIX,persona.com",
+    "IP-CIDR,160.79.104.0/21,no-resolve",
+    "IP-CIDR6,2607:6bc0::/32,no-resolve",
+    "IP-ASN,399358,no-resolve",
+    "IP-CIDR,34.8.0.0/16,no-resolve",
+    // END GENERATED CLAUDE LOCAL
   ];
-  const claudeExactDomains = [
-    "servd-anthropic-website.b-cdn.net",
-    "anthropic.com.cdn.cloudflare.net",
-    "anthropic.auth0.com",
-    "anthropic-com.ghost.io",
-    "browser-intake-us5-datadoghq.com",
-    "browser-intake-us3-datadoghq.com",
-    "browser-intake-ap1-datadoghq.com",
-    "browser-intake-datadoghq.com",
-    "cdn.usefathom.com"
-  ];
+  config["rule-providers"].ClaudeLocal = { type: "inline", behavior: "classical", payload: claudeLocal };
+  const CLAUDE_CORE = ["anthropic.com", "claude.ai", "claude.com", "claudeusercontent.com"];
   const claudeProcessNames = [
     "Claude",
     "Claude Helper",
@@ -398,12 +406,10 @@ function main(config, profileName) {
     `DOMAIN-SUFFIX,wechat.com,DIRECT`,
 
     // Claude/Anthropic: UDP/QUIC 强制失败回落到 TCP；进程规则只覆盖 Claude，不覆盖 ChatGPT/Codex。
-    ...claudeSuffixes.map(domain => `AND,((DOMAIN-SUFFIX,${domain}),(NETWORK,udp)),REJECT`),
-    ...claudeExactDomains.map(domain => `AND,((DOMAIN,${domain}),(NETWORK,udp)),REJECT`),
+    `AND,((RULE-SET,ClaudeLocal),(NETWORK,udp)),REJECT`,
+    `AND,((RULE-SET,Claude),(NETWORK,udp)),REJECT`,
     `AND,((GEOSITE,anthropic),(NETWORK,udp)),REJECT`,
-    `AND,((DOMAIN-KEYWORD,sift),(NETWORK,udp)),REJECT`,
-    `AND,((DOMAIN-KEYWORD,datadoghq),(NETWORK,udp)),REJECT`,
-    `AND,((DOMAIN-KEYWORD,datadog),(NETWORK,udp)),REJECT`,
+    ...CLAUDE_CORE.map(domain => `AND,((DOMAIN-SUFFIX,${domain}),(NETWORK,udp)),REJECT`),
     `AND,((PROCESS-PATH-REGEX,(?i)/Claude\\.app/),(NETWORK,udp)),REJECT`,
     ...claudeProcessNames.map(name => `AND,((PROCESS-NAME,${name}),(NETWORK,udp)),REJECT`),
     `PROCESS-PATH-REGEX,(?i)/Claude\\.app/,${GROUP.claude}`,
@@ -411,10 +417,9 @@ function main(config, profileName) {
     ...claudeProcessNames.map(name => `PROCESS-NAME,${name},${GROUP.claude}`),
     ...chatgptProcessNames.map(name => `PROCESS-NAME,${name},${GROUP.chatgpt}`),
     // ChatGPT / Claude 有意放在共享规则最前，优先命中专用组。
-    // ChatGPT / Claude 域名走远端 RULE-SET，避免规则页再展开几十条 DomainSuffix。
-    // UDP REJECT、进程名、nameserver-policy 仍由本脚本生成。
     `RULE-SET,ChatGPT,${GROUP.chatgpt}`,
     `GEOSITE,anthropic,${GROUP.claude}`,
+    `RULE-SET,ClaudeLocal,${GROUP.claude}`,
     `RULE-SET,Claude,${GROUP.claude}`,
     `IP-CIDR,160.79.104.0/21,${GROUP.claude},no-resolve`,
 
@@ -425,7 +430,7 @@ function main(config, profileName) {
 
     `RULE-SET,Gemini,${GROUP.gemini}`,
     `RULE-SET,Grok,${GROUP.foreignAi}`,
-    `RULE-SET,DomesticAI,${GROUP.direct}`,
+    `RULE-SET,DomesticAI,${GROUP.domesticAi}`,
     `RULE-SET,ForeignAI,${GROUP.foreignAi}`,
     `RULE-SET,GitHub,${GROUP.github}`,
     `RULE-SET,GoogleFCM,${GROUP.node}`,
@@ -488,10 +493,11 @@ function main(config, profileName) {
     `https://1.1.1.1/dns-query#${group}`,
     `https://8.8.8.8/dns-query#${group}`
   ].map(withQtypeDrop);
-  const directChinaDns = [
-    "https://223.5.5.5/dns-query#DIRECT",
-    "https://1.12.12.12/dns-query#DIRECT"
+  const chinaDnsForGroup = group => [
+    `https://223.5.5.5/dns-query#${group}`,
+    `https://1.12.12.12/dns-query#${group}`
   ].map(withQtypeDrop);
+  const directChinaDns = chinaDnsForGroup("DIRECT");
   const asList = (value) => value == null ? [] : (Array.isArray(value) ? value : [value]);
   const inheritedProxyServerNS = unique(asList(inheritedDns["proxy-server-nameserver"]));
   // 未分类国外域名跟随“漏网之鱼”当前选择；选 ISP 节点时，DNS 也走同一条链。
@@ -500,69 +506,52 @@ function main(config, profileName) {
     ? inheritedDns["fake-ip-filter"]
     : [];
 
-  // 每个业务组的 DNS 使用同名业务组作为出站选择；业务组已去掉 DIRECT。
+  // 域名走哪个组，就用哪个组解析。域名一律引用 Rules 里的规则集，不在这里另写；顺序和分流规则一致。
   const claudeDns = dnsForGroup(GROUP.claude);
-  const claudeNameserverPolicy = Object.fromEntries([
-    ...claudeSuffixes.map(domain => [`+.${domain}`, claudeDns]),
-    ...claudeExactDomains.map(domain => [domain, claudeDns]),
-    ["+.withpersona.com", claudeDns],
-    ["+.persona.com", claudeDns],
-    ["+.datadoghq.com", claudeDns]
-  ]);
-  const googleAiDns = dnsForGroup(GROUP.gemini);
-  const googleAiDnsPolicy = Object.fromEntries([
-    "gemini.google.com", "+.gemini.google.com", "ai.google.dev", "aistudio.google.com", "+.generativelanguage.googleapis.com",
-    "antigravity.google", "+.antigravity.google",
-    "antigravity.google.com", "+.antigravity.google.com",
-    "antigravity-unleash.goog", "+.antigravity-unleash.goog",
-    "antigravity-hub-auto-updater-974169037036.us-central1.run.app",
-    "cloudcode-pa.googleapis.com", "daily-cloudcode-pa.googleapis.com", "daily-cloudcode-pa.sandbox.googleapis.com",
-    "aicode.googleapis.com", "businessaicode.googleapis.com", "aiplatform.googleapis.com", "feedback-pa.googleapis.com",
-    "jules.google.com", "labs.google", "+.labs.google",
-    "accounts.google.com", "oauth2.googleapis.com", "www.googleapis.com", "apis.google.com",
-  ].map(domain => [domain, googleAiDns]));
-  const dnsDomainsByGroup = {
-    [GROUP.github]: ["github.com", "+.github.com", "+.githubusercontent.com", "+.githubassets.com", "raw.githubusercontent.com"],
-    [GROUP.telegram]: ["telegram.org", "+.telegram.org", "t.me", "telegram.me"],
-    [GROUP.chatgpt]: ["chatgpt.com", "+.chatgpt.com", "+.openai.com", "+.oaiusercontent.com"],
-    [GROUP.claude]: claudeSuffixes.map(domain => `+.${domain}`).concat(claudeExactDomains),
-    [GROUP.direct]: ["deepseek.com", "+.deepseek.com", "deepseeksvc.com", "+.deepseeksvc.com", "kimi.com", "+.kimi.com", "platform.kimi.ai", "qwen.ai", "+.qwen.ai", "yuanbao.tencent.com", "+.yuanbao.tencent.com", "bigmodel.cn", "+.bigmodel.cn"],
-    [GROUP.foreignAi]: ["perplexity.ai", "+.perplexity.ai", "mistral.ai", "+.mistral.ai", "cursor.com", "+.cursor.com", "cursor.sh", "+.cursor.sh", "api.groq.com", "api.together.xyz",
-      "x.ai", "+.x.ai", "x.com", "+.x.com", "+.twitter.com"],
-    [GROUP.node]: ["fcm.googleapis.com", "+.googleapis.com", "+.gstatic.com", "bahamut.com.tw", "+.bahamut.com.tw",
-      "spotify.com", "+.spotify.com", "twitch.tv", "+.twitch.tv", "soundcloud.com", "+.soundcloud.com"],
-    [GROUP.youtube]: ["youtube.com", "+.youtube.com", "youtu.be", "+.googlevideo.com", "+.ytimg.com", "+.ggpht.com"],
-    [GROUP.microsoft]: ["microsoft.com", "+.microsoft.com", "+.microsoftstore.com", "bing.com", "+.bing.com", "onedrive.com", "+.onedrive.com", "live.com", "+.live.com", "+.office.com", "+.office365.com"],
-    [GROUP.apple]: ["apple.com", "+.apple.com", "+.icloud.com"],
-    [GROUP.games]: ["steampowered.com", "+.steampowered.com", "epicgames.com", "+.epicgames.com"]
+  const priorityDnsPolicy = {
+    ...Object.fromEntries(CLAUDE_CORE.map(domain => [`+.${domain}`, claudeDns])),
+    "geosite:anthropic": claudeDns,
+    "rule-set:ChatGPT": dnsForGroup(GROUP.chatgpt),
+    "rule-set:ClaudeLocal,Claude": claudeDns,
+    "rule-set:Gemini": dnsForGroup(GROUP.gemini),
+    "rule-set:DomesticAI": chinaDnsForGroup(GROUP.domesticAi)
   };
-  const serviceDnsPolicy = {};
-  for (const [group, domains] of Object.entries(dnsDomainsByGroup)) {
-    const resolver = dnsForGroup(group);
-    for (const domain of domains) serviceDnsPolicy[domain] = resolver;
-  }
-  const domesticServiceDnsPolicy = {};
-  for (const domain of [
-    "bilibili.com", "+.bilibili.com", "+.bilivideo.com", "+.hdslb.com"
-  ]) domesticServiceDnsPolicy[domain] = directChinaDns;
-
-  // 保留订阅 policy，但移除与 Claude 重叠、与 Google AI 同名，以及由脚本统一置末的 geosite:gfw / ChinaMax 条目。
+  const serviceDnsPolicy = {
+    // 国内域名走直连国内加密 DNS。
+    "geosite:cn": directChinaDns,
+    "rule-set:Grok,ForeignAI": dnsForGroup(GROUP.foreignAi),
+    "rule-set:GitHub": dnsForGroup(GROUP.github),
+    "rule-set:GoogleFCM": dnsForGroup(GROUP.node),
+    "rule-set:MicrosoftStore,Bing,OneDrive,Microsoft": dnsForGroup(GROUP.microsoft),
+    "rule-set:Apple,ICloudStorage": dnsForGroup(GROUP.apple),
+    "rule-set:BilibiliHMT": directChinaDns,
+    "rule-set:Bahamut": dnsForGroup(GROUP.node),
+    "rule-set:YouTube": dnsForGroup(GROUP.youtube),
+    "rule-set:ProxyMedia": dnsForGroup(GROUP.node),
+    "rule-set:Telegram": dnsForGroup(GROUP.telegram),
+    "rule-set:Games": dnsForGroup(GROUP.games),
+    "rule-set:ProxyGFWlist": dnsForGroup(GROUP.node),
+    // 兜底：gfw 收录 claude.ai、chatgpt.com 等，必须排在全部业务策略之后。
+    "geosite:gfw": ordinaryDns,
+    "rule-set:ChinaMaxDomain": directChinaDns
+  };
+  // 保留订阅自带的 policy，同名条目以脚本为准。
   const inheritedPolicy = inheritedDns["nameserver-policy"] && typeof inheritedDns["nameserver-policy"] === "object"
     ? inheritedDns["nameserver-policy"]
     : {};
-  const claudePolicyKeys = [...claudeSuffixes, ...claudeExactDomains].map(domain => String(domain).toLowerCase());
-  const policyKeyOverlapsClaude = (key) => {
-    const normalized = String(key || "").toLowerCase().replace(/^\+\./, "");
-    if (!normalized || normalized.includes(":") || normalized.includes("/")) return false;
-    return claudePolicyKeys.some(domain => {
-      const candidate = domain.replace(/^\+\./, "");
-      return normalized === candidate || normalized.endsWith(`.${candidate}`) || candidate.endsWith(`.${normalized}`);
-    });
-  };
+  // 清除父域、子域、通配符及关键词冲突，避免订阅覆盖专用 DNS。
+  const protectedDomains = claudeLocal.filter(rule => /^DOMAIN(-SUFFIX|-KEYWORD)?,/.test(rule))
+    .map(rule => rule.split(","));
+  const overlapsClaude = key => key.toLowerCase().split(",").some(raw => {
+    const domain = raw.trim().replace(/^[+*.]+|\.+$/g, "");
+    if (!domain || domain.includes(":") || domain.includes("/")) return false;
+    return protectedDomains.some(([type, value]) => type === "DOMAIN-KEYWORD"
+      ? domain.includes(value)
+      : domain === value || domain.endsWith("." + value) || value.endsWith("." + domain));
+  });
   const compatibleInheritedPolicy = Object.fromEntries(
-    Object.entries(inheritedPolicy).filter(([key]) =>
-      key !== "rule-set:ChinaMaxDomain" && key !== "geosite:gfw" && !policyKeyOverlapsClaude(key) && !Object.hasOwn(googleAiDnsPolicy, key.toLowerCase())
-    )
+    Object.entries(inheritedPolicy).filter(([key]) => !overlapsClaude(key) &&
+      !Object.hasOwn(priorityDnsPolicy, key) && !Object.hasOwn(serviceDnsPolicy, key))
   );
 
   config.dns = {
@@ -590,20 +579,11 @@ function main(config, profileName) {
     "direct-nameserver": ordinaryDns,
     "direct-nameserver-follow-policy": true,
     "fallback": [],
+    // mihomo 按顺序匹配：Claude 和 AI 先于订阅自带的条目，其余业务在后。
     "nameserver-policy": {
-      // mihomo 按批次检查 DNS policy；Google AI 要先于 geosite 等宽泛匹配器。
-      ...googleAiDnsPolicy,
+      ...priorityDnsPolicy,
       ...compatibleInheritedPolicy,
-      // 其余国内域名走直连国内加密 DNS。
-      "geosite:cn": directChinaDns,
-      ...serviceDnsPolicy,
-      ...domesticServiceDnsPolicy,
-      ...claudeNameserverPolicy,
-      // geosite / rule-set 会切断 mihomo 的域名批次并按顺序首个命中；
-      // gfw 收录 claude.ai、chatgpt.com 等，必须排在全部业务策略之后。
-      "geosite:gfw": dnsForGroup(GROUP.fallback),
-      // 只补国内 DNS 兜底，不抢先匹配明确的业务 DNS 策略。
-      "rule-set:ChinaMaxDomain": directChinaDns
+      ...serviceDnsPolicy
     },
     "fake-ip-filter": unique([
       ...inheritedFakeIpFilter,

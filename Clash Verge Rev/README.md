@@ -42,7 +42,7 @@ Claude 只显示已由脚本设置 `dialer-proxy=📡 链式入口` 的 ISP 出�
 
 - TUN 排除网段为空；不再生成校园网 DHCP DNS、认证页规则或旧域名清理逻辑。堆栈由客户端设置管理。
 - 自定义网站规则统一写在 `Rules/*.list`，直连网站在 `direct.list` 顶部。
-- 订阅继承的 `nameserver-policy` 会继续保留；与 Claude 专用域名直接重叠的继承项会被脚本剔除；`rule-set:ChinaMaxDomain` 由脚本置于末尾作为兜底，节点 DNS 不变。
+- Claude 使用远程规则与本地 `ClaudeLocal` 快照共同匹配 DNS、UDP 拦截和分流。与快照域名冲突的订阅 DNS 条目会被移除。其余订阅继承的 `nameserver-policy` 会继续保留，但排在 Claude 和 AI 之后；其他业务域名的 DNS 引用 `Rules/*.list`，走哪个组就用哪个组解析；`rule-set:ChinaMaxDomain` 由脚本置于末尾作为兜底，节点 DNS 不变。
 - `🤖 ChatGPT` / `✨ Google AI` / `🌍 国外 AI`（含 Grok）直接列出机场节点，排除香港和低倍率/下载节点（Shadowrocket、Quantumult X、CMFA 使用同一套节点名过滤）；不再提供地区组、`🚀 手动切换` 或链式节点选项，节点失效时需手动切换。本脚本另外允许 `✨ Google AI` 手动选香港节点（排在最后），`🤖 ChatGPT` 可选 `🎯 全球直连`。
-- 国内 AI 固定跟随 `🎯 全球直连`，不再有单独的组。
+- `🇨🇳 国内 AI` 使用独立选择组，默认 `🎯 全球直连`，国内 DoH 跟随该组且优先于 `geosite:cn`；可按需改选省流优先、节点选择、手动切换或地区组。
 - Netflix、网易云音乐、DeepSeek 独立组和泄漏测试站点不再作为正式分流。

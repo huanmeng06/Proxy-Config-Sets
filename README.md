@@ -46,7 +46,7 @@ direct.list              icloud-storage.list
 
 兼容说明：仓库仍保留旧版 `ai.list`、`deepseek.list`、`netflix.list`、`netease-music.list`、`leak.list`，仅供历史配置读取；它们不在当前 `manifest/rules.json`，也不会进入当前生成的三端配置。
 
-`claude.list` 现在包含 Anthropic 核心域，以及必须同出口的 Stripe / Proton Mail / SimpleLogin / Sift / Datadog / Persona；coffee 测试站点不进入正式分流。Clash 脚本通过 RULE-SET 分流这些域。`chatgpt.list` 含 `codexradar.com`。不要把 `protonvpn.com` 写进 Claude。 微软商店规则仍保留在 `microsoft-store.list`，但用户可见策略统一为 `Ⓜ️ 微软服务`；测试站点不进入正式规则，硬 REJECT 使用 `reject.list`。自己常用的直连网站（`deepl.com`、`canva.com` 等）写在 `direct.list` 顶部。UDP AND、进程名、校园认证仍写在客户端。
+`claude.list` 现在包含 Anthropic 核心域，以及必须同出口的 Stripe / Proton Mail / SimpleLogin / Sift / Datadog / Persona；coffee 测试站点不进入正式分流。Clash Verge Rev 和 CMFA 的分流、UDP 拦截和 DNS 都引用这个文件，同时使用内嵌的 `ClaudeLocal` 快照兜底；Shadowrocket 的 UDP 拦截和域名分流兜底由它生成，改完 `claude.list` 要运行一次 `node scripts/generate-rule-refs.js`。`chatgpt.list` 含 `codexradar.com`。不要把 `protonvpn.com` 写进 Claude。 微软商店规则仍保留在 `microsoft-store.list`，但用户可见策略统一为 `Ⓜ️ 微软服务`；测试站点不进入正式规则，硬 REJECT 使用 `reject.list`。自己常用的直连网站（`deepl.com`、`canva.com` 等）写在 `direct.list` 顶部。进程名、校园认证仍写在客户端。
 
 `✨ Google AI`（原 Gemini 策略组）让 Gemini、Antigravity、Jules、Google Labs 和 Google 共用登录域名走同一出口；Gmail、YouTube、Play 登录也会使用该组。Antigravity 的 CLI 下载仍走 `🚀 节点选择`。改名后各客户端不会保留该组的手动选择，导入或更新配置后请重新选一次节点。`gemini.list` 订阅地址和 `Gemini.png` 图标不变。
 
@@ -82,14 +82,14 @@ Clash Verge Rev、CMFA 和 Shadowrocket 使用同一套精简后的策略组；Q
 | 类别 | 策略组 |
 | --- | --- |
 | 基础 | `🚀 节点选择`、`🚀 手动切换`、`💰 省流优先`、`🎯 全球直连`、`📡 链式入口`、`🐟 漏网之鱼` |
-| AI | `🤖 ChatGPT`、`🧠 Claude`、`✨ Google AI`、`🌍 国外 AI`（含 Grok） |
+| AI | `🇨🇳 国内 AI`、`🤖 ChatGPT`、`🧠 Claude`、`✨ Google AI`、`🌍 国外 AI`（含 Grok） |
 | 服务 | `📲 电报消息`、`🐙 GITHUB`、`📹 油管视频`、`Ⓜ️ 微软服务`、`🍎 苹果服务`、`🎮 游戏平台` |
 | 地区 | 香港、狮城、日本、台湾、美国（自动测速），`🌐 其他地区`（手动选） |
 | 其他 | `🛑 广告拦截`（含应用净化）、低倍率（排在最后） |
 
-没有单独分组的规则仍然保留，只是改了去向，所以改一次 `Rules/*.list` 四端都生效：
+各业务沿用共享规则，所以改一次 `Rules/*.list` 四端都生效：
 
-- 国内 AI、国内媒体、哔哩哔哩 → `🎯 全球直连`。
+- 国内 AI → 独立的 `🇨🇳 国内 AI` 组（默认 `🎯 全球直连`，也可选择省流、节点或地区出口）；国内媒体、哔哩哔哩仍走 `🎯 全球直连`。
 - 国外媒体（Netflix、Disney+ 等）、巴哈姆特 → `🚀 节点选择`。
 - 家宽节点不再建地区组，在 AI 组或 `🚀 手动切换` 里直接选。
 
@@ -106,7 +106,7 @@ Clash Verge Rev、CMFA 和 Shadowrocket 提供 `💰 省流优先`（fallback）
 - 默认走省流优先：`📹 油管视频`、`Ⓜ️ 微软服务`、`🍎 苹果服务`、`🎮 游戏平台`、`🐙 GITHUB`、`📲 电报消息`。
 - 可以手动选省流优先，默认不变：`🐟 漏网之鱼`。
 - 服务组的选项顺序：省流优先、节点选择、手动切换、全球直连，然后是各地区，低倍率最后。第一项是默认值。
-- AI 组不提供省流优先和低倍率，避免落到香港节点。
+- ChatGPT / Google AI / 国外 AI 不提供省流优先和低倍率，避免落到香港节点。国内 AI 组按服务组顺序提供这些出口，全球直连默认。
 - 检测间隔：Clash Verge Rev 为 120 秒，CMFA 和 Shadowrocket 为 600 秒。
 - 只能识别连不上，不能识别速度慢或流媒体未解锁，这些情况需要手动切换节点。
 - 客户端可能保留更新前的手动选择，更新后请检查这些组。
@@ -119,7 +119,7 @@ Clash Verge Rev、CMFA 和 Shadowrocket 提供 `💰 省流优先`（fallback）
 
 ### 只新增一条规则
 
-只改对应的 `Rules/*.list`，不用改 manifest，也不用跑生成脚本。
+只改对应的 `Rules/*.list`，不用改 manifest，也不用跑生成脚本（`claude.list` 例外，见上文）。
 
 例如给 GitHub 加一条：
 
@@ -211,7 +211,9 @@ Clash 的 provider 名称在 `clashProviders`：
 
 ## generated block
 
-生成脚本只会替换这些区域：
+更新 `claude.list` 后运行 `node scripts/generate-rule-refs.js` 和 `node scripts/test-protection.js`。远程与本地规则取并集；删除规则也要更新客户端配置，否则旧快照仍会匹配。Clash 本地快照包含共享地址段 `34.8.0.0/16`，可能影响非 Claude 的 UDP。Shadowrocket 只生成域名兜底，不接管系统 DNS。
+
+生成脚本更新以下区域：
 
 ```text
 Quantumult X/Quantumult X.conf
@@ -221,10 +223,18 @@ Quantumult X/Quantumult X.conf
 Shadowrocket/Shadowrocket.conf
 # BEGIN GENERATED RULES
 # END GENERATED RULES
+# BEGIN GENERATED CLAUDE UDP
+# END GENERATED CLAUDE UDP
+
+Clash Meta for Android/Clash Meta for Android.yaml
+# BEGIN GENERATED CLAUDE LOCAL
+# END GENERATED CLAUDE LOCAL
 
 Clash Verge Rev/Clash Verge Rev.js
 // BEGIN GENERATED RULE PROVIDERS
 // END GENERATED RULE PROVIDERS
+// BEGIN GENERATED CLAUDE LOCAL
+// END GENERATED CLAUDE LOCAL
 ```
 
 不要手改 block 中间的内容，下次生成会覆盖。

@@ -2,7 +2,8 @@
 # Claude / Anthropic + checkout / mail / telemetry that must share the same exit
 # Stripe, Proton Mail / SimpleLogin, Sift, Datadog, coffee, Persona.
 # Do NOT add protonvpn.com / protonvpn.ch (standalone VPN).
-# PROCESS-NAME, AND UDP REJECT, and GEOSITE stay in client configs.
+# Clash reads this file for routing, UDP reject and DNS; the Shadowrocket UDP block is generated from it
+# (run scripts/generate-rule-refs.js after editing). PROCESS-NAME and GEOSITE stay in client configs.
 
 # Core
 DOMAIN-KEYWORD,anthropic
@@ -30,6 +31,7 @@ DOMAIN-SUFFIX,intercom.io
 DOMAIN-SUFFIX,intercomcdn.com
 DOMAIN,browser-intake-us5-datadoghq.com
 DOMAIN,cdn.usefathom.com
+DOMAIN-SUFFIX,ddog-gov.com
 DOMAIN-KEYWORD,datadoghq
 DOMAIN-KEYWORD,datadog
 DOMAIN-SUFFIX,sift.com
