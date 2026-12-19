@@ -50,7 +50,7 @@ direct.list              icloud-storage.list
 
 `✨ Google AI`（原 Gemini 策略组）让 Gemini、Antigravity、Jules、Google Labs 和 Google 共用登录域名走同一出口；Gmail、YouTube、Play 登录也会使用该组。Antigravity 的 CLI 下载仍走 `🚀 节点选择`。改名后各客户端不会保留该组的手动选择，导入或更新配置后请重新选一次节点。`gemini.list` 订阅地址和 `Gemini.png` 图标不变。
 
-四端的 `🤖 ChatGPT`、`✨ Google AI`、`🌍 国外 AI`（以及 Quantumult X 的 `✖️ Grok`）都按节点名排除香港（含深港 / 沪港 / 京港专线）和低倍率 / 下载节点，避免 Google 等服务返回 location not supported。Clash Verge Rev 例外：`✨ Google AI` 可手动选香港节点（排在最后，仍可能遇到该提示），`🤖 ChatGPT` 可选 `🎯 全球直连`。Clash 的 `nameserver-policy` 中 `geosite:gfw` 排在全部业务 DNS 策略之后，否则会抢走 claude.ai、chatgpt.com 等域名的专用 DNS。
+Clash Verge Rev 的 ChatGPT 优先台湾并排除香港，Google AI 和国外 AI 优先香港。三组均排除低倍率和下载单节点，可独立选择纽约 ISP、全球直连和普通单节点。其他客户端沿用原有的香港和低倍率过滤规则。Clash 的 `nameserver-policy` 中 `geosite:gfw` 排在全部业务 DNS 策略之后，否则会抢走 claude.ai、chatgpt.com 等域名的专用 DNS。
 
 `icloud-storage.list` 收录 iCloud 文件数据使用的 Google Cloud Storage 上传 / 下载域名，归 `🍎 苹果服务`。这些域名并非 Apple 专用，所以不放进 `apple.list`；Quantumult X 的苹果服务默认直连，因此该列表在 Quantumult X 仍走 `🚀 节点选择`。
 
@@ -106,7 +106,7 @@ Clash Verge Rev、CMFA 和 Shadowrocket 提供 `💰 省流优先`（fallback）
 - 默认走省流优先：`📹 油管视频`、`Ⓜ️ 微软服务`、`🍎 苹果服务`、`🎮 游戏平台`、`🐙 GITHUB`、`📲 电报消息`。
 - 可以手动选省流优先，默认不变：`🐟 漏网之鱼`。
 - 服务组的选项顺序：省流优先、节点选择、手动切换、全球直连，然后是各地区，低倍率最后。第一项是默认值。
-- ChatGPT / Google AI / 国外 AI 不提供省流优先和低倍率，避免落到香港节点。国内 AI 组按服务组顺序提供这些出口，全球直连默认。
+- ChatGPT / Google AI / 国外 AI 不提供省流优先和低倍率，避免选中下载线路。国内 AI 组按服务组顺序提供这些出口，全球直连默认。
 - 检测间隔：Clash Verge Rev 为 120 秒，CMFA 和 Shadowrocket 为 600 秒。
 - 只能识别连不上，不能识别速度慢或流媒体未解锁，这些情况需要手动切换节点。
 - 客户端可能保留更新前的手动选择，更新后请检查这些组。

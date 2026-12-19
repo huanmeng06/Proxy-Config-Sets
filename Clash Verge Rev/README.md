@@ -28,6 +28,8 @@ Claude 只显示已由脚本设置 `dialer-proxy=📡 链式入口` 的 ISP 出�
 - `geosite:cn` 与兜底 `rule-set:ChinaMaxDomain` 使用相同的 `223.5.5.5` / `1.12.12.12` `#DIRECT` 国内 DoH。ChinaMax DNS 兜底排在明确的业务和自定义 DNS 策略之后；不要改成全局国内 DNS。
 - 上述业务 DoH 附加 `disable-qtype-64=true&disable-qtype-65=true`，丢掉 SVCB/HTTPS 记录，避免 Claude 从 DNS 学到 h3/ECH。这是 nameserver URL 片段，不要写成 `dns.disable-qtype-65`。YepFast `proxy-server-nameserver` 不改。
 
+电报、GitHub、油管、微软、苹果、游戏和国内 AI 组可在低倍率之前手选纽约 ISP。原名需包含 ISP 和纽约或 New York。国内 AI 默认全球直连。地区测速排除低倍率与家宽。链式入口依次尝试低倍率、地区测速组、全球直连和普通单节点。
+
 其他流量要走 ISP 时，在 `🚀 节点选择` 或 `🐟 漏网之鱼` 里直接选 ISP 节点。配置和脚本都**不自带**落地 ISP。需要时在 Clash Verge 的 Merge / 额外节点里自己加 SOCKS，**原名必须带 `ISP`**。脚本会改成 `🔗🇺🇸 美国 怀俄明州 夏延市 [ISP]` 这种格式，并设置 `dialer-proxy=📡 链式入口`；实际链路是“前置机场 → ISP 落地节点 → 目标网站”。不要打 ISP:80。
 
 ## 第三方国内兜底

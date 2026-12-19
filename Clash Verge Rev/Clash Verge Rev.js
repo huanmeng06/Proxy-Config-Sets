@@ -78,6 +78,8 @@ function main(config, profileName) {
   };
 
   // 统一节点名：家宽 🏠、国旗、低倍率 ⏬ 按需叠加在最前面。重名时追加序号。
+  // 整理名称时可能移除城市名，先按原名记录纽约出口。
+  const newYorkIsps = config.proxies.filter(proxy => isIspProxy(proxy) && /纽约|New\s*York/i.test(proxy.name));
   const nameCounts = new Map();
   config.proxies.forEach(proxy => {
     const raw = String(proxy.name || "");
@@ -97,6 +99,7 @@ function main(config, profileName) {
     proxy.name = count === 1 ? name : `${name} (${count})`;
   });
 
+  const newYorkNames = newYorkIsps.map(proxy => proxy.name);
   const ispProxies = config.proxies.filter(isIspProxy);
   const chainNames = config.proxies.filter(isChainProxy)
     .sort((a, b) => Number(isIspProxy(a)) - Number(isIspProxy(b)))
@@ -125,15 +128,23 @@ function main(config, profileName) {
   });
 
   // 地区组按实际节点生成，没有节点的地区不显示。
-  const regionGroups = REGIONS
-    .map(region => ({
-      name: `${region.flag} ${region.name}节点`,
-      nodes: airportNames.filter(name => region.match.test(name) && !isHomeNode(name))
-    }))
-    .filter(region => region.nodes.length > 0)
-    .map(region => autoGroup("url-test", region.name, region.nodes, { interval: 3600, tolerance: 50, lazy: true }));
-  const otherNames = airportNames.filter(name => !findRegion(name) && !isHomeNode(name) && !isLowRateNode(name));
-  if (otherNames.length > 0) regionGroups.push(selectGroup(GROUP.otherRegions, otherNames));
+  // 只归类一次。AI 手选保留家宽，地区测速排除家宽，两者均排除低倍率。
+  const byRegion = new Map(REGIONS.map(region => [`${region.flag} ${region.name}节点`, []]));
+  byRegion.set(GROUP.otherRegions, []);
+  for (const name of airportNames) {
+    if (isLowRateNode(name)) continue;
+    const region = REGIONS.find(item => name.includes(item.flag)) || findRegion(name);
+    const group = region ? `${region.flag} ${region.name}节点` : GROUP.otherRegions;
+    byRegion.get(group).push(name);
+  }
+  const regionGroups = [];
+  for (const [group, names] of byRegion) {
+    const nodes = names.filter(name => !isHomeNode(name));
+    if (!nodes.length) continue;
+    regionGroups.push(group === GROUP.otherRegions
+      ? selectGroup(group, nodes)
+      : autoGroup("url-test", group, nodes, { interval: 3600, tolerance: 50, lazy: true }));
+  }
 
   const regionChoices = regionGroups.map(group => group.name);
   const HK_GROUP = "🇭🇰 香港节点";
@@ -144,19 +155,27 @@ function main(config, profileName) {
   const lowRateChoice = hasLowRate ? [GROUP.download] : [];
   const saverChoice = hasLowRate ? [GROUP.saver] : [];
 
-  // AI 组直接选节点，排除香港和低倍率，避免服务返回“地区不支持”。
-  const aiNames = airportNames.filter(name => !/(香港|Hong Kong|\bHK\b|🇭🇰)/i.test(name) && !isLowRateNode(name));
-  const aiChoices = aiNames.length > 0 ? aiNames : ["REJECT"];
-  // Google AI 可手动选香港；香港节点排在最后，默认仍是其他地区。
-  const googleAiNames = unique([...aiNames, ...airportNames.filter(name => !isLowRateNode(name))]);
+  // AI 和链式入口共用地区顺序。其他地区只展开单节点。
+  const regionalChoices = (order) => ({
+    groups: order.filter(group => group !== GROUP.otherRegions && regionChoices.includes(group)),
+    nodes: order.flatMap(group => byRegion.get(group))
+  });
+  const regions = regionalChoices([...byRegion.keys()]);
+  const chatgptRegions = regionalChoices(preferFirst([...byRegion.keys()].filter(group => group !== HK_GROUP), /台湾节点/));
+  const aiChoices = ({ groups, nodes }) => {
+    // 无地区测速组时避免将纽约 ISP 变成默认出口。
+    const prefix = !groups.length && (newYorkNames.length || !nodes.length) ? ["REJECT"] : groups;
+    return [...prefix, ...newYorkNames, GROUP.direct, ...nodes];
+  };
   // Claude 只能走设置了 dialer-proxy 的 ISP 出口，没有就拒绝。
   const claudeNames = preferFirst(ispProxies.map(isp => isp.name), /纽约|New\s*York/i);
 
   // 每组的第一项是默认值；后面先排功能项，再排地区，低倍率最后。
   // 国外组不直接放 DIRECT，避免业务走代理而 DNS 却回到本地网络。
-  const serviceChoices = [...(hasLowRate ? saverChoice : hkChoice), GROUP.node, GROUP.manual, GROUP.direct, ...regionChoices, ...lowRateChoice];
+  const serviceCore = [...(hasLowRate ? saverChoice : hkChoice), GROUP.node, GROUP.manual, GROUP.direct, ...regionChoices];
+  const serviceChoices = [...serviceCore, ...newYorkNames, ...lowRateChoice];
   // 国内 AI 使用独立可切换组；全球直连置首，作为默认出口。
-  const domesticAiChoices = unique([GROUP.direct, ...serviceChoices.filter(choice => choice !== GROUP.direct)]);
+  const domesticAiChoices = unique([GROUP.direct, ...serviceChoices]);
 
   const proxyGroups = [
     selectGroup(GROUP.node, [...regionChoices, GROUP.manual, ...chainNames, ...lowRateChoice]),
@@ -174,12 +193,13 @@ function main(config, profileName) {
   // 可切换的 DIRECT 包装组；备选只用机场节点，避免绕回链式入口。
   proxyGroups.push(selectGroup(GROUP.direct, ["DIRECT", GROUP.manual]));
 
-  // 链式入口自动选第一跳：先走低倍率，连不上时依次换其他节点。
+  // 第一跳按低倍率、地区组、全球直连、单节点回退。不能引用依赖本组的 ISP 出口。
   if (chainNames.length > 0) {
     proxyGroups.push(autoGroup("fallback", GROUP.chainEntry, [
       ...lowRateChoice,
-      ...airportNames.filter(name => !isLowRateNode(name)),
-      GROUP.direct
+      ...regions.groups,
+      GROUP.direct,
+      ...regions.nodes
     ], { interval: 120, lazy: false }));
   }
   ispProxies.forEach(isp => { isp["dialer-proxy"] = GROUP.chainEntry; });
@@ -187,10 +207,10 @@ function main(config, profileName) {
   proxyGroups.push(
     selectGroup(GROUP.telegram, serviceChoices),
     selectGroup(GROUP.github, serviceChoices),
-    selectGroup(GROUP.chatgpt, [...aiChoices, GROUP.direct]),
+    selectGroup(GROUP.chatgpt, aiChoices(chatgptRegions)),
     selectGroup(GROUP.claude, claudeNames.length > 0 ? claudeNames : ["REJECT"]),
-    selectGroup(GROUP.gemini, googleAiNames.length > 0 ? googleAiNames : ["REJECT"]),
-    selectGroup(GROUP.foreignAi, aiChoices),
+    selectGroup(GROUP.gemini, aiChoices(regions)),
+    selectGroup(GROUP.foreignAi, aiChoices(regions)),
     selectGroup(GROUP.domesticAi, domesticAiChoices),
     ...[GROUP.youtube, GROUP.microsoft, GROUP.apple, GROUP.games]
       .map(name => selectGroup(name, serviceChoices)),
