@@ -205,13 +205,13 @@ function main(config, profileName) {
   ispProxies.forEach(isp => { isp["dialer-proxy"] = GROUP.chainEntry; });
 
   proxyGroups.push(
-    selectGroup(GROUP.telegram, serviceChoices),
-    selectGroup(GROUP.github, serviceChoices),
     selectGroup(GROUP.chatgpt, aiChoices(chatgptRegions)),
     selectGroup(GROUP.claude, claudeNames.length > 0 ? claudeNames : ["REJECT"]),
     selectGroup(GROUP.gemini, aiChoices(regions)),
     selectGroup(GROUP.foreignAi, aiChoices(regions)),
     selectGroup(GROUP.domesticAi, domesticAiChoices),
+    selectGroup(GROUP.telegram, serviceChoices),
+    selectGroup(GROUP.github, serviceChoices),
     ...[GROUP.youtube, GROUP.microsoft, GROUP.apple, GROUP.games]
       .map(name => selectGroup(name, serviceChoices)),
     selectGroup(GROUP.ads, ["REJECT", "DIRECT"]),
@@ -220,6 +220,20 @@ function main(config, profileName) {
   );
   if (hasLowRate) {
     proxyGroups.push(autoGroup("url-test", GROUP.download, lowRateNames, { interval: 120, tolerance: 100, lazy: false }));
+  }
+  // 内置图标不依赖 CSS。测试分支时可将 main 换成当前分支名。
+  const iconBase = "https://raw.githubusercontent.com/huanmeng06/Proxy-Config-Sets/refs/heads/main/Clash%20Verge%20Rev/icons";
+  const sections = new Map([
+    [GROUP.node, "base"],
+    [GROUP.chatgpt, "ai"],
+    [GROUP.telegram, "apps"],
+    [GROUP.ads, "rules"],
+    [regionGroups.length ? regionGroups[0].name : GROUP.download, "regions"]
+  ]);
+  let section;
+  for (const group of proxyGroups) {
+    section = sections.get(group.name) || section;
+    group.icon = `${iconBase}/${section}.png`;
   }
   config["proxy-groups"] = proxyGroups;
 

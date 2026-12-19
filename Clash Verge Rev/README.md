@@ -48,3 +48,10 @@ Claude 只显示已由脚本设置 `dialer-proxy=📡 链式入口` 的 ISP 出�
 - `🤖 ChatGPT` / `✨ Google AI` / `🌍 国外 AI`（含 Grok）直接列出机场节点，排除香港和低倍率/下载节点（Shadowrocket、Quantumult X、CMFA 使用同一套节点名过滤）；不再提供地区组、`🚀 手动切换` 或链式节点选项，节点失效时需手动切换。本脚本另外允许 `✨ Google AI` 手动选香港节点（排在最后），`🤖 ChatGPT` 可选 `🎯 全球直连`。
 - `🇨🇳 国内 AI` 使用独立选择组，默认 `🎯 全球直连`，国内 DoH 跟随该组且优先于 `geosite:cn`；可按需改选省流优先、节点选择、手动切换或地区组。
 - Netflix、网易云音乐、DeepSeek 独立组和泄漏测试站点不再作为正式分流。
+
+## 代理页分区
+
+脚本为基础策略、人工智能、应用服务、通用规则和线路资源配置五张透明背景的 PNG 色条。图标从 GitHub 下载。需要离线使用时可删除脚本中的 `group.icon` 赋值。合并前预览请将 `iconBase` 中的 `main` 改为 `codex/proxy-section-icons`。
+
+- Clash Verge Rev 2.6.0 开启组图标，将 [sections.css](sections.css) 追加到自定义 CSS。样式通过图标的组名匹配。自定义组名时请同步修改 CSS。线路资源标题绑定香港节点，缺少香港时其余地区仍显示色条。
+- 支持远程组图标的手机客户端可使用生成的配置。手机端仅显示色条，不需要 CSS。尚未在 iPhone 真机验证。
