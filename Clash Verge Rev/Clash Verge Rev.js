@@ -221,8 +221,8 @@ function main(config, profileName) {
   if (hasLowRate) {
     proxyGroups.push(autoGroup("url-test", GROUP.download, lowRateNames, { interval: 120, tolerance: 100, lazy: false }));
   }
-  // 内置图标不依赖 CSS。测试分支时可将 main 换成当前分支名。
-  const iconBase = "https://raw.githubusercontent.com/huanmeng06/Proxy-Config-Sets/refs/heads/main/Clash%20Verge%20Rev/icons";
+  // 内置图标不依赖 CSS。固定到包含五张 PNG 的提交，合并前也能下载。
+  const iconBase = "https://raw.githubusercontent.com/huanmeng06/Proxy-Config-Sets/cba566999e62893f02d404cf93e1bfb60d57eb79/Clash%20Verge%20Rev/icons";
   const sections = new Map([
     [GROUP.node, "base"],
     [GROUP.chatgpt, "ai"],
