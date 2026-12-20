@@ -1,13 +1,13 @@
 /* 依据图标 alt 匹配，兼容本地缓存路径。 */
-.MuiListItemButton-root:has(img:is([alt="🚀 节点选择"], [alt="🚀 手动切换"], [alt="💰 省流优先"], [alt="🎯 全球直连"], [alt="📡 链式入口"])) { --section: #709ff5; }
+.MuiListItemButton-root:has(img:is([alt="🚀 节点选择"], [alt="🚀 手动切换"], [alt="💰 省流优先"], [alt="🎯 全球直连"], [alt="📡 链式入口"])) { --section: #2f6fed; }
 .MuiListItemButton-root:has(img[alt="🚀 节点选择"]) { --caption: "基础策略"; --strength: 20%; }
-.MuiListItemButton-root:has(img:is([alt="🤖 ChatGPT"], [alt="🧠 Claude"], [alt="✨ Google AI"], [alt="🌍 国外 AI"], [alt="🇨🇳 国内 AI"])) { --section: #b198ff; }
+.MuiListItemButton-root:has(img:is([alt="🤖 ChatGPT"], [alt="🧠 Claude"], [alt="✨ Google AI"], [alt="🌍 国外 AI"], [alt="🇨🇳 国内 AI"])) { --section: #e5468f; }
 .MuiListItemButton-root:has(img[alt="🤖 ChatGPT"]) { --caption: "人工智能"; --strength: 20%; }
-.MuiListItemButton-root:has(img:is([alt="📲 电报消息"], [alt="🐙 GITHUB"], [alt="📹 油管视频"], [alt="Ⓜ️ 微软服务"], [alt="🍎 苹果服务"], [alt="🎮 游戏平台"])) { --section: #46bfa6; }
+.MuiListItemButton-root:has(img:is([alt="📲 电报消息"], [alt="🐙 GITHUB"], [alt="📹 油管视频"], [alt="Ⓜ️ 微软服务"], [alt="🍎 苹果服务"], [alt="🎮 游戏平台"])) { --section: #16a37a; }
 .MuiListItemButton-root:has(img[alt="📲 电报消息"]) { --caption: "应用服务"; --strength: 20%; }
-.MuiListItemButton-root:has(img:is([alt="🛑 广告拦截"], [alt="🐟 漏网之鱼"])) { --section: #e7a65a; }
+.MuiListItemButton-root:has(img:is([alt="🛑 广告拦截"], [alt="🐟 漏网之鱼"])) { --section: #f08a24; }
 .MuiListItemButton-root:has(img[alt="🛑 广告拦截"]) { --caption: "通用规则"; --strength: 20%; }
-.MuiListItemButton-root:has(img:is([alt="🇭🇰 香港节点"], [alt="🇸🇬 狮城节点"], [alt="🇯🇵 日本节点"], [alt="🇨🇳 台湾节点"], [alt="🇺🇸 美国节点"], [alt="🌐 其他地区"], [alt="⏬ 低倍率"])) { --section: #5cbad9; }
+.MuiListItemButton-root:has(img:is([alt="🇭🇰 香港节点"], [alt="🇸🇬 狮城节点"], [alt="🇯🇵 日本节点"], [alt="🇨🇳 台湾节点"], [alt="🇺🇸 美国节点"], [alt="🌐 其他地区"], [alt="⏬ 低倍率"])) { --section: #8492a6; }
 .MuiListItemButton-root:has(img[alt="🇭🇰 香港节点"]) { --caption: "线路资源"; --strength: 20%; }
 .MuiListItemButton-root:has(img:is([alt="🚀 节点选择"], [alt="🚀 手动切换"], [alt="💰 省流优先"], [alt="🎯 全球直连"], [alt="📡 链式入口"], [alt="🤖 ChatGPT"], [alt="🧠 Claude"], [alt="✨ Google AI"], [alt="🌍 国外 AI"], [alt="🇨🇳 国内 AI"], [alt="📲 电报消息"], [alt="🐙 GITHUB"], [alt="📹 油管视频"], [alt="Ⓜ️ 微软服务"], [alt="🍎 苹果服务"], [alt="🎮 游戏平台"], [alt="🛑 广告拦截"], [alt="🐟 漏网之鱼"], [alt="🇭🇰 香港节点"], [alt="🇸🇬 狮城节点"], [alt="🇯🇵 日本节点"], [alt="🇨🇳 台湾节点"], [alt="🇺🇸 美国节点"], [alt="🌐 其他地区"], [alt="⏬ 低倍率"])) {
   background-image: linear-gradient(90deg,color-mix(in srgb,var(--section) var(--strength, 9%),transparent),transparent 70%) !important;
