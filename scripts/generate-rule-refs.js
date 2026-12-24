@@ -58,6 +58,9 @@ function buildShadowrocketBlock() {
     .map((section) => {
       const lines = section.rules.map((rule) =>
         [`RULE-SET,${manifest.baseUrl}/${rule.file},${rule.policy.shadowrocket}`,
+          ...(rule.id === "openai-fallback"
+            ? ["ChatGPT", "ChatGPT Helper", "Codex", "codex"].map(name => `PROCESS-NAME,${name},${rule.policy.shadowrocket}`)
+            : []),
           ...(rule.file === "claude.list" ? claudeDomains.map(domain => `${domain},${rule.policy.shadowrocket}`) : [])
         ].join("\n")
       );
@@ -104,6 +107,11 @@ function updateFile(file, updater) {
 }
 
 assertLocalRulesExist();
+
+const directApis = require("./direct-apis.js").loadDomains();
+updateFile(path.join(root, manifest.localRulesDir, "ai-domestic.list"), content =>
+  replaceBlock(content, "# BEGIN GENERATED DIRECT APIS", "# END GENERATED DIRECT APIS",
+    directApis.map(host => "DOMAIN," + host).join("\n")));
 
 for (const [file, prefix, format] of [
   [clashScriptPath, "    // ", rule => `    ${JSON.stringify(rule)},`],

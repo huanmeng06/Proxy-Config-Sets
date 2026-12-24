@@ -77,7 +77,7 @@ IP-CIDR6 / IP6-CIDR / PROCESS-NAME / URL-REGEX / RULE-SET / FINAL / MATCH / SCRI
 
 ## 策略组
 
-Clash Verge Rev、CMFA 和 Shadowrocket 使用同一套精简后的策略组；Quantumult X 保留原来的分组。
+Clash Verge Rev、CMFA 和 Shadowrocket 共用精简分组。Quantumult X 保留独立的分组结构。下表和后文中，`🇨🇳 国内 AI` 和 `🌍 国外 AI` 分别是四端实际组名 `🇨🇳 国内 AI 及直连 API` 和 `🌍 国外 AI 及非直连 API` 的简称。
 
 | 类别 | 策略组 |
 | --- | --- |
@@ -307,3 +307,14 @@ MITM ca-p12
 MITM ca-passphrase
 私有 hostname
 ```
+
+## 中转 API 分流和定期复测
+
+- 已知国内服务及直连 API 进入 `🇨🇳 国内 AI 及直连 API`，默认跟随全球直连。Quantumult X 使用内置 direct。其他第三方 AI 规则进入 `🌍 国外 AI 及非直连 API`。
+- OpenAI 官方域名优先走 ChatGPT，宽泛的 openai 关键词排在明确的 AI 域名之后。能识别进程时，未命中前置规则的 ChatGPT / Codex 请求由 ChatGPT 组兜底。Quantumult X 和无法识别进程的平台继续按普通规则处理未知域名。Claude 进程和专用保护规则保持优先。
+- 改名和顺序调整需要更新客户端配置。之后新增直连中转站时，将小写完整域名写入 [清单](manifest/direct-apis.json)，运行 `node scripts/generate-rule-refs.js` 并提交清单和生成的 `Rules/ai-domestic.list`。不要写入协议、路径、令牌或私有地址。新域名由人工确认，脚本不会推断后继域名。
+- [GitHub Actions](.github/workflows/direct-api-health.yml) 在 main 每天 UTC 02:23 检查是否到期，每隔 3 个 UTC 日发起一轮 [Globalping](https://globalping.io/) 匿名 HTTPS HEAD 检测，结果见运行摘要。手动运行只生成报告。平台能看到公开域名，不提交凭据。每个域名最多 30 个大陆节点，匿名额度不足时跳过并记录。
+- 根据节点网络名称统计电信、联通、移动。收到 HTTP 状态码即视为网络可达，包括 401、403、404，并不保证 API 能正常推理。只把平台标记为 target 的失败算入分母。平台故障、解析器异常和无效节点不计。有效节点少于 10 个或缺运营商时保留上次计数。有效轮次达到 30% 即清零。
+- 连续两轮有效样本低于 30% 时，机器人仅提议移除相应的精确直连域名，保留人工审核。待审期间不覆盖旧 PR。合并移除后，能识别进程的 Codex 按兜底规则走代理。检测日期和计数保存到独立的 `automation/direct-api-state` 分支。禁止自动批准或合并。
+- 使用仓库自带的 GitHub 令牌，需要允许 Actions 创建 PR。公开仓库长期无活动时需注意 GitHub [定时工作流暂停规则](https://docs.github.com/en/actions/reference/events-that-trigger-workflows#schedule)。
+- 离线验证可运行 `node scripts/test-direct-apis.js`、`node scripts/test-protection.js` 和 `node scripts/test-verge-groups.js`。

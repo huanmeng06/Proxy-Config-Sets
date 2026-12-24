@@ -1,0 +1,70 @@
+name: 直连 API 可达性
+on:
+  schedule:
+    # Daily wake-up, with a persistent three-day interval across month boundaries.
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: direct-api-health
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: 读取上轮统计
+        if: github.event_name == 'schedule'
+        run: |
+          ref=refs/heads/automation/direct-api-state
+          remote=$(git ls-remote origin "$ref")
+          if [[ -n "$remote" ]]; then
+            git fetch --depth=1 origin "$ref"
+            echo "STATE_PARENT=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_ENV"
+            git show FETCH_HEAD:direct-api-state.json > direct-api-state.json
+          fi
+      - name: 检查规则和检测逻辑
+        run: |
+          node scripts/test-direct-apis.js
+          node scripts/generate-rule-refs.js
+          git diff --exit-code
+      - name: 检测大陆三网 HTTPS
+        id: health
+        run: node scripts/check-direct-apis.js
+      - name: 保存轮次和连续失败次数
+        if: steps.health.outputs.checked == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          blob=$(git hash-object -w direct-api-state.json)
+          tree=$(printf '100644 blob %s\tdirect-api-state.json\n' "$blob" | git mktree)
+          parent=()
+          if [[ -n "${STATE_PARENT:-}" ]]; then parent=(-p "$STATE_PARENT"); fi
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m '记录直连 API 检测轮次')
+          git push origin "$commit:refs/heads/automation/direct-api-state"
+      - name: 严重异常仅提移除 PR，已有待审 PR 时不重复提交
+        if: steps.health.outputs.propose == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pending=$(gh pr list --base main --state open --json headRefName --jq '[.[] | select(.headRefName | startswith("automation/review-direct-api-"))] | length' --limit 1000)
+          if [[ "$pending" != 0 ]]; then
+            echo "已有待审核的移除 PR，本轮不覆盖。" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          node scripts/generate-rule-refs.js
+          git add manifest/direct-apis.json Rules/ai-domestic.list
+          git diff --cached --check
+          git commit -m '提交连续两轮严重异常的直连域名供复核'
+          branch="automation/review-direct-api-$GITHUB_RUN_ID"
+          git push origin "HEAD:refs/heads/$branch"
+          gh pr create --base main --head "$branch" --title '复核连续两轮低于 30% 的直连域名' \
+            --body "最近两次有效检测的三网 HTTPS 可达率均低于 30%。请人工核对后再合并。只移除直连例外，未测试模型调用。检测记录 $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

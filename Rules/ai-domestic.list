@@ -63,3 +63,9 @@ DOMAIN-SUFFIX,modelscope.cn
 DOMAIN-SUFFIX,siliconflow.cn
 DOMAIN-SUFFIX,infini-ai.com
 DOMAIN-SUFFIX,znbcode.com
+
+# BEGIN GENERATED DIRECT APIS
+DOMAIN,api.fuckai.it.com
+DOMAIN,sub2api.luchi.cc
+DOMAIN,luchikeyai.com
+# END GENERATED DIRECT APIS
