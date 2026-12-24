@@ -98,7 +98,7 @@
           "file": "grok.list",
           "policy": {
             "quantumultX": "✖️ Grok",
-            "shadowrocket": "🌍 国外 AI"
+            "shadowrocket": "🌍 国外 AI 及非直连 API"
           },
           "clashProviders": [
             "Grok"
@@ -109,8 +109,8 @@
           "tag": "DomesticAI",
           "file": "ai-domestic.list",
           "policy": {
-            "quantumultX": "🇨🇳 国内 AI",
-            "shadowrocket": "🇨🇳 国内 AI"
+            "quantumultX": "🇨🇳 国内 AI 及直连 API",
+            "shadowrocket": "🇨🇳 国内 AI 及直连 API"
           },
           "clashProviders": [
             "DomesticAI"
@@ -121,11 +121,22 @@
           "tag": "ForeignAI",
           "file": "ai-foreign.list",
           "policy": {
-            "quantumultX": "🌍 国外 AI",
-            "shadowrocket": "🌍 国外 AI"
+            "quantumultX": "🌍 国外 AI 及非直连 API",
+            "shadowrocket": "🌍 国外 AI 及非直连 API"
           },
           "clashProviders": [
             "ForeignAI"
+          ]
+        },
+        {
+          "id": "openai-fallback",
+          "file": "openai-fallback.list",
+          "policy": {
+            "quantumultX": "🤖 ChatGPT",
+            "shadowrocket": "🤖 ChatGPT"
+          },
+          "clashProviders": [
+            "OpenAIFallback"
           ]
         },
         {

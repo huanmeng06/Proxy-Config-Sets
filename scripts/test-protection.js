@@ -7,7 +7,7 @@ const read = file => fs.readFileSync(path.join(__dirname, "..", file), "utf8");
 const main = vm.runInNewContext(read("Clash Verge Rev/Clash Verge Rev.js") + "\nmain");
 const rules = read("Rules/claude.list").split("\n").map(s => s.trim()).filter(s => s && !s.startsWith("#"));
 const claude = "🧠 Claude";
-const domestic = "🇨🇳 国内 AI";
+const domestic = "🇨🇳 国内 AI 及直连 API";
 const direct = "🎯 全球直连";
 const conflicts = ["api.anthropic.com", "+.stripe.com", "*.CLAUDE.AI", "auth0.com", "browser-intake-us3-datadoghq.com"];
 const inherited = Object.fromEntries([...conflicts, "example.org", "+.deepseek.com"].map(k => [k, "system"]));
@@ -31,7 +31,7 @@ for (const names of [[], ["香港 01"], ["日本", "低倍率", "美国 ISP"]]) 
   for (const key of ["+.deepseek.com", "geosite:cn"]) {
     assert(keys.indexOf("rule-set:DomesticAI") < keys.indexOf(key));
   }
-  assert(policy["rule-set:DomesticAI"].every(v => /^https:\/\/(223\.5\.5\.5|1\.12\.12\.12)\/dns-query#🇨🇳 国内 AI&/.test(v)));
+  assert(policy["rule-set:DomesticAI"].every(v => /^https:\/\/(223\.5\.5\.5|1\.12\.12\.12)\/dns-query#🇨🇳 国内 AI 及直连 API&/.test(v)));
   const index = rule => {
     const i = config.rules.indexOf(rule);
     assert(i >= 0, rule);

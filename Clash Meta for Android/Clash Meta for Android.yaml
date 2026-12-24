@@ -174,14 +174,17 @@ dns:
     - "https://1.1.1.1/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true"
     - "https://8.8.8.8/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true"
     "rule-set:DomesticAI":
-    - "https://223.5.5.5/dns-query#🇨🇳 国内 AI&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://1.12.12.12/dns-query#🇨🇳 国内 AI&disable-qtype-64=true&disable-qtype-65=true"
+    - "https://223.5.5.5/dns-query#🇨🇳 国内 AI 及直连 API&disable-qtype-64=true&disable-qtype-65=true"
+    - "https://1.12.12.12/dns-query#🇨🇳 国内 AI 及直连 API&disable-qtype-64=true&disable-qtype-65=true"
+    "rule-set:Grok,ForeignAI":
+    - "https://1.1.1.1/dns-query#🌍 国外 AI 及非直连 API&disable-qtype-64=true&disable-qtype-65=true"
+    - "https://8.8.8.8/dns-query#🌍 国外 AI 及非直连 API&disable-qtype-64=true&disable-qtype-65=true"
+    "rule-set:OpenAIFallback":
+    - "https://1.1.1.1/dns-query#🤖 ChatGPT&disable-qtype-64=true&disable-qtype-65=true"
+    - "https://8.8.8.8/dns-query#🤖 ChatGPT&disable-qtype-64=true&disable-qtype-65=true"
     "geosite:cn":
     - "https://223.5.5.5/dns-query#DIRECT&disable-qtype-64=true&disable-qtype-65=true"
     - "https://1.12.12.12/dns-query#DIRECT&disable-qtype-64=true&disable-qtype-65=true"
-    "rule-set:Grok,ForeignAI":
-    - "https://1.1.1.1/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true"
-    - "https://8.8.8.8/dns-query#🌍 国外 AI&disable-qtype-64=true&disable-qtype-65=true"
     "rule-set:GitHub":
     - "https://1.1.1.1/dns-query#🐙 GITHUB&disable-qtype-64=true&disable-qtype-65=true"
     - "https://8.8.8.8/dns-query#🐙 GITHUB&disable-qtype-64=true&disable-qtype-65=true"
@@ -313,7 +316,7 @@ proxy-groups:
   - "🇺🇸 美国节点"
   - "🌐 其他地区"
   - "⏬ 低倍率"
-- name: "🇨🇳 国内 AI"
+- name: "🇨🇳 国内 AI 及直连 API"
   type: select
   proxies:
   - "🎯 全球直连"
@@ -348,7 +351,7 @@ proxy-groups:
   filter: "(?i)^(?!.*ISP)(?!.*(链式|Data Left|Remain:|Traffic:|Expir|Reset|剩[余餘]流量|流量：|[到过過效]期|重置|分割线|官[网方]|获取|地址|群|更新)).+"
   exclude-filter: "(?i)(香港|\\bHK\\b|Hong Kong|HongKong|🇭🇰|深港|沪港|京港|下[载載]|download|省流|低倍率?|大流量|0\\.[0-9]+\\s*[x×]|\\.[0-9]+\\s*[x×]|0\\.[0-9]+\\s*倍)"
   empty-fallback: REJECT
-- name: "🌍 国外 AI"
+- name: "🌍 国外 AI 及非直连 API"
   type: select
   proxies:
   - REJECT
@@ -669,6 +672,13 @@ rule-providers:
     path: "./rulesets/Proxy-Config-Sets/ForeignAI.list"
     url: https://raw.githubusercontent.com/huanmeng06/Proxy-Config-Sets/refs/heads/main/Rules/ai-foreign.list
     interval: 86400
+  OpenAIFallback:
+    type: http
+    behavior: classical
+    format: text
+    path: "./rulesets/Proxy-Config-Sets/OpenAIFallback.list"
+    url: https://raw.githubusercontent.com/huanmeng06/Proxy-Config-Sets/refs/heads/main/Rules/openai-fallback.list
+    interval: 86400
   GitHub:
     type: http
     behavior: classical
@@ -838,7 +848,6 @@ rules:
 - AND,((PROCESS-NAME,ch.protonmail.android),(NETWORK,udp)),REJECT
 - "PROCESS-NAME,com.anthropic.claude,🧠 Claude"
 - "PROCESS-NAME,ch.protonmail.android,🧠 Claude"
-- "PROCESS-NAME,com.openai.chatgpt,🤖 ChatGPT"
 # ChatGPT / Claude 有意放在共享规则最前，优先命中专用组。
 - "RULE-SET,ChatGPT,🤖 ChatGPT"
 - "GEOSITE,anthropic,🧠 Claude"
@@ -849,9 +858,11 @@ rules:
 - "RULE-SET,BanProgramAD,🛑 广告拦截"
 - RULE-SET,Reject,REJECT
 - RULE-SET,Gemini,✨ Google AI
-- "RULE-SET,Grok,🌍 国外 AI"
-- "RULE-SET,DomesticAI,🇨🇳 国内 AI"
-- "RULE-SET,ForeignAI,🌍 国外 AI"
+- "RULE-SET,Grok,🌍 国外 AI 及非直连 API"
+- "RULE-SET,DomesticAI,🇨🇳 国内 AI 及直连 API"
+- "RULE-SET,ForeignAI,🌍 国外 AI 及非直连 API"
+- "RULE-SET,OpenAIFallback,🤖 ChatGPT"
+- "PROCESS-NAME,com.openai.chatgpt,🤖 ChatGPT"
 - "RULE-SET,GitHub,🐙 GITHUB"
 - "RULE-SET,GoogleFCM,📢 谷歌FCM"
 - RULE-SET,MicrosoftStore,Ⓜ️ 微软服务

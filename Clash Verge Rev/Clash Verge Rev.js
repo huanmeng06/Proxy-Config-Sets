@@ -21,8 +21,8 @@ function main(config, profileName) {
     chatgpt: "🤖 ChatGPT",
     claude: "🧠 Claude",
     gemini: "✨ Google AI",
-    foreignAi: "🌍 国外 AI",
-    domesticAi: "🇨🇳 国内 AI",
+    foreignAi: "🌍 国外 AI 及非直连 API",
+    domesticAi: "🇨🇳 国内 AI 及直连 API",
     youtube: "📹 油管视频",
     microsoft: "Ⓜ️ 微软服务",
     apple: "🍎 苹果服务",
@@ -270,6 +270,7 @@ function main(config, profileName) {
     "Grok": `${RULES_BASE}/grok.list`,
     "DomesticAI": `${RULES_BASE}/ai-domestic.list`,
     "ForeignAI": `${RULES_BASE}/ai-foreign.list`,
+    "OpenAIFallback": `${RULES_BASE}/openai-fallback.list`,
     "GitHub": `${RULES_BASE}/github.list`,
     "GoogleFCM": `${RULES_BASE}/google-fcm.list`,
     "MicrosoftStore": `${RULES_BASE}/microsoft-store.list`,
@@ -404,7 +405,7 @@ function main(config, profileName) {
     "Proton Mail Bridge"
   ];
   // ChatGPT.app 内置 Codex CLI，进程名是 Codex/codex。
-  // 进程规则优先于域名，不能把 Codex 塞进 Claude，否则 chatgpt.com 会被整进程劫持。
+  // 先匹配官方域名和已知 API，最后用 ChatGPT 路径和进程名兜底。
   const chatgptProcessNames = [
     "ChatGPT",
     "ChatGPT Helper",
@@ -447,9 +448,7 @@ function main(config, profileName) {
     `AND,((PROCESS-PATH-REGEX,(?i)/Claude\\.app/),(NETWORK,udp)),REJECT`,
     ...claudeProcessNames.map(name => `AND,((PROCESS-NAME,${name}),(NETWORK,udp)),REJECT`),
     `PROCESS-PATH-REGEX,(?i)/Claude\\.app/,${GROUP.claude}`,
-    `PROCESS-PATH-REGEX,(?i)/ChatGPT\\.app/,${GROUP.chatgpt}`,
     ...claudeProcessNames.map(name => `PROCESS-NAME,${name},${GROUP.claude}`),
-    ...chatgptProcessNames.map(name => `PROCESS-NAME,${name},${GROUP.chatgpt}`),
     // ChatGPT / Claude 有意放在共享规则最前，优先命中专用组。
     `RULE-SET,ChatGPT,${GROUP.chatgpt}`,
     `GEOSITE,anthropic,${GROUP.claude}`,
@@ -466,6 +465,9 @@ function main(config, profileName) {
     `RULE-SET,Grok,${GROUP.foreignAi}`,
     `RULE-SET,DomesticAI,${GROUP.domesticAi}`,
     `RULE-SET,ForeignAI,${GROUP.foreignAi}`,
+    `RULE-SET,OpenAIFallback,${GROUP.chatgpt}`,
+    `PROCESS-PATH-REGEX,(?i)/ChatGPT\\.app/,${GROUP.chatgpt}`,
+    ...chatgptProcessNames.map(name => `PROCESS-NAME,${name},${GROUP.chatgpt}`),
     `RULE-SET,GitHub,${GROUP.github}`,
     `RULE-SET,GoogleFCM,${GROUP.node}`,
 
@@ -548,12 +550,13 @@ function main(config, profileName) {
     "rule-set:ChatGPT": dnsForGroup(GROUP.chatgpt),
     "rule-set:ClaudeLocal,Claude": claudeDns,
     "rule-set:Gemini": dnsForGroup(GROUP.gemini),
-    "rule-set:DomesticAI": chinaDnsForGroup(GROUP.domesticAi)
+    "rule-set:DomesticAI": chinaDnsForGroup(GROUP.domesticAi),
+    "rule-set:Grok,ForeignAI": dnsForGroup(GROUP.foreignAi),
+    "rule-set:OpenAIFallback": dnsForGroup(GROUP.chatgpt)
   };
   const serviceDnsPolicy = {
     // 国内域名走直连国内加密 DNS。
     "geosite:cn": directChinaDns,
-    "rule-set:Grok,ForeignAI": dnsForGroup(GROUP.foreignAi),
     "rule-set:GitHub": dnsForGroup(GROUP.github),
     "rule-set:GoogleFCM": dnsForGroup(GROUP.node),
     "rule-set:MicrosoftStore,Bing,OneDrive,Microsoft": dnsForGroup(GROUP.microsoft),

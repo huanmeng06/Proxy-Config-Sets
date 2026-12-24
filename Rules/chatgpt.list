@@ -1,7 +1,6 @@
 # Shared remote rule set
 # ChatGPT / OpenAI
 
-DOMAIN-KEYWORD,openai
 DOMAIN-SUFFIX,chatgpt.com
 DOMAIN-SUFFIX,oaistatic.com
 DOMAIN-SUFFIX,oaiusercontent.com

@@ -16,11 +16,11 @@ for (let mask = 0; mask < 2 ** pool.length; mask++) {
     if (name.endsWith('节点')) assert(!list.some(x => /0.5x|HiNet/.test(x)))
   }
   const direct = '🎯 全球直连'
-  assert.equal(choices.get('🇨🇳 国内 AI')[0], direct)
-  for (const name of ['📲 电报消息','🐙 GITHUB','📹 油管视频','Ⓜ️ 微软服务','🍎 苹果服务','🎮 游戏平台','🇨🇳 国内 AI']) {
+  assert.equal(choices.get('🇨🇳 国内 AI 及直连 API')[0], direct)
+  for (const name of ['📲 电报消息','🐙 GITHUB','📹 油管视频','Ⓜ️ 微软服务','🍎 苹果服务','🎮 游戏平台','🇨🇳 国内 AI 及直连 API']) {
     assert.equal(choices.get(name).filter(x => x.includes('ISP')).length, Number(!!(mask & 64)))
   }
-  for (const name of ['🤖 ChatGPT','✨ Google AI','🌍 国外 AI']) {
+  for (const name of ['🤖 ChatGPT','✨ Google AI','🌍 国外 AI 及非直连 API']) {
     const list = choices.get(name)
     assert(!list.some(x => /其他地区|0.5x/.test(x)))
     if (name === '🤖 ChatGPT') {

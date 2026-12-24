@@ -13,7 +13,7 @@
 
 ## 与 Clash Verge 对齐的分流
 
-公开模板与其他客户端统一共享规则顺序，并保留原有策略组：`🇨🇳 国内 AI`、`🌍 国外 AI`、合并后的 `Ⓜ️ 微软服务`、Claude UDP/IP、微信/瑞幸直连、远程 `Rules/`。Android 用包名替代 macOS 进程路径。CMFA 可以保留 `nameserver-policy`、`GEOSITE` 和 `dialer-proxy`。
+公开模板与其他客户端统一共享规则顺序，并保留原有策略组：`🇨🇳 国内 AI 及直连 API`、`🌍 国外 AI 及非直连 API`、合并后的 `Ⓜ️ 微软服务`、Claude UDP/IP、微信/瑞幸直连、远程 `Rules/`。Android 用包名替代 macOS 进程路径。CMFA 可以保留 `nameserver-policy`、`GEOSITE` 和 `dialer-proxy`。
 
 本地规则之后，ChatGPT / Claude 有意放在共享规则最前。广告 / 净化、专用 AI 和媒体组先于 `direct.list`；哔哩哔哩、巴哈姆特和油管先于通用媒体组。部分原来直连的国内 App 统计或广告域名将被拦截。
 
