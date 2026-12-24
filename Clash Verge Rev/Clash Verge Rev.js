@@ -214,7 +214,7 @@ function main(config, profileName) {
     selectGroup(GROUP.domesticAi, domesticAiChoices),
     selectGroup(GROUP.telegram, serviceChoices),
     selectGroup(GROUP.github, serviceChoices),
-    selectGroup(GROUP.appleMusic, ["DIRECT", ...serviceChoices]),
+    selectGroup(GROUP.appleMusic, [GROUP.direct, ...serviceChoices]),
     selectGroup(GROUP.globalMedia, [GROUP.node, ...serviceChoices]),
     ...[GROUP.youtube, GROUP.microsoft, GROUP.apple, GROUP.games]
       .map(name => selectGroup(name, serviceChoices)),

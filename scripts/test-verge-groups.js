@@ -18,7 +18,8 @@ for (let mask = 0; mask < 2 ** pool.length; mask++) {
   }
   const music = '🎵 Apple Music'
   const media = '🌍 国外媒体'
-  assert.equal(choices.get(music)[0], 'DIRECT')
+  assert.equal(choices.get(music)[0], '🎯 全球直连')
+  assert(!choices.get(music).includes('DIRECT'))
   assert.equal(choices.get(media)[0], '🚀 节点选择')
   const index = config.rules.indexOf('RULE-SET,AppleMusic,' + music)
   assert(index >= 0 && index < config.rules.indexOf('RULE-SET,Apple,🍎 苹果服务'))
