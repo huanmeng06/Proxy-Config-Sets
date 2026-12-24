@@ -25,6 +25,7 @@ function main(config, profileName) {
     domesticAi: "🇨🇳 国内 AI",
     youtube: "📹 油管视频",
     microsoft: "Ⓜ️ 微软服务",
+    appleMusic: "🎵 Apple Music",
     apple: "🍎 苹果服务",
     games: "🎮 游戏平台",
     ads: "🛑 广告拦截",
@@ -212,6 +213,7 @@ function main(config, profileName) {
     selectGroup(GROUP.domesticAi, domesticAiChoices),
     selectGroup(GROUP.telegram, serviceChoices),
     selectGroup(GROUP.github, serviceChoices),
+    selectGroup(GROUP.appleMusic, [GROUP.direct, ...serviceChoices]),
     ...[GROUP.youtube, GROUP.microsoft, GROUP.apple, GROUP.games]
       .map(name => selectGroup(name, serviceChoices)),
     selectGroup(GROUP.ads, ["REJECT", "DIRECT"]),
@@ -276,6 +278,7 @@ function main(config, profileName) {
     "Bing": `${RULES_BASE}/microsoft-bing.list`,
     "OneDrive": `${RULES_BASE}/microsoft-drive.list`,
     "Microsoft": `${RULES_BASE}/microsoft.list`,
+    "AppleMusic": `${RULES_BASE}/apple-music.list`,
     "Apple": `${RULES_BASE}/apple.list`,
     "ICloudStorage": `${RULES_BASE}/icloud-storage.list`,
     "BilibiliHMT": `${RULES_BASE}/bilibili.list`,
@@ -474,6 +477,7 @@ function main(config, profileName) {
     `RULE-SET,Bing,${GROUP.microsoft}`,
     `RULE-SET,OneDrive,${GROUP.microsoft}`,
     `RULE-SET,Microsoft,${GROUP.microsoft}`,
+    `RULE-SET,AppleMusic,${GROUP.appleMusic}`,
     `RULE-SET,Apple,${GROUP.apple}`,
     `RULE-SET,ICloudStorage,${GROUP.apple}`,
     `RULE-SET,BilibiliHMT,${GROUP.direct}`,
@@ -548,6 +552,7 @@ function main(config, profileName) {
     "rule-set:ChatGPT": dnsForGroup(GROUP.chatgpt),
     "rule-set:ClaudeLocal,Claude": claudeDns,
     "rule-set:Gemini": dnsForGroup(GROUP.gemini),
+    "rule-set:AppleMusic": chinaDnsForGroup(GROUP.appleMusic),
     "rule-set:DomesticAI": chinaDnsForGroup(GROUP.domesticAi)
   };
   const serviceDnsPolicy = {

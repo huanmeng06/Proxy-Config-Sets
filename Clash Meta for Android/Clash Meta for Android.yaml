@@ -173,6 +173,9 @@ dns:
     "rule-set:Gemini":
     - "https://1.1.1.1/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true"
     - "https://8.8.8.8/dns-query#✨ Google AI&disable-qtype-64=true&disable-qtype-65=true"
+    "rule-set:AppleMusic":
+    - "https://223.5.5.5/dns-query#🎵 Apple Music&disable-qtype-64=true&disable-qtype-65=true"
+    - "https://1.12.12.12/dns-query#🎵 Apple Music&disable-qtype-64=true&disable-qtype-65=true"
     "rule-set:DomesticAI":
     - "https://223.5.5.5/dns-query#🇨🇳 国内 AI&disable-qtype-64=true&disable-qtype-65=true"
     - "https://1.12.12.12/dns-query#🇨🇳 国内 AI&disable-qtype-64=true&disable-qtype-65=true"
@@ -387,6 +390,21 @@ proxy-groups:
 - name: Ⓜ️ 微软服务
   type: select
   proxies:
+  - "💰 省流优先"
+  - "🚀 节点选择"
+  - "🚀 手动切换"
+  - "🎯 全球直连"
+  - "🇭🇰 香港节点"
+  - "🇸🇬 狮城节点"
+  - "🇯🇵 日本节点"
+  - "🇨🇳 台湾节点"
+  - "🇺🇸 美国节点"
+  - "🌐 其他地区"
+  - "⏬ 低倍率"
+- name: "🎵 Apple Music"
+  type: select
+  proxies:
+  - "DIRECT"
   - "💰 省流优先"
   - "🚀 节点选择"
   - "🚀 手动切换"
@@ -690,6 +708,13 @@ rule-providers:
     path: "./rulesets/Proxy-Config-Sets/MicrosoftStore.list"
     url: https://raw.githubusercontent.com/huanmeng06/Proxy-Config-Sets/refs/heads/main/Rules/microsoft-store.list
     interval: 86400
+  AppleMusic:
+    type: http
+    behavior: classical
+    format: text
+    path: "./rulesets/Proxy-Config-Sets/AppleMusic.list"
+    url: https://raw.githubusercontent.com/huanmeng06/Proxy-Config-Sets/refs/heads/main/Rules/apple-music.list
+    interval: 86400
   Apple:
     type: http
     behavior: classical
@@ -858,6 +883,7 @@ rules:
 - RULE-SET,Bing,Ⓜ️ 微软服务
 - RULE-SET,OneDrive,Ⓜ️ 微软服务
 - RULE-SET,Microsoft,Ⓜ️ 微软服务
+- "RULE-SET,AppleMusic,🎵 Apple Music"
 - "RULE-SET,Apple,🍎 苹果服务"
 - "RULE-SET,ICloudStorage,🍎 苹果服务"
 - "RULE-SET,BilibiliHMT,🎯 全球直连"

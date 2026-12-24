@@ -69,7 +69,7 @@ IP-CIDR,1.2.3.0/24,no-resolve
 IP-CIDR6 / IP6-CIDR / PROCESS-NAME / URL-REGEX / RULE-SET / FINAL / MATCH / SCRIPT
 ```
 
-共享规则按首命中排序：ChatGPT / Claude → 广告 / 净化 / REJECT → AI / GitHub / FCM → 微软 / 苹果 → 哔哩哔哩 / 巴哈姆特 / 油管 → 国外媒体 / 国内媒体 → 电报 / 游戏 → `direct.list` / `proxy.list`。各客户端的本地例外保留。`global-media.list` 不再重复收录旧 AI、油管或巴哈姆特规则；通用 `amazonaws.com` 由 `proxy.list` 接管，Prime Video 专用域名仍归国外媒体。
+共享规则按首命中排序：ChatGPT / Claude → 广告 / 净化 / REJECT → AI / GitHub / FCM → 微软 / Apple Music / 苹果 → 哔哩哔哩 / 巴哈姆特 / 油管 → 国外媒体 / 国内媒体 → 电报 / 游戏 → `direct.list` / `proxy.list`。各客户端的本地例外保留。`global-media.list` 不再重复收录旧 AI、油管或巴哈姆特规则；通用 `amazonaws.com` 由 `proxy.list` 接管，Prime Video 专用域名仍归国外媒体。
 
 ### 第三方国内兜底
 
@@ -83,13 +83,14 @@ Clash Verge Rev、CMFA 和 Shadowrocket 使用同一套精简后的策略组；Q
 | --- | --- |
 | 基础 | `🚀 节点选择`、`🚀 手动切换`、`💰 省流优先`、`🎯 全球直连`、`📡 链式入口`、`🐟 漏网之鱼` |
 | AI | `🇨🇳 国内 AI`、`🤖 ChatGPT`、`🧠 Claude`、`✨ Google AI`、`🌍 国外 AI`（含 Grok） |
-| 服务 | `📲 电报消息`、`🐙 GITHUB`、`📹 油管视频`、`Ⓜ️ 微软服务`、`🍎 苹果服务`、`🎮 游戏平台` |
+| 服务 | `📲 电报消息`、`🐙 GITHUB`、`📹 油管视频`、`Ⓜ️ 微软服务`、`🍎 苹果服务`、`🎵 Apple Music`、`🎮 游戏平台` |
 | 地区 | 香港、狮城、日本、台湾、美国（自动测速），`🌐 其他地区`（手动选） |
 | 其他 | `🛑 广告拦截`（含应用净化）、低倍率（排在最后） |
 
 各业务沿用共享规则，所以改一次 `Rules/*.list` 四端都生效：
 
 - 国内 AI → 独立的 `🇨🇳 国内 AI` 组（默认 `🎯 全球直连`，也可选择省流、节点或地区出口）；国内媒体、哔哩哔哩仍走 `🎯 全球直连`。
+- `🎵 Apple Music` 在 Clash Verge Rev 默认跟随 `🎯 全球直连`，其他客户端默认 DIRECT，可手动切换代理。音乐专用域名优先于苹果通用规则。Clash 两端使用国内加密 DNS，查询出口跟随音乐组。共用的登录、封面和存储域名保持原分流，不能保证所有流量都直连。
 - 国外媒体（Netflix、Disney+ 等）、巴哈姆特 → `🚀 节点选择`。
 - 家宽节点不再建地区组，在 AI 组或 `🚀 手动切换` 里直接选。
 
