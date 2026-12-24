@@ -17,16 +17,15 @@ for (let mask = 0; mask < 2 ** pool.length; mask++) {
     if (name.endsWith('节点')) assert(!list.some(x => /0.5x|HiNet/.test(x)))
   }
   const music = '🎵 Apple Music'
-  const media = '🌍 国外媒体'
   assert.equal(choices.get(music)[0], '🎯 全球直连')
   assert(!choices.get(music).includes('DIRECT'))
-  assert.equal(choices.get(media)[0], '🚀 节点选择')
+  assert(!choices.has('🌍 国外媒体'))
   const index = config.rules.indexOf('RULE-SET,AppleMusic,' + music)
   assert(index >= 0 && index < config.rules.indexOf('RULE-SET,Apple,🍎 苹果服务'))
-  assert(config.rules.includes('RULE-SET,ProxyMedia,' + media))
+  assert(config.rules.includes('RULE-SET,ProxyMedia,🚀 节点选择'))
   const dns = config.dns['nameserver-policy']
   assert(dns['rule-set:AppleMusic'][0].includes('223.5.5.5/dns-query#' + music))
-  assert(dns['rule-set:ProxyMedia'][0].includes('#' + media))
+  assert(dns['rule-set:ProxyMedia'].every(url => url.includes('#🚀 节点选择&')))
   const direct = '🎯 全球直连'
   assert.equal(choices.get('🇨🇳 国内 AI')[0], direct)
   for (const name of ['📲 电报消息','🐙 GITHUB','📹 油管视频','Ⓜ️ 微软服务','🍎 苹果服务','🎮 游戏平台','🇨🇳 国内 AI']) {

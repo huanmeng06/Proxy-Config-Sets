@@ -275,8 +275,8 @@
           "id": "global-media",
           "file": "global-media.list",
           "policy": {
-            "quantumultX": "🌍 国外媒体",
-            "shadowrocket": "🌍 国外媒体"
+            "quantumultX": "🚀 节点选择",
+            "shadowrocket": "🚀 节点选择"
           },
           "clashProviders": [
             "ProxyMedia"
