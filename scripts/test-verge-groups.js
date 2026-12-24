@@ -7,7 +7,8 @@ const pool = ['台湾 03', '香港 01', '新加坡 02', '日本 01', '台湾 01 
   '美国 纽约 ISP', '马来西亚 01', '日本 ISP', '链式 英国', '美国 01']
 for (let mask = 0; mask < 2 ** pool.length; mask++) {
   const proxies = pool.filter((_, i) => mask & (1 << i)).map(name => ({ name }))
-  const groups = main({ proxies })['proxy-groups']
+  const config = main({ proxies })
+  const groups = config['proxy-groups']
   const choices = new Map(groups.map(g => [g.name, Array.from(g.proxies)]))
   const valid = new Set([...choices.keys(), ...proxies.map(p => p.name), 'REJECT', 'DIRECT'])
   for (const [name, list] of choices) {
@@ -15,6 +16,16 @@ for (let mask = 0; mask < 2 ** pool.length; mask++) {
     assert.equal(new Set(list).size, list.length)
     if (name.endsWith('节点')) assert(!list.some(x => /0.5x|HiNet/.test(x)))
   }
+  const music = '🎵 Apple Music'
+  const media = '🌍 国外媒体'
+  assert.equal(choices.get(music)[0], 'DIRECT')
+  assert.equal(choices.get(media)[0], '🚀 节点选择')
+  const index = config.rules.indexOf('RULE-SET,AppleMusic,' + music)
+  assert(index >= 0 && index < config.rules.indexOf('RULE-SET,Apple,🍎 苹果服务'))
+  assert(config.rules.includes('RULE-SET,ProxyMedia,' + media))
+  const dns = config.dns['nameserver-policy']
+  assert(dns['rule-set:AppleMusic'][0].includes('223.5.5.5/dns-query#' + music))
+  assert(dns['rule-set:ProxyMedia'][0].includes('#' + media))
   const direct = '🎯 全球直连'
   assert.equal(choices.get('🇨🇳 国内 AI')[0], direct)
   for (const name of ['📲 电报消息','🐙 GITHUB','📹 油管视频','Ⓜ️ 微软服务','🍎 苹果服务','🎮 游戏平台','🇨🇳 国内 AI']) {

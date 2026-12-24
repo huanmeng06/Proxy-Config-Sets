@@ -201,6 +201,17 @@
           ]
         },
         {
+          "id": "apple-music",
+          "file": "apple-music.list",
+          "policy": {
+            "quantumultX": "🎵 Apple Music",
+            "shadowrocket": "🎵 Apple Music"
+          },
+          "clashProviders": [
+            "AppleMusic"
+          ]
+        },
+        {
           "id": "apple",
           "file": "apple.list",
           "policy": {
@@ -265,7 +276,7 @@
           "file": "global-media.list",
           "policy": {
             "quantumultX": "🌍 国外媒体",
-            "shadowrocket": "🚀 节点选择"
+            "shadowrocket": "🌍 国外媒体"
           },
           "clashProviders": [
             "ProxyMedia"
