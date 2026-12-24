@@ -550,10 +550,13 @@ function main(config, profileName) {
     "rule-set:ChatGPT": dnsForGroup(GROUP.chatgpt),
     "rule-set:ClaudeLocal,Claude": claudeDns,
     "rule-set:Gemini": dnsForGroup(GROUP.gemini),
-    "rule-set:DomesticAI": chinaDnsForGroup(GROUP.domesticAi),
+    "rule-set:DomesticAI": chinaDnsForGroup(GROUP.domesticAi)
+  };
+  // 已知 API 先于 OpenAI 关键词，两者均优先于订阅自带的 DNS。
+  Object.assign(priorityDnsPolicy, {
     "rule-set:Grok,ForeignAI": dnsForGroup(GROUP.foreignAi),
     "rule-set:OpenAIFallback": dnsForGroup(GROUP.chatgpt)
-  };
+  });
   const serviceDnsPolicy = {
     // 国内域名走直连国内加密 DNS。
     "geosite:cn": directChinaDns,

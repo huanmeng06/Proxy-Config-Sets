@@ -77,19 +77,19 @@ IP-CIDR6 / IP6-CIDR / PROCESS-NAME / URL-REGEX / RULE-SET / FINAL / MATCH / SCRI
 
 ## 策略组
 
-Clash Verge Rev、CMFA 和 Shadowrocket 使用同一套精简后的策略组；Quantumult X 保留原来的分组。
+Clash Verge Rev、CMFA 和 Shadowrocket 共用精简分组。Quantumult X 保留独立的分组结构。下表和后文中，`🇨🇳 国内 AI` 和 `🌍 国外 AI` 分别是四端实际组名 `🇨🇳 国内 AI 及直连 API` 和 `🌍 国外 AI 及非直连 API` 的简称。
 
 | 类别 | 策略组 |
 | --- | --- |
 | 基础 | `🚀 节点选择`、`🚀 手动切换`、`💰 省流优先`、`🎯 全球直连`、`📡 链式入口`、`🐟 漏网之鱼` |
-| AI | `🇨🇳 国内 AI 及直连 API`、`🤖 ChatGPT`、`🧠 Claude`、`✨ Google AI`、`🌍 国外 AI 及非直连 API`（含 Grok） |
+| AI | `🇨🇳 国内 AI`、`🤖 ChatGPT`、`🧠 Claude`、`✨ Google AI`、`🌍 国外 AI`（含 Grok） |
 | 服务 | `📲 电报消息`、`🐙 GITHUB`、`📹 油管视频`、`Ⓜ️ 微软服务`、`🍎 苹果服务`、`🎮 游戏平台` |
 | 地区 | 香港、狮城、日本、台湾、美国（自动测速），`🌐 其他地区`（手动选） |
 | 其他 | `🛑 广告拦截`（含应用净化）、低倍率（排在最后） |
 
 各业务沿用共享规则，所以改一次 `Rules/*.list` 四端都生效：
 
-- 国内 AI → 独立的 `🇨🇳 国内 AI 及直连 API` 组（默认 `🎯 全球直连`，也可选择省流、节点或地区出口）；国内媒体、哔哩哔哩仍走 `🎯 全球直连`。
+- 国内 AI → 独立的 `🇨🇳 国内 AI` 组（默认 `🎯 全球直连`，也可选择省流、节点或地区出口）；国内媒体、哔哩哔哩仍走 `🎯 全球直连`。
 - 国外媒体（Netflix、Disney+ 等）、巴哈姆特 → `🚀 节点选择`。
 - 家宽节点不再建地区组，在 AI 组或 `🚀 手动切换` 里直接选。
 
