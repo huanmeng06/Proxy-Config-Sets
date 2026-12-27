@@ -609,3 +609,7 @@ DOMAIN-SUFFIX,doubleclick.net
 DOMAIN-SUFFIX,googleadservices.com
 DOMAIN-SUFFIX,googlesyndication.com
 DOMAIN-SUFFIX,app-ads-services.com
+
+# Shadow Fight 2 ad traffic (2026-12-27)
+DOMAIN-SUFFIX,mtgglobals.com
+DOMAIN-SUFFIX,mediation.unity3d.com
